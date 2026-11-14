@@ -1,0 +1,22 @@
+# Dados proprietários — NUNCA versionar
+disc/*
+!disc/.gitkeep
+!disc/README.md
+bios/*
+!bios/.gitkeep
+!bios/README.md
+*.bin
+*.BIN
+*.cue
+*.iso
+*.img
+*.chd
+
+# Framework clonado (gerenciado por scripts/bootstrap.sh)
+vendor/
+
+# Projeto do jogo gerado pelo scaffold — é um repositório git próprio
+ISSDeluxeRecomp/
+
+.DS_Store
+*.log
