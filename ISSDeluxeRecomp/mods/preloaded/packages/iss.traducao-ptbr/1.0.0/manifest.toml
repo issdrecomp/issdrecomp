@@ -1,0 +1,2373 @@
+format_version = 10
+id = "iss.traducao-ptbr"
+version = "1.0.0"
+name = "Tradução PT-BR"
+author = "ISS Deluxe Recomp"
+description = "Menus, mensagens, treinos e cenários em português do Brasil. A fonte do jogo não tem acentos, então o texto aparece sem eles. A narração continua em inglês."
+resolver = "declarative"
+save_compatibility = "shared"
+
+# Gerado por mods/tools/build_ptbr_mod.py a partir de mods/translations/ptbr.json.
+# Não edite à mão: edite o JSON e gere de novo.
+[[target]]
+game_id = "SLES-00511"
+disc_sha256 = "397b3b76776cdf8a529e14279eef1df072b44d2410ca2ca4a9f2c4f955761d4f"
+
+[[feature]]
+id = "textos"
+name = "Tradução PT-BR"
+description = "Troca os textos do jogo por português do Brasil (336 textos). Vale a partir da próxima vez que o jogo for iniciado."
+group = "Idioma"
+default_enabled = false
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010130
+expected = "57 61 72 6e 69 6e 67 21 00 00 00 00"
+replace = "41 74 65 6e 63 61 6f 21 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001013C
+expected = "20 20 20 20 20 20 4d 65 6d 6f 72 79 20 63 61 72 64 0a 20 20 69 6e 20 4d 65 6d 6f 72 79 20 63 61 72 64 20 73 6c 6f 74 20 31 0a 20 20 69 73 20 6e 6f 74 20 66 6f 72 6d 61 74 74 65 64 20 63 61 72 64 2e 0a 20 20 46 6f 72 6d 61 74 3f 0a 20 20 4f 4b 3f 20 59 45 53 20 2f 20 4e 4f 00"
+replace = "20 20 20 4f 20 4d 65 6d 6f 72 79 20 43 61 72 64 0a 20 20 6e 6f 20 73 6c 6f 74 20 31 20 6e 61 6f 0a 20 20 65 73 74 61 20 66 6f 72 6d 61 74 61 64 6f 2e 0a 20 20 46 6f 72 6d 61 74 61 72 3f 0a 20 20 4f 4b 3f 20 53 49 4d 20 2f 20 4e 41 4f 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010198
+expected = "46 6f 72 6d 61 74 20 63 6f 6d 70 6c 65 74 65 64 21 00 00 00"
+replace = "46 6f 72 6d 61 74 61 63 61 6f 20 66 65 69 74 61 21 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800101AC
+expected = "46 6f 72 6d 61 74 20 66 61 69 6c 65 64 21 00 00"
+replace = "4e 61 6f 20 66 6f 72 6d 61 74 61 64 6f 21 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800101BC
+expected = "4d 65 6d 6f 72 79 20 63 61 72 64 20 65 78 63 68 61 6e 67 65 64 21 0a 55 6e 61 62 6c 65 20 74 6f 20 66 6f 72 6d 61 74 21 00 00 00 00"
+replace = "4d 65 6d 6f 72 79 20 43 61 72 64 20 74 72 6f 63 61 64 6f 21 0a 49 6d 70 6f 73 73 69 76 65 6c 20 66 6f 72 6d 61 74 61 72 21 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800101E8
+expected = "4d 65 6d 6f 72 79 20 63 61 72 64 20 66 6f 72 6d 61 74 2e 2e 2e 00 00 00"
+replace = "46 6f 72 6d 61 74 61 6e 64 6f 2e 2e 2e 00 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010200
+expected = "54 68 69 73 20 4d 65 6d 6f 72 79 20 63 61 72 64 0a 20 20 20 6d 69 67 68 74 20 62 65 20 64 65 73 74 72 6f 79 65 64 21 00"
+replace = "45 73 74 65 20 4d 65 6d 6f 72 79 20 43 61 72 64 0a 20 70 6f 64 65 20 65 73 74 61 72 20 64 61 6e 69 66 69 63 61 64 6f 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010228
+expected = "4d 65 6d 6f 72 79 20 63 61 72 64 20 72 65 61 64 20 65 72 72 6f 72 21 0a 20 20 20 20 20 20 20 20 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00"
+replace = "45 72 72 6f 20 61 6f 20 6c 65 72 20 4d 65 6d 6f 72 79 20 43 61 72 64 0a 20 20 49 6d 70 6f 73 73 69 76 65 6c 20 53 41 4c 56 41 52 21 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010258
+expected = "20 20 4d 65 6d 6f 72 79 20 63 61 72 64 20 69 73 20 6e 6f 74 0a 20 20 20 65 6e 6f 75 67 68 20 76 61 63 61 6e 74 20 73 70 61 63 65 0a 20 20 20 66 6f 72 20 66 75 72 74 68 65 72 20 73 61 76 69 6e 67 2e 0a 20 20 20 20 20 20 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00 00 00 00"
+replace = "20 20 4d 65 6d 6f 72 79 20 43 61 72 64 20 73 65 6d 0a 20 20 20 65 73 70 61 63 6f 20 6c 69 76 72 65 0a 20 20 20 70 61 72 61 20 73 61 6c 76 61 72 2e 0a 20 20 20 49 6d 70 6f 73 73 69 76 65 6c 20 53 41 4c 56 41 52 21 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010388
+expected = "41 52 45 20 59 4f 55 20 53 55 52 45 20 3f 00 00"
+replace = "54 45 4d 20 43 45 52 54 45 5a 41 20 3f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800105EC
+expected = "54 52 41 49 4e 49 4e 47 00 00 00 00"
+replace = "54 52 45 49 4e 4f 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010604
+expected = "42 4f 4e 55 53 20 54 49 4d 45 00 00"
+replace = "54 45 4d 50 4f 20 42 4f 4e 55 53 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800106E4
+expected = "54 68 69 73 20 6c 65 74 27 73 20 79 6f 75 20 70 72 61 63 74 69 63 65 00"
+replace = "41 71 75 69 20 76 6f 63 65 20 70 72 61 74 69 63 61 20 6f 73 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800106FC
+expected = "74 68 65 20 62 61 73 69 63 20 6d 6f 76 65 6d 65 6e 74 73 00"
+replace = "6d 6f 76 69 6d 65 6e 74 6f 73 20 62 61 73 69 63 6f 73 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010710
+expected = "6e 65 65 64 65 64 20 74 6f 20 62 65 20 73 75 63 63 65 73 73 2d 00 00 00"
+replace = "6e 65 63 65 73 73 61 72 69 6f 73 20 70 61 72 61 20 69 72 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010728
+expected = "66 75 6c 20 69 6e 20 74 68 69 73 20 67 61 6d 65 2e 00 00 00"
+replace = "62 65 6d 20 6e 65 73 74 65 20 6a 6f 67 6f 2e 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001073C
+expected = "54 72 79 20 74 6f 20 73 65 74 20 61 20 6e 65 77 20 72 65 63 2d 00 00 00"
+replace = "54 65 6e 74 65 20 62 61 74 65 72 20 75 6d 20 6e 6f 76 6f 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010754
+expected = "6f 72 64 20 61 73 20 79 6f 75 27 6c 6c 20 62 65 20 63 6f 6d 2d 00 00 00"
+replace = "72 65 63 6f 72 64 65 2c 20 70 6f 69 73 20 76 6f 63 65 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001076C
+expected = "70 65 74 69 6e 67 20 61 67 61 69 6e 73 74 20 74 68 65 00 00"
+replace = "63 6f 6d 70 65 74 65 20 63 6f 6e 74 72 61 20 6f 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800107CC
+expected = "41 4c 4c 53 54 41 52 27 73 20 64 61 74 61 20 65 72 72 6f 72 21 0a 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00 00 00"
+replace = "45 72 72 6f 20 64 61 64 6f 73 20 64 6f 20 41 4c 4c 53 54 41 52 0a 4e 61 6f 20 66 6f 69 20 53 41 4c 56 4f 21 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800107F4
+expected = "45 78 63 68 61 6e 67 65 64 20 4d 65 6d 6f 72 79 20 63 61 72 64 21 0a 55 6e 61 62 6c 65 20 74 6f 20 61 75 74 6f 20 53 41 56 45 21 00"
+replace = "4d 65 6d 6f 72 79 20 43 61 72 64 20 74 72 6f 63 61 64 6f 21 0a 49 6d 70 6f 73 73 69 76 65 6c 20 61 75 74 6f 2d 53 41 4c 56 41 52 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010820
+expected = "56 61 63 61 6e 74 20 62 6c 6f 63 6b 20 69 73 20 6c 65 73 73 20 74 68 61 6e 0a 72 65 71 75 69 72 65 64 21 20 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00"
+replace = "46 61 6c 74 61 6d 20 62 6c 6f 63 6f 73 20 6c 69 76 72 65 73 21 0a 49 6d 70 6f 73 73 69 76 65 6c 20 53 41 4c 56 41 52 21 00 00 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010854
+expected = "4e 6f 20 66 69 6c 65 2e 00 00 00 00"
+replace = "53 65 6d 20 61 72 71 2e 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010860
+expected = "4d 65 6d 6f 72 79 20 63 61 72 64 20 69 73 20 75 6e 66 6f 72 6d 61 74 74 65 64 21 0a 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00"
+replace = "4d 65 6d 6f 72 79 20 43 61 72 64 20 6e 61 6f 20 66 6f 72 6d 61 74 61 64 6f 21 0a 4e 61 6f 20 66 6f 69 20 53 41 4c 56 4f 21 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001088C
+expected = "4e 6f 20 4d 65 6d 6f 72 79 20 63 61 72 64 21 0a 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00"
+replace = "53 65 6d 20 4d 65 6d 6f 72 79 20 43 61 72 64 0a 4e 61 6f 20 66 6f 69 20 53 41 4c 56 4f 21 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800108AC
+expected = "53 61 76 65 20 4f 4b 21 00 00 00 00"
+replace = "53 61 6c 76 6f 21 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800108B8
+expected = "4d 65 6d 6f 72 79 20 63 61 72 64 0a 20 65 72 72 6f 72 21 00"
+replace = "4d 65 6d 6f 72 79 20 43 61 72 64 0a 20 65 72 72 6f 21 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800108CC
+expected = "4d 65 6d 6f 72 79 20 63 61 72 64 0a 20 77 72 69 74 69 6e 67 2e 2e 2e 00"
+replace = "4d 65 6d 6f 72 79 20 43 61 72 64 0a 20 67 72 61 76 61 6e 64 6f 2e 2e 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010AD4
+expected = "4e 55 4d 42 45 52 20 20 4f 46 20 20 50 4c 41 59 45 52 53 00"
+replace = "4e 55 4d 45 52 4f 20 44 45 20 4a 4f 47 41 44 4f 52 45 53 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010B3C
+expected = "42 4f 4e 55 53 20 43 48 41 4e 43 45 00 00 00 00"
+replace = "43 48 41 4e 43 45 20 42 4f 4e 55 53 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010BA0
+expected = "55 73 65 20 74 68 65 20 77 68 6f 6c 65 20 66 69 65 6c 64 20 74 6f 00 00"
+replace = "55 73 65 20 6f 20 63 61 6d 70 6f 20 74 6f 64 6f 20 70 61 72 61 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010BB8
+expected = "70 72 61 63 74 69 63 65 20 64 72 69 62 62 6c 69 6e 67 2c 00"
+replace = "74 72 65 69 6e 61 72 20 64 72 69 62 6c 65 73 2c 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010BCC
+expected = "70 61 73 73 69 6e 67 20 61 6e 64 20 73 68 6f 6f 74 69 6e 67 2e 00 00 00"
+replace = "70 61 73 73 65 73 20 65 20 63 68 75 74 65 73 2e 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010BE4
+expected = "54 72 79 20 74 6f 20 74 61 6b 65 20 74 68 65 20 62 61 6c 6c 00 00 00 00"
+replace = "54 65 6e 74 65 20 74 6f 6d 61 72 20 61 20 62 6f 6c 61 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010BFC
+expected = "61 77 61 79 20 66 72 6f 6d 20 74 68 65 20 33 00"
+replace = "64 6f 73 20 33 20 61 74 61 63 61 6e 74 65 73 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010C0C
+expected = "6f 66 66 65 6e 73 69 76 65 20 70 6c 61 79 65 72 73 20 77 68 6f 00 00 00"
+replace = "71 75 65 20 65 73 74 61 6f 20 62 75 73 63 61 6e 64 6f 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010C24
+expected = "61 72 65 20 61 69 6d 69 6e 67 20 66 6f 72 20 61 20 67 6f 61 6c 2e 00 00"
+replace = "6d 61 72 63 61 72 20 75 6d 20 67 6f 6c 2e 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010C3C
+expected = "50 72 61 63 74 69 63 65 20 79 6f 75 72 20 66 72 65 65 20 6b 69 63 6b 2e 00 00 00 00"
+replace = "54 72 65 69 6e 65 20 63 6f 62 72 61 72 20 66 61 6c 74 61 73 2e 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010C58
+expected = "44 65 66 65 6e 64 20 79 6f 75 72 20 67 6f 61 6c 2c 00 00 00"
+replace = "44 65 66 65 6e 64 61 20 73 65 75 20 67 6f 6c 3a 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010C6C
+expected = "63 6f 6e 74 72 6f 6c 20 74 68 65 20 4b 65 65 70 65 72 2e 00"
+replace = "63 6f 6e 74 72 6f 6c 65 20 6f 20 67 6f 6c 65 69 72 6f 2e 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010C80
+expected = "54 77 6f 20 6f 70 70 6f 73 69 6e 67 20 70 6c 61 79 65 72 73 00 00 00 00"
+replace = "44 6f 69 73 20 61 64 76 65 72 73 61 72 69 6f 73 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010C98
+expected = "77 69 6c 6c 20 74 72 79 20 74 6f 20 73 63 6f 72 65 2e 00 00"
+replace = "74 65 6e 74 61 72 61 6f 20 6d 61 72 63 61 72 2e 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010CC0
+expected = "54 75 72 6e 20 74 68 65 20 70 61 67 65 20 62 79 20 70 72 65 73 73 69 6e 67 00 00 00"
+replace = "56 69 72 65 20 61 20 70 61 67 69 6e 61 20 63 6f 6d 20 6f 73 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010CDC
+expected = "74 68 65 20 4c 31 2f 4c 32 2f 52 31 2f 52 32 20 62 75 74 74 6f 6e 73 2e 00 00 00 00"
+replace = "62 6f 74 6f 65 73 20 4c 31 2f 4c 32 2f 52 31 2f 52 32 2e 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80010CF8
+expected = "2d 43 6f 6e 74 72 6f 6c 6c 65 72 20 54 79 70 65 2d 0a 48 65 72 65 27 73 5f 61 5f 6c 69 73 74 5f 6f 66 5f 74 68 65 0a 64 69 66 66 65 72 65 6e 74 5f 43 6f 6e 74 72 6f 6c 6c 65 72 5f 6d 65 74 68 6f 64 73 0a 61 76 61 69 6c 61 62 6c 65 5f 74 6f 5f 79 6f 75 2e 0a 0a 0a 0a 0a 2d 54 59 50 45 20 41 2d 0a 4d 6f 76 65 73 5f 74 68 65 5f 63 6f 6e 74 72 6f 6c 5f 63 75 72 73 6f 72 5f 74 6f 0a 74 68 65 5f 74 77 6f 5f 70 6c 61 79 65 72 73 5f 63 6c 6f 73 65 73 74 5f 74 6f 5f 0a 74 68 65 5f 62 61 6c 6c 2e 0a 0a 0a 0a 0a 2d 54 59 50 45 20 42 2d 0a 4d 6f 76 65 73 5f 74 68 65 5f 63 75 72 73 6f 72 5f 74 6f 5f 74 68 65 5f 74 77 6f 5f 0a 64 65 66 65 6e 63 65 5f 70 6c 61 79 65 72 73 5f 63 6c 6f 73 65 73 74 5f 74 6f 5f 5f 0a 74 68 65 5f 62 61 6c 6c 2e 49 66 5f 74 68 65 72 65 5f 61 72 65 5f 6e 6f 5f 5f 5f 5f 0a 64 65 66 65 6e 63 65 5f 70 6c 61 79 65 72 73 5f 6e 65 61 72 5f 74 68 65 5f 5f 5f 5f 0a 63 6f 6e 74 72 6f 6c 5f 63 75 72 73 6f 72 5f 77 69 6c 6c 5f 62 65 5f 6d 6f 76 65 64 0a 74 6f 5f 74 68 65 5f 63 6c 6f 73 65 73 74 5f 70 6c 61 79 65 72 5f 5f 5f 5f 0a 74 6f 5f 74 68 65 5f 62 61 6c 6c 2e 0a 2d 54 59 50 45 20 43 2d 0a 4d 6f 76 65 73 5f 74 68 65 5f 63 6f 6e 74 72 6f 6c 5f 63 75 72 73 6f 72 5f 69 6e 5f 0a 74 68 65 5f 64 69 72 65 63 74 69 6f 6e 5f 79 6f 75 5f 63 68 6f 6f 73 65 5f 5f 5f 5f 0a 77 69 74 68 5f 74 68 65 5f 44 69 72 65 63 74 69 6f 6e 61 6c 20 62 75 74 74 6f 6e 73 0a 74 6f 77 61 72 64 73 5f 74 68 65 5f 62 61 6c 6c 2e 0a 0a 0a 0a 2d 54 59 50 45 20 44 2d 0a 4d 6f 76 65 73 5f 74 68 65 5f 63 6f 6e 74 72 6f 6c 5f 63 75 72 73 6f 72 5f 69 6e 0a 74 68 65 5f 64 69 72 65 63 74 69 6f 6e 5f 79 6f 75 5f 63 68 6f 6f 73 65 5f 5f 5f 0a 77 69 74 68 5f 74 68 65 5f 44 69 72 65 63 74 69 6f 6e 61 6c 20 62 75 74 74 6f 6e 73 0a 74 6f 77 61 72 64 73 20 74 68 65 5f 6e 65 61 72 65 73 74 5f 70 6c 61 79 65 72 2e 0a 0a 0a 0a 2d 41 52 45 41 2d 0a 43 6f 6e 74 72 6f 6c 6c 65 72 5f 54 79 70 65 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 48 65 72 65 27 73 5f 61 5f 6c 69 73 74 5f 6f 66 5f 74 68 65 5f 5f 5f 5f 5f 5f 5f 5f 0a 64 69 66 66 65 72 65 6e 74 5f 43 6f 6e 74 72 6f 6c 6c 65 72 5f 6d 65 74 68 6f 64 73 0a 61 76 61 69 6c 61 62 6c 65 5f 74 6f 5f 79 6f 75 2e 0a 0a 0a 0a 2d 41 52 45 41 2d 0a 41 72 65 61 0a 4d 6f 76 69 6e 67 5f 74 68 65 5f 63 6f 6e 74 72 6f 6c 5f 63 75 72 73 6f 72 5f 5f 5f 0a 6f 66 66 5f 61 6e 64 5f 6f 6e 5f 74 68 65 5f 73 63 72 65 65 6e 2e 54 68 69 73 5f 5f 0a 65 6e 61 62 6c 65 73 5f 79 6f 75 5f 74 6f 5f 63 68 61 6e 67 65 5f 74 68 65 5f 5f 5f 0a 63 6f 6e 74 72 6f 6c 5f 63 75 72 73 6f 72 5f 66 72 6f 6d 5f 61 5f 70 6c 61 79 65 72 0a 6f 66 66 5f 73 63 72 65 65 6e 5f 74 6f 5f 61 6e 79 5f 70 6c 61 79 65 72 5f 5f 5f 5f 0a 6f 6e 5f 73 63 72 65 65 6e 2e 0a 2d 41 52 45 41 5f 41 2d 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 43 6f 6e 74 72 6f 6c 6c 65 72 5f 54 79 70 65 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 40 40 40 4f 6e 5f 74 68 65 5f 73 63 72 65 65 6e 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 41 72 65 61 5f 40 40 40 40 40 40 4f 4e 0a 0a 0a 0a 2d 41 52 45 41 5f 42 2d 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 43 6f 6e 74 72 6f 6c 6c 65 72 5f 54 79 70 65 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 40 40 40 4f 6e 5f 74 68 65 5f 73 63 72 65 65 6e 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 41 72 65 61 5f 40 40 40 40 40 40 4f 46 46 0a 0a 0a 0a 2d 41 52 45 41 5f 43 2d 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 43 6f 6e 74 72 6f 6c 6c 65 72 5f 54 79 70 65 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 40 40 40 54 68 65 5f 77 68 6f 6c 65 5f 66 69 65 6c 64 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 41 72 65 61 5f 40 40 40 40 40 40 4f 46 46 0a 0a 0a 0a 2d 43 75 72 73 6f 72 5f 6d 6f 76 65 6d 65 6e 74 5f 74 79 70 65 2d 5f 5f 5f 5f 5f 5f 0a 40 41 75 74 6f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 4d 6f 76 65 73 5f 74 68 65 5f 63 6f 6e 74 72 6f 6c 5f 63 75 72 73 6f 72 5f 5f 5f 0a 61 75 74 6f 6d 61 74 69 63 61 6c 6c 79 5f 74 6f 5f 74 68 65 5f 70 6c 61 79 65 72 5f 0a 69 6e 5f 74 68 65 5f 62 65 73 74 5f 70 6f 73 69 74 69 6f 6e 2e 0a 0a 0a 0a 2d 43 75 72 73 6f 72 5f 6d 6f 76 65 6d 65 6e 74 5f 74 79 70 65 2d 5f 5f 5f 5f 5f 5f 0a 40 4d 61 6e 75 61 6c 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 45 6e 61 62 6c 65 73 5f 79 6f 75 5f 74 6f 5f 6d 6f 76 65 5f 74 68 65 5f 5f 5f 5f 0a 63 75 72 73 6f 72 5f 62 79 5f 79 6f 75 72 73 65 6c 66 2e 0a 0a 0a 0a 0a 2d 53 65 6c 65 63 74 69 6e 67 5f 74 68 65 5f 47 6f 61 6c 6b 65 65 70 65 72 2d 0a 50 72 65 73 73 5f 74 68 65 5f 52 31 2f 52 32 5f 61 6e 64 5f 4c 31 2f 4c 32 5f 0a 62 75 74 74 6f 6e 5f 73 69 6d 75 6c 74 61 6e 65 6f 75 73 6c 79 5f 74 6f 5f 0a 74 61 6b 65 20 69 6d 6d 65 64 69 61 74 65 5f 6d 61 6e 75 61 6c 5f 0a 63 6f 6e 74 72 6f 6c 5f 6f 66 20 74 68 65 5f 47 6f 61 6c 6b 65 65 70 65 72 2e 0a 0a 0a 0a 0a 00 00 00"
+replace = "2d 54 69 70 6f 20 64 65 20 43 6f 6e 74 72 6f 6c 65 2d 0a 56 65 6a 61 5f 61 5f 6c 69 73 74 61 5f 64 6f 73 0a 6d 65 74 6f 64 6f 73 5f 64 65 5f 63 6f 6e 74 72 6f 6c 65 0a 64 69 73 70 6f 6e 69 76 65 69 73 2e 0a 0a 0a 0a 0a 2d 54 49 50 4f 20 41 2d 0a 4d 6f 76 65 5f 6f 5f 63 75 72 73 6f 72 5f 70 61 72 61 5f 6f 73 5f 64 6f 69 73 0a 6a 6f 67 61 64 6f 72 65 73 5f 6d 61 69 73 5f 70 72 6f 78 69 6d 6f 73 5f 64 61 5f 0a 62 6f 6c 61 2e 0a 0a 0a 0a 0a 2d 54 49 50 4f 20 42 2d 0a 4d 6f 76 65 5f 6f 5f 63 75 72 73 6f 72 5f 70 61 72 61 5f 6f 73 5f 64 6f 69 73 5f 5f 0a 64 65 66 65 6e 73 6f 72 65 73 5f 6d 61 69 73 5f 70 72 6f 78 69 6d 6f 73 5f 64 61 5f 0a 62 6f 6c 61 2e 5f 53 65 5f 6e 61 6f 5f 68 6f 75 76 65 72 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 64 65 66 65 6e 73 6f 72 65 73 5f 70 6f 72 5f 70 65 72 74 6f 2c 5f 6f 5f 5f 5f 5f 5f 0a 63 75 72 73 6f 72 5f 69 72 61 5f 70 61 72 61 5f 6f 5f 6a 6f 67 61 64 6f 72 0a 6d 61 69 73 5f 70 72 6f 78 69 6d 6f 5f 64 61 5f 62 6f 6c 61 2e 5f 5f 5f 5f 0a 0a 2d 54 49 50 4f 20 43 2d 0a 4d 6f 76 65 5f 6f 5f 63 75 72 73 6f 72 5f 6e 61 5f 64 69 72 65 63 61 6f 5f 5f 5f 5f 0a 65 73 63 6f 6c 68 69 64 61 5f 63 6f 6d 5f 6f 73 5f 62 6f 74 6f 65 73 5f 5f 5f 5f 5f 0a 64 69 72 65 63 69 6f 6e 61 69 73 2c 5f 72 75 6d 6f 5f 61 5f 62 6f 6c 61 2e 0a 0a 0a 0a 0a 2d 54 49 50 4f 20 44 2d 0a 4d 6f 76 65 5f 6f 5f 63 75 72 73 6f 72 5f 6e 61 5f 64 69 72 65 63 61 6f 0a 65 73 63 6f 6c 68 69 64 61 5f 63 6f 6d 5f 6f 73 5f 62 6f 74 6f 65 73 5f 5f 5f 5f 0a 64 69 72 65 63 69 6f 6e 61 69 73 2c 5f 72 75 6d 6f 5f 61 6f 5f 6a 6f 67 61 64 6f 72 0a 6d 61 69 73 5f 70 72 6f 78 69 6d 6f 2e 0a 0a 0a 0a 2d 41 52 45 41 2d 0a 54 69 70 6f 5f 64 65 5f 43 6f 6e 74 72 6f 6c 65 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 56 65 6a 61 5f 61 5f 6c 69 73 74 61 5f 64 6f 73 5f 6d 65 74 6f 64 6f 73 5f 64 65 5f 0a 63 6f 6e 74 72 6f 6c 65 5f 64 69 73 70 6f 6e 69 76 65 69 73 2e 0a 0a 0a 0a 0a 2d 41 52 45 41 2d 0a 41 72 65 61 0a 4d 6f 76 65 5f 6f 5f 63 75 72 73 6f 72 5f 64 65 5f 63 6f 6e 74 72 6f 6c 65 5f 5f 5f 0a 70 61 72 61 5f 64 65 6e 74 72 6f 5f 65 5f 66 6f 72 61 5f 64 61 5f 74 65 6c 61 2e 5f 0a 50 65 72 6d 69 74 65 5f 70 61 73 73 61 72 5f 6f 5f 63 75 72 73 6f 72 5f 64 65 5f 5f 0a 75 6d 5f 6a 6f 67 61 64 6f 72 5f 66 6f 72 61 5f 64 61 5f 74 65 6c 61 5f 70 61 72 61 0a 71 75 61 6c 71 75 65 72 5f 6a 6f 67 61 64 6f 72 5f 6e 61 5f 74 65 6c 61 2e 5f 5f 5f 0a 0a 2d 41 52 45 41 5f 41 2d 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 54 69 70 6f 5f 64 65 5f 43 6f 6e 74 72 6f 6c 65 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 40 40 40 4e 61 5f 74 65 6c 61 5f 5f 5f 5f 5f 5f 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 41 72 65 61 5f 40 40 40 40 40 40 4f 4e 0a 0a 0a 0a 2d 41 52 45 41 5f 42 2d 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 54 69 70 6f 5f 64 65 5f 43 6f 6e 74 72 6f 6c 65 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 40 40 40 4e 61 5f 74 65 6c 61 5f 5f 5f 5f 5f 5f 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 41 72 65 61 5f 40 40 40 40 40 40 4f 46 46 0a 0a 0a 0a 2d 41 52 45 41 5f 43 2d 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 54 69 70 6f 5f 64 65 5f 43 6f 6e 74 72 6f 6c 65 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 40 40 40 4f 5f 63 61 6d 70 6f 5f 69 6e 74 65 69 72 6f 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 41 72 65 61 5f 40 40 40 40 40 40 4f 46 46 0a 0a 0a 0a 2d 4d 6f 76 69 6d 65 6e 74 6f 5f 64 6f 5f 63 75 72 73 6f 72 2d 5f 5f 5f 5f 5f 5f 5f 0a 40 41 75 74 6f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 4d 6f 76 65 5f 6f 5f 63 75 72 73 6f 72 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 61 75 74 6f 6d 61 74 69 63 61 6d 65 6e 74 65 5f 70 61 72 61 5f 6f 5f 5f 5f 5f 5f 5f 0a 6a 6f 67 61 64 6f 72 5f 6e 61 5f 6d 65 6c 68 6f 72 5f 70 6f 73 69 63 61 6f 2e 0a 0a 0a 0a 2d 4d 6f 76 69 6d 65 6e 74 6f 5f 64 6f 5f 63 75 72 73 6f 72 2d 5f 5f 5f 5f 5f 5f 5f 0a 40 4d 61 6e 75 61 6c 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 50 65 72 6d 69 74 65 5f 71 75 65 5f 76 6f 63 65 5f 6d 65 73 6d 6f 5f 6d 6f 76 61 0a 6f 5f 63 75 72 73 6f 72 2e 0a 0a 0a 0a 0a 2d 53 65 6c 65 63 69 6f 6e 61 6e 64 6f 5f 6f 5f 47 6f 6c 65 69 72 6f 2d 0a 41 70 65 72 74 65 5f 52 31 2f 52 32 5f 65 5f 4c 31 2f 4c 32 5f 61 6f 5f 5f 5f 0a 6d 65 73 6d 6f 5f 74 65 6d 70 6f 5f 70 61 72 61 5f 61 73 73 75 6d 69 72 5f 0a 6e 61 5f 68 6f 72 61 5f 6f 5f 63 6f 6e 74 72 6f 6c 65 5f 6d 61 6e 75 61 6c 0a 64 6f 5f 67 6f 6c 65 69 72 6f 2e 0a 0a 0a 0a 0a 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800114C0
+expected = "4d 65 6d 6f 72 79 20 63 61 72 64 0a 20 6c 6f 61 64 69 6e 67 2e 2e 2e 00"
+replace = "4d 65 6d 6f 72 79 20 43 61 72 64 0a 20 6c 65 6e 64 6f 2e 2e 2e 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800114EC
+expected = "4c 6f 61 64 20 4f 4b 21 00 00 00 00"
+replace = "43 61 72 72 65 67 61 64 6f 21 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800114F8
+expected = "4e 4f 20 44 41 54 41 21 00 00 00 00"
+replace = "53 45 4d 20 44 41 44 4f 53 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011504
+expected = "56 61 63 61 6e 74 20 62 6c 6f 63 6b 20 69 73 20 6c 65 73 73 20 74 68 61 6e 0a 72 65 71 75 69 72 65 64 21 20 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00"
+replace = "46 61 6c 74 61 6d 20 62 6c 6f 63 6f 73 20 6c 69 76 72 65 73 21 0a 49 6d 70 6f 73 73 69 76 65 6c 20 53 41 4c 56 41 52 21 00 00 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011538
+expected = "4e 6f 20 66 69 6c 65 2e 00 00 00 00"
+replace = "53 65 6d 20 61 72 71 2e 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011544
+expected = "4d 65 6d 6f 72 79 20 63 61 72 64 20 69 73 20 75 6e 66 6f 72 6d 61 74 74 65 64 21 0a 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00"
+replace = "4d 65 6d 6f 72 79 20 43 61 72 64 20 6e 61 6f 20 66 6f 72 6d 61 74 61 64 6f 21 0a 4e 61 6f 20 66 6f 69 20 53 41 4c 56 4f 21 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011570
+expected = "4e 6f 20 4d 65 6d 6f 72 79 20 63 61 72 64 21 0a 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00"
+replace = "53 65 6d 20 4d 65 6d 6f 72 79 20 43 61 72 64 0a 4e 61 6f 20 66 6f 69 20 53 41 4c 56 4f 21 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011590
+expected = "52 65 61 64 20 65 72 72 6f 72 21 00"
+replace = "45 72 72 6f 20 61 6f 20 6c 65 72 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001159C
+expected = "49 4e 50 55 54 20 4e 41 4d 45 00 00"
+replace = "4e 4f 56 4f 20 4e 4f 4d 45 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800115F4
+expected = "31 53 54 00"
+replace = "31 6f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800115F8
+expected = "32 4e 44 00"
+replace = "32 6f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800115FC
+expected = "33 52 44 00"
+replace = "33 6f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011600
+expected = "34 54 48 00"
+replace = "34 6f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011604
+expected = "35 54 48 00"
+replace = "35 6f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011608
+expected = "36 54 48 00"
+replace = "36 6f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001160C
+expected = "37 54 48 00"
+replace = "37 6f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011610
+expected = "38 54 48 00"
+replace = "38 6f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011614
+expected = "2d 25 73 20 54 45 41 4d 2d 00 00 00"
+replace = "2d 54 49 4d 45 20 25 73 2d 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001177C
+expected = "4e 2e 53 2e 41 4d 45 52 49 43 41 00"
+replace = "41 4d 45 52 49 43 41 53 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001194C
+expected = "50 72 65 73 73 20 74 68 65 20 73 65 6c 65 63 74 20 62 75 74 74 6f 6e 20 74 6f 00 00"
+replace = "41 70 65 72 74 65 20 53 45 4c 45 43 54 20 70 61 72 61 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011968
+expected = "63 68 61 6e 67 65 20 31 50 20 61 6e 64 20 43 50 55 20 63 6f 6e 74 72 6f 6c 73 2e 00"
+replace = "74 72 6f 63 61 72 20 63 6f 6e 74 72 6f 6c 65 20 31 50 20 65 20 43 50 55 2e 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011984
+expected = "63 68 61 6e 67 65 20 61 6e 6f 74 68 65 72 20 43 50 55 20 63 6f 6e 74 72 6f 6c 2e 00"
+replace = "74 72 6f 63 61 72 20 6f 75 74 72 6f 20 63 6f 6e 74 72 6f 6c 65 20 43 50 55 2e 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011B78
+expected = "53 54 41 44 49 55 4d 20 53 45 4c 45 43 54 00 00"
+replace = "53 45 4c 45 43 2e 20 45 53 54 41 44 49 4f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011BD8
+expected = "53 4e 4f 57 00 00"
+replace = "4e 45 56 45 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011BDE
+expected = "46 49 4e 45 00 00"
+replace = "53 4f 4c 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011BE4
+expected = "52 41 49 4e 00 00 00 00"
+replace = "43 48 55 56 41 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011BEC
+expected = "54 4f 44 41 59 27 53 20 47 41 4d 45 00 00 00 00"
+replace = "4a 4f 47 4f 20 44 45 20 48 4f 4a 45 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011BFC
+expected = "54 4f 4e 49 47 48 54 27 53 20 47 41 4d 45 00 00"
+replace = "4a 4f 47 4f 20 44 41 20 4e 4f 49 54 45 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011C0C
+expected = "47 41 4d 45 20 53 54 41 52 54 20 25 32 64 3a 30 30 00 00 00"
+replace = "49 4e 49 43 49 4f 20 20 20 20 20 25 32 64 3a 30 30 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011C20
+expected = "43 4f 4e 44 49 54 49 4f 4e 20 20 25 73 00 00 00"
+replace = "43 4c 49 4d 41 20 20 20 20 20 20 25 73 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011DAC
+expected = "20 20 43 6f 6e 74 72 6f 6c 6c 65 72 20 4f 70 65 72 61 74 69 6f 6e 73 00"
+replace = "20 20 4f 70 65 72 61 63 6f 65 73 20 64 6f 20 43 6f 6e 74 72 6f 6c 65 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011DC4
+expected = "20 54 75 72 6e 20 74 68 65 20 70 61 67 65 73 20 62 79 20 70 72 65 73 73 69 6e 67 00"
+replace = "20 56 69 72 65 20 61 73 20 70 61 67 69 6e 61 73 20 63 6f 6d 20 6f 73 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011DE0
+expected = "20 74 68 65 20 4c 31 2f 4c 32 2f 52 31 2f 52 32 20 62 75 74 74 6f 6e 73 2e 00 00 00"
+replace = "20 62 6f 74 6f 65 73 20 4c 31 2f 4c 32 2f 52 31 2f 52 32 2e 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80011E60
+expected = "20 47 6f 61 6c 5f 4b 65 65 70 65 72 20 0a 57 68 65 6e 5f 69 6e 5f 4d 61 6e 75 61 6c 5f 6f 72 5f 53 65 6d 69 2d 41 75 74 6f 0a 6d 6f 64 65 2c 70 72 65 73 73 5f 74 68 65 5f 20 5f 62 75 74 74 6f 6e 5f 74 6f 0a 6a 75 6d 70 5f 68 69 67 68 5f 61 6e 64 5f 74 68 65 5f 20 5f 62 75 74 74 6f 6e 0a 74 6f 5f 64 69 76 65 5f 6c 6f 77 2e 54 68 65 5f 63 6f 6d 70 75 74 65 72 0a 77 69 6c 6c 5f 64 65 63 69 64 65 5f 77 68 65 74 68 65 72 5f 74 6f 5f 70 75 6e 63 68 0a 6f 72 5f 63 61 74 63 68 5f 74 68 65 5f 62 61 6c 6c 5f 77 68 65 6e 5f 79 6f 75 0a 70 72 65 73 73 5f 74 68 65 5f 20 5f 62 75 74 74 6f 6e 2e 0a 20 44 61 73 68 20 0a 57 68 69 6c 65 5f 79 6f 75 5f 68 6f 6c 64 5f 74 68 69 73 5f 62 75 74 74 6f 6e 0a 64 6f 77 6e 5f 74 68 65 5f 70 6c 61 79 65 72 5f 77 69 6c 6c 5f 73 70 72 69 6e 74 2e 0a 42 65 5f 63 61 72 65 66 75 6c 5f 6e 6f 74 5f 74 6f 5f 75 73 65 5f 69 74 5f 74 6f 6f 0a 6d 75 63 68 5f 6f 72 5f 74 68 65 5f 70 6c 61 79 65 72 5f 77 69 6c 6c 5f 72 75 6e 0a 6f 75 74 5f 6f 66 5f 73 74 61 6d 69 6e 61 2e 0a 0a 0a 20 53 68 6f 74 0a 50 72 65 73 73 5f 74 68 69 73 5f 62 75 74 74 6f 6e 5f 77 68 69 6c 65 5f 69 6e 0a 79 6f 75 72 5f 6f 70 70 6f 6e 65 6e 74 27 73 5f 68 61 6c 66 2e 54 68 65 0a 6c 6f 6e 67 65 72 5f 79 6f 75 5f 70 72 65 73 73 5f 74 68 65 5f 62 75 74 74 6f 6e 0a 74 68 65 5f 68 69 67 68 65 72 5f 74 68 65 5f 73 68 6f 74 2e 0a 0a 0a 0a 20 50 61 73 73 20 62 61 6c 6c 20 20 20 20 20 55 73 65 5f 66 6f 72 5f 61 0a 73 68 6f 72 74 5f 70 61 73 73 2e 54 6f 20 6d 61 6b 65 5f 74 68 65 0a 70 6c 61 79 65 72 5f 6c 69 66 74 5f 74 68 65 20 62 61 6c 6c 5f 6a 75 73 74 0a 70 72 65 73 73 5f 74 68 65 5f 62 75 74 74 6f 6e 20 77 69 74 68 6f 75 74 0a 70 72 65 73 73 69 6e 67 5f 69 6e 5f 61 6e 79 20 64 69 72 65 63 74 69 6f 6e 20 6f 6e 0a 74 68 65 5f 44 69 72 65 63 74 69 6f 6e 61 6c 20 62 75 74 74 6f 6e 73 2e 54 68 69 73 0a 77 69 6c 6c 5f 65 6e 61 62 6c 65 5f 79 6f 75 5f 74 6f 5f 68 65 61 64 5f 6f 72 0a 61 74 74 65 6d 70 74 5f 61 6e 5f 6f 76 65 72 68 65 61 64 5f 6b 69 63 6b 2e 0a 20 48 69 67 68 5f 62 61 6c 6c 20 0a 55 73 65 5f 66 6f 72 5f 63 65 6e 74 72 69 6e 67 2e 54 68 65 5f 6c 6f 6e 67 65 72 0a 79 6f 75 5f 70 72 65 73 73 2c 74 68 65 5f 68 69 67 68 65 72 5f 74 68 65 0a 62 61 6c 6c 5f 66 6c 69 65 73 2e 0a 0a 0a 0a 0a 00 00 00 00"
+replace = "20 47 6f 6c 65 69 72 6f 20 20 20 20 20 0a 4e 6f 5f 6d 6f 64 6f 5f 4d 61 6e 75 61 6c 5f 6f 75 5f 53 65 6d 69 2d 41 75 74 6f 2c 0a 61 70 65 72 74 65 5f 6f 5f 62 6f 74 61 6f 5f 20 5f 70 61 72 61 5f 73 61 6c 74 61 72 0a 6e 6f 5f 61 6c 74 6f 5f 65 5f 6f 5f 62 6f 74 61 6f 5f 20 5f 70 61 72 61 0a 63 61 69 72 5f 65 6d 62 61 69 78 6f 2e 5f 4f 5f 63 6f 6d 70 75 74 61 64 6f 72 0a 64 65 63 69 64 65 5f 73 65 5f 73 6f 63 61 5f 6f 75 5f 61 67 61 72 72 61 5f 61 0a 62 6f 6c 61 5f 71 75 61 6e 64 6f 5f 76 6f 63 65 0a 61 70 65 72 74 61 72 5f 6f 5f 20 5f 2e 0a 20 50 69 71 75 65 0a 53 65 67 75 72 65 5f 65 73 74 65 5f 62 6f 74 61 6f 5f 70 61 72 61 5f 6f 0a 6a 6f 67 61 64 6f 72 5f 64 61 72 5f 75 6d 5f 70 69 71 75 65 2e 0a 43 75 69 64 61 64 6f 5f 70 61 72 61 5f 6e 61 6f 5f 75 73 61 72 0a 64 65 6d 61 69 73 2c 5f 6f 75 5f 6f 5f 6a 6f 67 61 64 6f 72 5f 66 69 63 61 72 61 0a 73 65 6d 5f 66 6f 6c 65 67 6f 2e 0a 0a 0a 43 68 75 74 65 0a 41 70 65 72 74 65 5f 65 73 74 65 5f 62 6f 74 61 6f 5f 6e 6f 5f 63 61 6d 70 6f 0a 64 6f 5f 61 64 76 65 72 73 61 72 69 6f 2e 5f 51 75 61 6e 74 6f 5f 6d 61 69 73 0a 74 65 6d 70 6f 5f 61 70 65 72 74 61 72 2c 5f 6d 61 69 73 5f 61 6c 74 6f 5f 73 61 69 0a 6f 5f 63 68 75 74 65 2e 0a 0a 0a 0a 20 50 61 73 73 65 20 20 20 20 20 20 20 20 20 55 73 65 5f 65 6d 5f 70 61 73 73 65 73 0a 63 75 72 74 6f 73 2e 5f 50 61 72 61 5f 6f 5f 6a 6f 67 61 64 6f 72 0a 6c 65 76 61 6e 74 61 72 5f 61 5f 62 6f 6c 61 2c 5f 61 70 65 72 74 65 5f 6f 0a 62 6f 74 61 6f 5f 73 65 6d 5f 61 70 65 72 74 61 72 5f 6e 65 6e 68 75 6d 61 0a 64 69 72 65 63 61 6f 2e 5f 41 73 73 69 6d 5f 76 6f 63 65 5f 70 6f 64 65 0a 63 61 62 65 63 65 61 72 5f 6f 75 5f 74 65 6e 74 61 72 5f 75 6d 61 0a 62 69 63 69 63 6c 65 74 61 2e 0a 0a 20 42 6f 6c 61 5f 61 6c 74 61 20 0a 55 73 65 5f 70 61 72 61 5f 63 72 75 7a 61 6d 65 6e 74 6f 73 2e 5f 51 75 61 6e 74 6f 0a 6d 61 69 73 5f 74 65 6d 70 6f 5f 61 70 65 72 74 61 72 2c 5f 6d 61 69 73 0a 61 6c 74 6f 5f 61 5f 62 6f 6c 61 5f 76 6f 61 2e 0a 0a 0a 0a 0a 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800121D0
+expected = "55 50 20 54 4f 20 25 64 0a 73 75 62 73 74 69 74 75 74 65 73 00 00 00 00"
+replace = "41 54 45 20 25 64 0a 72 65 73 65 72 76 61 73 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800122FC
+expected = "4e 4f 20 44 41 54 41 2e 00 00 00 00"
+replace = "53 45 4d 20 44 41 44 4f 53 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80012308
+expected = "56 61 63 61 6e 74 20 62 6c 6f 63 6b 20 69 73 20 6c 65 73 73 20 74 68 61 6e 0a 72 65 71 75 69 72 65 64 21 20 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00"
+replace = "46 61 6c 74 61 6d 20 62 6c 6f 63 6f 73 20 6c 69 76 72 65 73 21 0a 49 6d 70 6f 73 73 69 76 65 6c 20 53 41 4c 56 41 52 21 00 00 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001233C
+expected = "4e 6f 20 66 69 6c 65 2e 00 00 00 00"
+replace = "53 65 6d 20 61 72 71 2e 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80012348
+expected = "4d 65 6d 6f 72 79 20 63 61 72 64 20 69 73 20 75 6e 66 6f 72 6d 61 74 74 65 64 21 0a 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00"
+replace = "4d 65 6d 6f 72 79 20 43 61 72 64 20 6e 61 6f 20 66 6f 72 6d 61 74 61 64 6f 21 0a 4e 61 6f 20 66 6f 69 20 53 41 4c 56 4f 21 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80012374
+expected = "4e 6f 20 4d 65 6d 6f 72 79 20 63 61 72 64 21 0a 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00"
+replace = "53 65 6d 20 4d 65 6d 6f 72 79 20 43 61 72 64 0a 4e 61 6f 20 66 6f 69 20 53 41 4c 56 4f 21 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80012394
+expected = "4c 6f 61 64 20 4f 4b 21 00 00 00 00"
+replace = "43 61 72 72 65 67 61 64 6f 21 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800123A0
+expected = "52 65 61 64 20 65 72 72 6f 72 21 00"
+replace = "45 72 72 6f 20 61 6f 20 6c 65 72 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800123AC
+expected = "4d 65 6d 6f 72 79 20 63 61 72 64 0a 20 6c 6f 61 64 69 6e 67 2e 2e 2e 00"
+replace = "4d 65 6d 6f 72 79 20 43 61 72 64 0a 20 6c 65 6e 64 6f 2e 2e 2e 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80012E18
+expected = "57 72 69 74 65 20 65 72 72 6f 72 21 00 00 00 00"
+replace = "45 72 72 6f 20 67 72 61 76 61 63 61 6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80013140
+expected = "41 44 4a 55 53 54 0a 20 53 54 52 41 54 45 47 59 00 00 00 00"
+replace = "41 4a 55 53 54 41 52 0a 20 54 41 54 49 43 41 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80013154
+expected = "41 44 4a 55 53 54 0a 20 44 49 53 50 4c 41 59 00"
+replace = "41 4a 55 53 54 41 52 0a 20 54 45 4c 41 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80013164
+expected = "4e 55 4d 42 45 52 20 4f 46 0a 20 53 54 52 41 54 45 47 49 45 53 00 00 00"
+replace = "4e 55 4d 45 52 4f 20 44 45 0a 20 54 41 54 49 43 41 53 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80013188
+expected = "44 49 53 50 4c 41 59 53 0a 20 4f 4e 4c 59 00 00"
+replace = "41 50 45 4e 41 53 0a 20 45 58 49 42 45 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80013198
+expected = "44 49 53 50 4c 41 59 53 0a 20 53 54 52 41 54 45 47 59 00 00"
+replace = "45 58 49 42 45 0a 20 54 41 54 49 43 41 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800131BC
+expected = "4e 4f 0a 20 20 20 54 41 43 54 49 43 53 00 00 00"
+replace = "53 45 4d 0a 20 20 20 54 41 54 49 43 41 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800131CC
+expected = "41 4c 4c 20 4f 55 54 0a 20 20 20 41 54 54 41 43 4b 00 00 00"
+replace = "41 54 41 51 55 45 0a 20 20 20 54 4f 54 41 4c 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800131E0
+expected = "50 55 53 48 20 41 4c 4f 4e 47 0a 20 20 20 43 45 4e 54 52 45 00 00 00 00"
+replace = "4a 4f 47 4f 20 50 45 4c 4f 0a 20 20 20 4d 45 49 4f 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800131F8
+expected = "50 55 53 48 20 41 4c 4f 4e 47 0a 20 20 20 57 49 4e 47 53 00"
+replace = "4a 4f 47 4f 20 50 45 4c 41 53 0a 20 20 50 4f 4e 54 41 53 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001320C
+expected = "43 4f 55 4e 54 45 52 0a 20 20 20 41 54 54 41 43 4b 00 00 00"
+replace = "43 4f 4e 54 52 41 2d 0a 20 20 20 41 54 41 51 55 45 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80013220
+expected = "41 4c 4c 20 4f 55 54 0a 20 20 20 44 45 46 45 4e 43 45 00 00"
+replace = "44 45 46 45 53 41 0a 20 20 20 54 4f 54 41 4c 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80013234
+expected = "50 52 45 53 53 20 55 50 00 00 00 00"
+replace = "50 52 45 53 53 41 4f 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80013240
+expected = "5a 4f 4e 45 20 50 52 45 53 53 00 00"
+replace = "50 52 45 53 53 2e 5a 4f 4e 41 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001324C
+expected = "4f 46 46 53 49 44 45 0a 20 20 20 20 20 20 54 52 41 50 00 00"
+replace = "4c 49 4e 48 41 20 44 45 0a 20 20 49 4d 50 45 44 49 4d 2e 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800133A0
+expected = "42 45 53 54 20 53 43 4f 52 45 00 00"
+replace = "52 45 43 4f 52 44 45 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800133B8
+expected = "44 72 69 62 62 6c 65 20 74 6f 20 61 76 6f 69 64 20 79 6f 75 72 0a 6f 70 70 6f 6e 65 6e 74 73 20 61 6e 64 20 63 61 70 74 75 72 65 0a 74 68 65 20 66 6c 61 67 73 20 61 73 20 71 75 69 63 6b 6c 79 20 61 73 0a 70 6f 73 73 69 62 6c 65 2e 53 68 6f 6f 74 20 61 66 74 65 72 0a 63 6f 6c 6c 65 63 74 69 6e 67 20 61 6c 6c 20 74 68 65 20 66 6c 61 67 73 0a 73 63 6f 72 65 20 61 6e 64 20 79 6f 75 20 6d 61 79 20 67 65 74 0a 61 20 62 6f 6e 75 73 21 0a 0a 50 61 73 73 20 74 68 65 20 62 61 6c 6c 20 61 73 20 66 61 73 74 20 61 73 0a 70 6f 73 73 69 62 6c 65 20 74 6f 20 61 6c 6c 20 31 30 0a 70 6c 61 79 65 72 73 7b 6e 6f 20 47 6f 61 6c 6b 65 65 70 65 72 7d 2e 0a 4e 6f 77 20 73 68 6f 6f 74 20 74 68 65 20 62 61 6c 6c 0a 74 6f 20 72 65 63 65 69 76 65 20 62 6f 6e 75 73 20 70 6f 69 6e 74 73 2e 0a 0a 0a 0a 53 68 6f 6f 74 20 74 68 65 20 62 61 6c 6c 20 61 6c 6f 6e 67 20 61 0a 73 65 74 20 70 61 74 68 20 74 6f 20 61 76 6f 69 64 20 74 68 65 0a 6f 70 70 6f 73 69 74 69 6f 6e 2e 61 69 6d 20 66 6f 72 20 74 68 65 0a 63 6f 72 6e 65 72 73 20 6f 66 20 74 68 65 20 6e 65 74 20 66 6f 72 0a 62 6f 6e 75 73 20 70 6f 69 6e 74 73 2e 0a 0a 0a 0a 54 61 6b 65 20 74 68 65 20 62 61 6c 6c 20 61 77 61 79 20 66 72 6f 6d 0a 74 68 65 20 61 74 74 61 63 6b 69 6e 67 20 74 65 61 6d 20 61 73 0a 73 6f 6f 6e 20 61 73 20 70 6f 73 73 69 62 6c 65 2e 41 66 74 65 72 0a 73 74 65 61 6c 69 6e 67 20 74 68 65 20 62 61 6c 6c 20 61 69 6d 0a 66 6f 72 20 61 20 67 6f 61 6c 20 74 6f 20 67 65 74 20 62 6f 6e 75 73 0a 70 6f 69 6e 74 73 2e 0a 0a 0a 45 69 74 68 65 72 20 61 69 6d 20 73 74 72 61 69 67 68 74 20 66 6f 72 0a 74 68 65 20 67 6f 61 6c 20 61 6c 6f 6e 67 20 61 20 73 65 74 0a 70 61 74 68 20 6f 72 20 6f 70 74 20 74 6f 20 63 65 6e 74 72 65 0a 74 68 65 20 62 61 6c 6c 20 77 68 65 6e 20 74 61 6b 69 6e 67 20 74 68 65 0a 63 6f 72 6e 65 72 20 6b 69 63 6b 2e 20 41 69 6d 20 66 6f 72 20 74 68 65 0a 63 6f 72 6e 65 72 73 20 6f 66 20 74 68 65 20 6e 65 74 20 74 6f 0a 67 65 74 20 62 6f 6e 75 73 20 70 6f 69 6e 74 73 2e 0a 0a 41 76 6f 69 64 20 74 68 65 20 77 61 6c 6c 20 61 6e 64 20 61 69 6d 0a 65 69 74 68 65 72 20 73 74 72 61 69 67 68 74 20 66 6f 72 20 67 6f 61 6c 0a 6f 72 20 74 72 79 20 61 20 63 65 6e 74 72 65 2e 41 69 6d 20 66 6f 72 0a 74 68 65 20 63 6f 72 6e 65 72 73 20 6f 66 20 74 68 65 20 6e 65 74 0a 74 6f 20 67 65 74 20 62 6f 6e 75 73 20 70 6f 69 6e 74 73 2e 0a 0a 0a 0a 0a 0a 0a 0a 0a 0a 0a 0a 00"
+replace = "44 72 69 62 6c 65 20 6f 73 20 61 64 76 65 72 73 61 72 69 6f 73 20 65 0a 70 65 67 75 65 20 61 73 20 62 61 6e 64 65 69 72 61 73 20 6f 0a 6d 61 69 73 20 72 61 70 69 64 6f 20 70 6f 73 73 69 76 65 6c 2e 0a 44 65 70 6f 69 73 20 64 65 20 70 65 67 61 72 20 74 6f 64 61 73 2c 0a 63 68 75 74 65 2c 20 6d 61 72 71 75 65 20 65 20 76 6f 63 65 0a 70 6f 64 65 20 67 61 6e 68 61 72 20 75 6d 20 62 6f 6e 75 73 21 0a 0a 0a 50 61 73 73 65 20 61 20 62 6f 6c 61 20 62 65 6d 20 72 61 70 69 64 6f 0a 61 6f 73 20 31 30 20 6a 6f 67 61 64 6f 72 65 73 7b 73 65 6d 0a 67 6f 6c 65 69 72 6f 7d 2e 20 44 65 70 6f 69 73 20 63 68 75 74 65 0a 70 61 72 61 20 67 61 6e 68 61 72 20 70 6f 6e 74 6f 73 20 64 65 0a 62 6f 6e 75 73 2e 0a 0a 0a 0a 43 68 75 74 65 20 61 20 62 6f 6c 61 20 6e 75 6d 61 20 72 6f 74 61 0a 64 65 66 69 6e 69 64 61 20 70 61 72 61 20 65 76 69 74 61 72 20 6f 73 0a 72 69 76 61 69 73 2e 20 4d 69 72 65 20 6e 6f 73 20 63 61 6e 74 6f 73 0a 64 6f 20 67 6f 6c 20 70 61 72 61 20 67 61 6e 68 61 72 0a 62 6f 6e 75 73 2e 0a 0a 0a 0a 54 6f 6d 65 20 61 20 62 6f 6c 61 20 64 6f 20 74 69 6d 65 0a 61 74 61 63 61 6e 74 65 20 6f 20 6d 61 69 73 20 72 61 70 69 64 6f 0a 70 6f 73 73 69 76 65 6c 2e 20 44 65 70 6f 69 73 20 64 65 0a 72 6f 75 62 61 2d 6c 61 2c 20 74 65 6e 74 65 20 6f 20 67 6f 6c 0a 70 61 72 61 20 67 61 6e 68 61 72 20 62 6f 6e 75 73 2e 0a 0a 0a 0a 41 6f 20 62 61 74 65 72 20 6f 20 65 73 63 61 6e 74 65 69 6f 2c 0a 6d 69 72 65 20 64 69 72 65 74 6f 20 6e 6f 20 67 6f 6c 20 70 6f 72 0a 75 6d 61 20 72 6f 74 61 20 64 65 66 69 6e 69 64 61 20 6f 75 0a 70 72 65 66 69 72 61 20 63 72 75 7a 61 72 20 61 20 62 6f 6c 61 2e 0a 4d 69 72 65 20 6e 6f 73 20 63 61 6e 74 6f 73 20 64 6f 20 67 6f 6c 0a 70 61 72 61 20 67 61 6e 68 61 72 20 62 6f 6e 75 73 2e 0a 0a 0a 45 76 69 74 65 20 61 20 62 61 72 72 65 69 72 61 20 65 20 6d 69 72 65 0a 64 69 72 65 74 6f 20 6e 6f 20 67 6f 6c 20 6f 75 20 74 65 6e 74 65 0a 75 6d 20 63 72 75 7a 61 6d 65 6e 74 6f 2e 20 4d 69 72 65 20 6e 6f 73 0a 63 61 6e 74 6f 73 20 64 6f 20 67 6f 6c 20 70 61 72 61 0a 67 61 6e 68 61 72 20 62 6f 6e 75 73 2e 0a 0a 0a 0a 0a 0a 0a 0a 0a 0a 0a 0a 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80013714
+expected = "4e 4f 2e 31 20 20 49 54 41 4c 59 20 31 2d 32 20 43 52 4f 41 54 49 41 0a 20 20 20 20 20 20 31 3a 31 34 20 49 54 41 4c 59 27 73 20 43 2e 4b 2e 0a 49 74 5f 73 65 65 6d 73 5f 6c 69 6b 65 5f 61 5f 64 65 66 65 61 74 5f 66 6f 72 0a 49 54 41 4c 59 5f 61 67 61 69 6e 73 74 5f 74 68 65 5f 74 61 6c 65 6e 74 65 64 0a 43 52 4f 41 54 49 41 2e 49 54 41 4c 59 5f 73 63 6f 72 65 64 5f 61 5f 67 6f 2d 0a 61 6c 5f 69 6e 5f 74 68 65 5f 73 65 63 6f 6e 64 5f 68 61 6c 66 2e 4e 6f 77 5f 0a 74 68 65 79 5f 61 72 65 5f 74 72 79 69 6e 67 5f 74 6f 5f 74 75 72 6e 5f 5f 5f 0a 74 68 65 5f 74 61 62 6c 65 73 5f 61 72 6f 75 6e 64 2e 5f 5f 5f 5f 5f 5f 5f 5f 0a 4e 4f 2e 32 20 20 47 45 52 4d 41 4e 59 20 32 2d 33 20 42 55 4c 47 41 52 49 41 0a 20 20 20 20 20 20 31 3a 30 32 20 47 45 52 4d 41 4e 59 27 73 20 46 2e 4b 2e 0a 41 6c 74 68 6f 75 67 68 5f 47 45 52 4d 41 4e 59 5f 68 61 64 5f 61 5f 32 5f 5f 0a 67 6f 61 6c 5f 6c 65 61 64 2c 74 68 65 79 5f 67 61 76 65 5f 42 55 4c 47 2d 5f 0a 41 52 49 41 5f 61 5f 70 65 6e 61 6c 74 79 2c 61 6e 64 5f 6e 6f 77 5f 74 68 2d 0a 65 79 5f 61 72 65 5f 62 65 68 69 6e 64 5f 62 79 5f 61 5f 67 6f 61 6c 2e 5f 5f 0a 42 55 4c 47 41 52 49 41 5f 69 73 5f 61 5f 64 65 6e 67 65 72 6f 75 73 5f 5f 5f 0a 74 65 61 6d 5f 74 6f 5f 68 61 6e 64 6c 65 2e 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 4e 4f 2e 33 20 20 45 4e 47 4c 41 4e 44 20 31 2d 33 20 42 52 41 5a 49 4c 0a 20 20 20 20 20 20 31 3a 35 34 20 45 4e 47 4c 41 4e 44 27 73 20 43 2e 4b 2e 0a 49 74 5f 69 73 5f 45 4e 47 4c 41 4e 44 2c 22 74 68 65 5f 68 6f 6d 65 5f 6f 66 0a 66 6f 6f 74 62 61 6c 6c 22 61 67 61 69 6e 73 74 22 74 68 65 5f 63 68 61 6d 2d 0a 70 69 6f 6e 73 22 42 52 41 5a 49 4c 2e 45 4e 47 4c 41 4e 44 5f 63 61 6e 5f 5f 0a 6e 6f 74 5f 65 6e 64 5f 74 68 65 5f 67 61 6d 65 5f 61 73 5f 69 74 5f 69 73 2c 0a 66 6f 72 5f 74 68 65 5f 73 61 6b 65 5f 6f 66 5f 74 68 65 69 72 5f 5f 5f 5f 5f 0a 70 72 69 64 65 2e 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 4e 4f 2e 34 20 20 47 45 52 4d 41 4e 59 20 30 2d 30 20 49 54 41 4c 59 0a 20 20 20 20 20 20 30 3a 35 36 20 47 45 52 4d 41 4e 59 27 73 20 46 2e 4b 2e 0a 47 45 52 4d 41 4e 59 5f 63 61 6e 5f 6e 6f 74 5f 73 63 6f 72 65 5f 61 5f 5f 5f 0a 67 6f 61 6c 5f 61 67 61 69 6e 73 74 5f 49 54 41 4c 59 2c 65 76 65 6e 5f 5f 5f 0a 74 68 6f 75 67 68 5f 74 68 65 5f 49 54 41 4c 49 41 4e 53 5f 61 72 65 5f 5f 5f 0a 70 6c 61 79 69 6e 67 5f 70 6f 6f 72 6c 79 2e 47 45 52 4d 41 4e 59 5f 77 61 2d 0a 6e 74 73 5f 74 6f 5f 74 75 72 6e 5f 74 68 65 5f 74 61 62 6c 65 73 5f 5f 5f 5f 0a 77 69 74 68 5f 74 68 69 73 5f 66 72 65 65 5f 6b 69 63 6b 2e 5f 5f 5f 5f 5f 5f 0a 4e 4f 2e 35 20 20 54 55 52 4b 45 59 20 31 2d 31 20 53 57 45 44 45 4e 0a 20 20 20 20 20 30 3a 34 39 54 55 52 4b 45 59 27 73 20 54 48 52 4f 57 20 49 4e 0a 54 55 52 4b 45 59 5f 69 73 5f 64 6f 69 6e 67 5f 65 78 74 72 65 6d 65 6c 79 5f 0a 77 65 6c 6c 5f 61 67 61 69 6e 73 74 5f 53 57 45 44 45 4e 2c 77 68 6f 5f 5f 5f 0a 68 61 76 65 5f 62 65 65 6e 5f 70 6c 61 79 69 6e 67 5f 77 69 74 68 5f 5f 5f 5f 0a 74 68 65 69 72 5f 62 65 73 74 5f 74 65 61 6d 2e 4f 6e 65 5f 6d 6f 72 65 5f 5f 0a 67 6f 61 6c 5f 66 6f 72 5f 61 5f 68 69 73 74 6f 72 69 63 61 6c 5f 77 69 6e 2e 0a 5f 5f 0a 4e 4f 2e 36 20 20 42 45 4c 47 49 55 4d 20 31 2d 31 20 53 50 41 49 4e 0a 20 20 20 20 20 20 30 3a 34 32 20 42 45 4c 47 49 55 4d 27 73 20 46 2e 4b 2e 0a 49 6e 5f 74 68 65 5f 6c 61 73 74 5f 67 61 6d 65 2c 77 68 65 6e 5f 74 68 65 79 0a 66 61 63 65 64 5f 65 61 63 68 5f 6f 74 68 65 72 2c 42 45 4c 47 49 55 4d 5f 5f 0a 77 65 72 65 5f 73 6f 75 6e 64 6c 79 5f 62 65 61 74 65 6e 2e 41 6c 74 68 2d 5f 0a 6f 75 67 68 5f 6d 61 6e 79 5f 6b 65 79 5f 70 6c 61 79 65 72 73 5f 61 72 65 5f 0a 6f 75 74 2c 74 68 69 73 5f 74 69 6d 65 5f 74 68 65 79 5f 77 61 6e 74 5f 74 6f 0a 6d 61 6b 65 5f 69 74 5f 65 76 65 6e 2e 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 4e 4f 2e 37 20 20 52 4f 4d 41 4e 49 41 20 30 2d 31 20 50 4f 4c 41 4e 44 0a 20 20 20 20 20 20 31 3a 34 33 20 52 4f 4d 41 4e 49 41 27 73 20 46 2e 4b 2e 0a 52 4f 4d 41 4e 49 41 5f 69 73 5f 69 6e 5f 67 6f 6f 64 5f 63 6f 6e 64 69 74 2d 0a 69 6f 6e 2e 45 76 65 6e 5f 74 68 6f 75 67 68 5f 74 68 65 79 5f 68 61 76 65 5f 0a 6c 65 74 5f 50 4f 4c 41 4e 44 5f 74 61 6b 65 5f 74 68 65 5f 6c 65 61 64 2c 5f 0a 74 68 65 72 65 5f 69 73 5f 70 6c 65 6e 74 79 5f 6f 66 5f 74 69 6d 65 5f 74 6f 0a 74 75 72 6e 5f 69 74 5f 61 72 6f 75 6e 64 2e 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 5f 5f 0a 4e 4f 2e 38 20 20 53 43 4f 54 4c 41 4e 44 20 30 2d 30 20 52 55 53 53 49 41 0a 20 20 20 20 20 20 31 3a 32 34 20 53 43 4f 54 4c 41 4e 44 27 73 20 47 2e 4b 2e 0a 53 43 4f 54 4c 41 4e 44 5f 69 73 5f 65 61 67 65 72 5f 66 6f 72 5f 61 5f 5f 5f 0a 74 69 63 6b 65 74 5f 74 6f 5f 45 4e 47 4c 41 4e 44 5f 66 6f 72 5f 5f 5f 5f 5f 0a 74 68 65 5f 66 69 6e 61 6c 73 2e 54 68 65 5f 6d 6f 73 74 5f 69 6d 70 6f 72 2d 0a 74 61 6e 74 5f 74 68 69 6e 67 5f 74 6f 5f 64 6f 2c 69 73 5f 74 6f 5f 5f 5f 5f 0a 64 65 66 65 61 74 5f 52 55 53 53 49 41 5f 72 69 67 68 74 5f 6e 6f 77 2e 5f 5f 0a 0a 4e 4f 2e 39 20 20 50 4f 52 54 55 47 41 4c 20 30 2d 31 20 49 52 45 4c 41 4e 44 0a 20 20 20 20 20 20 30 3a 33 38 20 50 4f 52 54 55 47 41 4c 27 73 20 46 2e 4b 2e 0a 50 4f 52 54 55 47 41 4c 5f 68 61 76 65 5f 72 65 67 61 69 6e 65 64 5f 5f 5f 5f 0a 74 68 65 69 72 5f 6f 6c 64 5f 73 74 72 6f 6e 67 5f 66 6f 72 6d 2e 42 75 74 5f 0a 74 68 65 79 5f 68 61 76 65 5f 6a 75 73 74 5f 63 6f 6e 63 65 64 65 64 5f 61 6e 0a 6f 77 6e 5f 67 6f 61 6c 2e 43 6f 6e 63 65 6e 74 72 61 74 65 5f 61 6e 64 5f 5f 0a 79 6f 75 5f 6d 61 79 5f 79 65 74 5f 77 69 6e 2e 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 4e 4f 2e 31 30 20 41 52 47 45 4e 54 49 4e 41 20 32 2d 32 20 42 52 41 5a 49 4c 0a 20 20 20 20 20 20 30 3a 34 39 20 41 52 47 45 4e 54 49 4e 41 27 73 20 46 2e 4b 2e 0a 42 52 41 5a 49 4c 5f 61 72 65 5f 73 74 72 6f 6e 67 2e 54 68 65 79 5f 73 65 2d 0a 65 6d 5f 6c 69 6b 65 5f 74 68 65 79 5f 63 61 6e 5f 73 63 6f 72 65 5f 66 72 2d 0a 6f 6d 5f 61 6e 79 77 68 65 72 65 2e 42 75 74 5f 74 68 69 73 5f 69 73 5f 5f 5f 0a 66 6f 72 5f 74 68 65 5f 73 6f 75 74 68 5f 61 6d 65 72 69 63 61 6e 5f 63 68 2d 0a 61 6d 70 69 6f 6e 73 68 69 70 2c 73 6f 5f 41 52 47 45 4e 54 49 4e 41 5f 5f 5f 0a 6d 75 73 74 5f 66 69 67 68 74 5f 62 61 63 6b 2e 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 4e 4f 2e 31 31 20 48 4f 4c 4c 41 4e 44 20 31 2d 33 20 43 5a 45 43 48 2e 52 45 50 2e 0a 20 20 20 20 20 20 31 3a 33 38 20 48 4f 4c 4c 41 4e 44 27 73 20 46 2e 4b 2e 0a 48 4f 4c 4c 41 4e 44 27 73 5f 64 65 66 65 6e 63 65 5f 68 61 73 5f 5f 5f 5f 5f 0a 62 65 65 6e 5f 73 68 61 74 74 65 72 65 64 5f 69 6e 5f 74 68 65 5f 73 65 63 2d 0a 6f 6e 64 5f 68 61 6c 66 2e 55 6e 6c 65 73 73 5f 74 68 65 69 72 5f 6f 66 66 2d 0a 65 6e 63 65 5f 73 74 61 72 74 73 5f 73 6f 6d 65 74 68 69 6e 67 2c 74 68 65 79 0a 68 61 76 65 5f 6e 6f 5f 63 68 6f 69 63 65 5f 62 75 74 5f 74 6f 5f 5f 5f 5f 5f 0a 6c 6f 73 65 2e 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 4e 4f 2e 31 32 20 45 4e 47 4c 41 4e 44 20 31 2d 31 20 4a 41 50 41 4e 0a 20 20 20 20 20 20 30 3a 30 32 20 45 4e 47 4c 41 4e 44 27 73 20 43 2e 4b 2e 0a 55 6e 62 65 6c 69 65 76 61 62 6c 79 2c 45 4e 47 4c 41 4e 44 5f 63 6f 6e 63 2d 0a 65 64 65 64 5f 61 5f 67 6f 61 6c 5f 74 6f 5f 61 5f 63 6f 75 6e 74 72 79 5f 5f 0a 66 72 6f 6d 5f 41 53 49 41 2e 49 74 5f 77 69 6c 6c 5f 62 65 5f 6a 75 73 74 5f 0a 61 73 5f 62 61 64 5f 61 73 5f 6c 6f 73 69 6e 67 5f 69 66 5f 74 68 65 5f 5f 5f 0a 67 61 6d 65 5f 65 6e 64 73 5f 69 6e 5f 61 5f 74 69 65 2e 5f 5f 5f 5f 5f 5f 5f 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 00 00 00 00"
+replace = "4e 4f 2e 31 20 20 49 54 41 4c 49 41 20 31 2d 32 20 43 52 4f 41 43 49 41 0a 20 20 20 20 20 20 31 3a 31 34 20 45 53 43 41 4e 54 2e 20 49 54 41 4c 49 41 0a 50 61 72 65 63 65 5f 64 65 72 72 6f 74 61 5f 64 61 5f 49 54 41 4c 49 41 0a 64 69 61 6e 74 65 5f 64 61 5f 74 61 6c 65 6e 74 6f 73 61 0a 43 52 4f 41 43 49 41 2e 5f 41 5f 49 54 41 4c 49 41 5f 66 65 7a 5f 75 6d 0a 67 6f 6c 5f 6e 6f 5f 32 6f 5f 74 65 6d 70 6f 5f 65 5f 61 67 6f 72 61 5f 5f 5f 0a 74 65 6e 74 61 5f 76 69 72 61 72 5f 6f 5f 6a 6f 67 6f 2e 5f 5f 5f 5f 5f 5f 5f 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 4e 4f 2e 32 20 20 41 4c 45 4d 41 4e 48 41 20 32 2d 33 20 42 55 4c 47 41 52 49 41 0a 20 20 20 20 20 20 31 3a 30 32 20 46 41 4c 54 41 20 41 4c 45 4d 41 4e 48 41 0a 41 5f 41 4c 45 4d 41 4e 48 41 5f 76 65 6e 63 69 61 5f 70 6f 72 5f 32 5f 5f 5f 0a 67 6f 6c 73 2c 5f 6d 61 73 5f 63 65 64 65 75 5f 75 6d 5f 70 65 6e 61 6c 74 69 0a 65 5f 61 67 6f 72 61 5f 70 65 72 64 65 5f 70 6f 72 5f 75 6d 5f 67 6f 6c 2e 0a 41 5f 42 55 4c 47 41 52 49 41 5f 65 5f 75 6d 5f 74 69 6d 65 5f 5f 5f 5f 5f 5f 0a 70 65 72 69 67 6f 73 6f 2e 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 4e 4f 2e 33 20 20 49 4e 47 4c 41 54 45 52 52 41 20 31 2d 33 20 42 52 41 53 49 4c 0a 20 20 20 20 31 3a 35 34 20 45 53 43 41 4e 54 2e 20 49 4e 47 4c 41 54 45 52 52 41 0a 45 5f 61 5f 49 4e 47 4c 41 54 45 52 52 41 2c 5f 22 62 65 72 63 6f 5f 64 6f 0a 66 75 74 65 62 6f 6c 22 2c 5f 63 6f 6e 74 72 61 5f 6f 0a 22 63 61 6d 70 65 61 6f 22 5f 42 52 41 53 49 4c 2e 5f 50 6f 72 5f 5f 5f 5f 5f 0a 6f 72 67 75 6c 68 6f 2c 5f 61 5f 49 4e 47 4c 41 54 45 52 52 41 5f 6e 61 6f 0a 70 6f 64 65 5f 64 65 69 78 61 72 5f 6f 5f 6a 6f 67 6f 5f 61 63 61 62 61 72 5f 0a 61 73 73 69 6d 2e 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 4e 4f 2e 34 20 20 41 4c 45 4d 41 4e 48 41 20 30 2d 30 20 49 54 41 4c 49 41 0a 20 20 20 20 20 20 30 3a 35 36 20 46 41 4c 54 41 20 41 4c 45 4d 41 4e 48 41 0a 41 5f 41 4c 45 4d 41 4e 48 41 5f 6e 61 6f 5f 63 6f 6e 73 65 67 75 65 5f 5f 5f 0a 6d 61 72 63 61 72 5f 63 6f 6e 74 72 61 5f 61 5f 49 54 41 4c 49 41 2c 5f 5f 5f 0a 65 6d 62 6f 72 61 5f 6f 73 5f 49 54 41 4c 49 41 4e 4f 53 5f 6a 6f 67 75 65 6d 0a 6d 61 6c 2e 5f 41 5f 41 4c 45 4d 41 4e 48 41 5f 71 75 65 72 5f 6d 75 64 61 72 0a 6f 5f 6a 6f 67 6f 5f 6e 65 73 74 61 5f 66 61 6c 74 61 2e 5f 5f 5f 5f 5f 5f 5f 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 4e 4f 2e 35 20 20 54 55 52 51 55 49 41 20 31 2d 31 20 53 55 45 43 49 41 0a 20 20 20 20 20 30 3a 34 39 20 4c 41 54 45 52 41 4c 20 54 55 52 51 55 49 41 0a 41 5f 54 55 52 51 55 49 41 5f 76 61 69 5f 6d 75 69 74 6f 5f 62 65 6d 5f 5f 5f 0a 63 6f 6e 74 72 61 5f 61 5f 53 55 45 43 49 41 2c 5f 71 75 65 5f 6a 6f 67 61 5f 0a 63 6f 6d 5f 73 65 75 5f 6d 65 6c 68 6f 72 5f 74 69 6d 65 2e 5f 4d 61 69 73 5f 0a 75 6d 5f 67 6f 6c 5f 70 61 72 61 5f 75 6d 61 5f 76 69 74 6f 72 69 61 5f 5f 5f 0a 68 69 73 74 6f 72 69 63 61 2e 0a 5f 5f 0a 4e 4f 2e 36 20 20 42 45 4c 47 49 43 41 20 31 2d 31 20 45 53 50 41 4e 48 41 0a 20 20 20 20 20 20 30 3a 34 32 20 46 41 4c 54 41 20 42 45 4c 47 49 43 41 0a 4e 6f 5f 75 6c 74 69 6d 6f 5f 63 6f 6e 66 72 6f 6e 74 6f 2c 5f 61 0a 42 45 4c 47 49 43 41 5f 6c 65 76 6f 75 5f 75 6d 61 5f 73 75 72 72 61 2e 5f 5f 0a 4d 65 73 6d 6f 5f 73 65 6d 5f 76 61 72 69 6f 73 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 74 69 74 75 6c 61 72 65 73 2c 5f 64 65 73 74 61 5f 76 65 7a 5f 71 75 65 72 5f 0a 64 61 72 5f 6f 5f 74 72 6f 63 6f 2e 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 4e 4f 2e 37 20 20 52 4f 4d 45 4e 49 41 20 30 2d 31 20 50 4f 4c 4f 4e 49 41 0a 20 20 20 20 20 20 31 3a 34 33 20 46 41 4c 54 41 20 52 4f 4d 45 4e 49 41 0a 41 5f 52 4f 4d 45 4e 49 41 5f 65 73 74 61 5f 65 6d 5f 62 6f 61 0a 66 61 73 65 2e 5f 45 6d 62 6f 72 61 5f 74 65 6e 68 61 5f 64 65 69 78 61 64 6f 0a 61 5f 50 4f 4c 4f 4e 49 41 5f 73 61 69 72 5f 6e 61 5f 66 72 65 6e 74 65 2c 5f 0a 68 61 5f 74 65 6d 70 6f 5f 64 65 5f 73 6f 62 72 61 5f 70 61 72 61 0a 76 69 72 61 72 2e 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 5f 5f 0a 4e 4f 2e 38 20 20 45 53 43 4f 43 49 41 20 30 2d 30 20 52 55 53 53 49 41 0a 20 20 20 20 20 20 31 3a 32 34 20 54 2e 20 4d 45 54 41 20 45 53 43 4f 43 49 41 0a 41 5f 45 53 43 4f 43 49 41 5f 71 75 65 72 5f 6d 75 69 74 6f 5f 61 5f 5f 5f 5f 0a 76 61 67 61 5f 70 61 72 61 5f 61 73 5f 66 69 6e 61 69 73 5f 6e 61 5f 5f 5f 5f 0a 49 4e 47 4c 41 54 45 52 52 41 2e 5f 4f 5f 6d 61 69 73 0a 69 6d 70 6f 72 74 61 6e 74 65 5f 65 5f 76 65 6e 63 65 72 5f 61 5f 5f 5f 5f 5f 0a 52 55 53 53 49 41 5f 61 67 6f 72 61 2e 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 0a 4e 4f 2e 39 20 20 50 4f 52 54 55 47 41 4c 20 30 2d 31 20 49 52 4c 41 4e 44 41 0a 20 20 20 20 20 20 30 3a 33 38 20 46 41 4c 54 41 20 50 4f 52 54 55 47 41 4c 0a 50 4f 52 54 55 47 41 4c 5f 72 65 63 75 70 65 72 6f 75 5f 61 5f 76 65 6c 68 61 0a 62 6f 61 5f 66 6f 72 6d 61 2c 5f 6d 61 73 5f 61 63 61 62 61 5f 64 65 5f 5f 5f 0a 73 6f 66 72 65 72 5f 75 6d 5f 67 6f 6c 5f 63 6f 6e 74 72 61 2e 0a 43 6f 6e 63 65 6e 74 72 65 2d 73 65 5f 65 5f 61 69 6e 64 61 5f 64 61 5f 5f 5f 0a 70 61 72 61 5f 76 65 6e 63 65 72 2e 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 4e 4f 2e 31 30 20 41 52 47 45 4e 54 49 4e 41 20 32 2d 32 20 42 52 41 53 49 4c 0a 20 20 20 20 20 20 30 3a 34 39 20 46 41 4c 54 41 20 41 52 47 45 4e 54 49 4e 41 0a 4f 5f 42 52 41 53 49 4c 5f 65 5f 66 6f 72 74 65 5f 65 5f 70 61 72 65 63 65 0a 6d 61 72 63 61 72 5f 64 65 5f 71 75 61 6c 71 75 65 72 5f 6c 75 67 61 72 2e 0a 4d 61 73 5f 76 61 6c 65 5f 6f 5f 63 61 6d 70 65 6f 6e 61 74 6f 5f 5f 5f 5f 5f 0a 73 75 6c 2d 61 6d 65 72 69 63 61 6e 6f 2c 5f 65 5f 61 0a 41 52 47 45 4e 54 49 4e 41 5f 70 72 65 63 69 73 61 5f 72 65 61 67 69 72 2e 5f 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 4e 4f 2e 31 31 20 48 4f 4c 41 4e 44 41 20 31 2d 33 20 52 45 50 2e 54 43 48 45 43 41 0a 20 20 20 20 20 20 31 3a 33 38 20 46 41 4c 54 41 20 48 4f 4c 41 4e 44 41 0a 41 5f 64 65 66 65 73 61 5f 64 61 5f 48 4f 4c 41 4e 44 41 5f 66 6f 69 5f 5f 5f 0a 64 65 73 74 72 6f 63 61 64 61 5f 6e 6f 5f 32 6f 5f 74 65 6d 70 6f 2e 5f 53 65 0a 6f 5f 61 74 61 71 75 65 5f 6e 61 6f 5f 63 72 69 61 72 5f 61 6c 67 6f 2c 0a 73 6f 5f 72 65 73 74 61 72 61 5f 61 5f 64 65 72 72 6f 74 61 2e 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 4e 4f 2e 31 32 20 49 4e 47 4c 41 54 45 52 52 41 20 31 2d 31 20 4a 41 50 41 4f 0a 20 20 20 20 30 3a 30 32 20 45 53 43 41 4e 54 2e 20 49 4e 47 4c 41 54 45 52 52 41 0a 49 6e 63 72 69 76 65 6c 3a 5f 61 5f 49 4e 47 4c 41 54 45 52 52 41 0a 73 6f 66 72 65 75 5f 75 6d 5f 67 6f 6c 5f 64 65 5f 75 6d 5f 70 61 69 73 5f 5f 0a 64 61 5f 41 53 49 41 2e 5f 53 65 5f 6f 5f 6a 6f 67 6f 5f 61 63 61 62 61 72 5f 0a 65 6d 70 61 74 61 64 6f 2c 5f 73 65 72 61 5f 74 61 6f 5f 72 75 69 6d 5f 5f 5f 0a 71 75 61 6e 74 6f 5f 70 65 72 64 65 72 2e 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 5f 0a 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80014164
+expected = "50 6c 65 61 73 65 0a 20 73 65 6c 65 63 74 0a 0a 20 74 68 65 20 6f 72 64 65 72 2e 00"
+replace = "46 61 76 6f 72 0a 20 65 73 63 6f 6c 68 65 72 0a 0a 20 61 20 6f 72 64 65 6d 2e 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80014180
+expected = "4f 2e 4b 2e 3f 0a 0a 20 20 59 45 53 20 2f 20 4e 4f 00 00 00"
+replace = "4f 2e 4b 2e 3f 0a 0a 20 53 49 4d 20 2f 20 4e 41 4f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80014214
+expected = "31 73 74 00"
+replace = "31 6f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80014219
+expected = "32 6e 64 00 00"
+replace = "32 6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001421E
+expected = "33 72 64 00 00"
+replace = "33 6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80014223
+expected = "34 74 68 00 00"
+replace = "34 6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80014248
+expected = "4f 57 4e 20 47 4f 41 4c 00 00 00 00"
+replace = "47 4f 4c 20 43 4f 4e 54 52 41 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001486C
+expected = "73 74 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80014870
+expected = "6e 64 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80014874
+expected = "72 64 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80014878
+expected = "74 68 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001487C
+expected = "4e 45 58 54 20 47 41 4d 45 20 20 20 20 56 53 00"
+replace = "50 52 4f 58 2e 4a 4f 47 4f 20 20 20 20 56 53 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015184
+expected = "50 6c 65 61 73 65 0a 20 73 65 6c 65 63 74 0a 0a 74 68 65 20 6b 69 63 6b 65 72 2e 00"
+replace = "46 61 76 6f 72 0a 20 65 73 63 6f 6c 68 65 72 0a 0a 6f 20 62 61 74 65 64 6f 72 2e 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800151A0
+expected = "4f 2e 4b 2e 3f 0a 0a 20 20 59 45 53 20 2f 20 4e 4f 00 00 00"
+replace = "4f 2e 4b 2e 3f 0a 0a 20 53 49 4d 20 2f 20 4e 41 4f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015400
+expected = "4e 45 58 54 20 47 41 4d 45 20 20 20 20 56 53 00"
+replace = "50 52 4f 58 2e 4a 4f 47 4f 20 20 20 20 56 53 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015668
+expected = "56 61 63 61 6e 74 20 62 6c 6f 63 6b 20 69 73 20 6c 65 73 73 20 74 68 61 6e 0a 72 65 71 75 69 72 65 64 21 20 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00"
+replace = "46 61 6c 74 61 6d 20 62 6c 6f 63 6f 73 20 6c 69 76 72 65 73 21 0a 49 6d 70 6f 73 73 69 76 65 6c 20 53 41 4c 56 41 52 21 00 00 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001569C
+expected = "4e 6f 20 66 69 6c 65 21 00 00 00 00"
+replace = "53 65 6d 20 61 72 71 21 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800156A8
+expected = "4d 65 6d 6f 72 79 20 63 61 72 64 20 69 73 20 75 6e 66 6f 72 6d 61 74 74 65 64 21 0a 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00"
+replace = "4d 65 6d 6f 72 79 20 43 61 72 64 20 6e 61 6f 20 66 6f 72 6d 61 74 61 64 6f 21 0a 4e 61 6f 20 66 6f 69 20 53 41 4c 56 4f 21 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800156D4
+expected = "4e 6f 20 4d 65 6d 6f 72 79 20 63 61 72 64 21 0a 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00"
+replace = "53 65 6d 20 4d 65 6d 6f 72 79 20 43 61 72 64 0a 4e 61 6f 20 66 6f 69 20 53 41 4c 56 4f 21 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800156F4
+expected = "52 65 61 64 20 65 72 72 6f 72 21 00"
+replace = "45 72 72 6f 20 61 6f 20 6c 65 72 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015700
+expected = "20 20 4e 6f 77 20 6c 6f 61 64 69 6e 67 2e 2e 2e 00 00 00 00"
+replace = "20 20 43 61 72 72 65 67 61 6e 64 6f 2e 2e 2e 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015714
+expected = "20 20 20 4e 4f 20 44 41 54 41 00 00"
+replace = "20 53 45 4d 20 44 41 44 4f 53 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001572C
+expected = "20 53 43 45 4e 41 52 49 4f 20 20 20 20 20 20 20 20 20 20 20 20 46 49 4c 45 00 00 00"
+replace = "20 43 45 4e 41 52 49 4f 20 20 20 20 20 20 20 20 20 20 20 20 20 41 52 51 2e 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015748
+expected = "20 20 20 20 4c 6f 61 64 20 77 68 69 63 68 20 66 69 6c 65 20 3f 00 00 00"
+replace = "20 20 43 61 72 72 65 67 61 72 20 71 75 61 6c 20 61 72 71 2e 3f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015760
+expected = "20 53 74 61 72 74 20 77 69 74 68 20 77 68 69 63 68 20 66 69 6c 65 20 3f 00 00 00 00"
+replace = "20 49 6e 69 63 69 61 72 20 63 6f 6d 20 71 75 61 6c 20 61 72 71 2e 3f 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001577C
+expected = "20 53 74 61 72 74 20 77 69 74 68 20 74 68 69 73 20 66 69 6c 65 20 3f 00"
+replace = "20 49 6e 69 63 69 61 72 20 63 6f 6d 20 65 73 74 65 20 61 72 71 2e 3f 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015794
+expected = "20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 59 45 53 20 2f 20 4e 4f 00 00 00"
+replace = "20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 53 49 4d 20 2f 20 4e 41 4f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800157B0
+expected = "20 44 69 64 20 79 6f 75 20 77 61 6e 74 20 74 68 69 73 20 64 61 74 61 3f 00 00 00 00"
+replace = "20 51 75 65 72 20 6d 65 73 6d 6f 20 65 73 74 65 73 20 64 61 64 6f 73 3f 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800157CC
+expected = "20 50 72 65 76 69 6f 75 73 20 64 61 74 61 20 77 69 6c 6c 20 62 65 00 00"
+replace = "20 44 61 64 6f 73 20 61 6e 74 69 67 6f 73 20 73 65 72 61 6f 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800157E4
+expected = "20 64 65 6c 65 74 65 64 2e 20 4f 4b 3f 20 20 20 20 59 45 53 20 2f 20 4e 4f 00 00 00"
+replace = "20 61 70 61 67 61 64 6f 73 2e 20 4f 4b 3f 20 20 53 49 4d 20 2f 20 4e 41 4f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015820
+expected = "59 4f 55 52 20 52 45 43 4f 52 44 00"
+replace = "53 55 41 20 4d 41 52 43 41 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001582C
+expected = "54 49 4d 45 20 20 20 20 20 20 20 20 20 20 25 32 73 3a 25 32 73 3a 25 32 73 0a 54 49 4d 45 20 53 43 4f 52 45 20 20 20 20 20 20 20 20 20 25 33 73 00 00 00 00"
+replace = "54 45 4d 50 4f 20 20 20 20 20 20 20 20 20 25 32 73 3a 25 32 73 3a 25 32 73 0a 50 4f 4e 54 4f 53 20 54 45 4d 50 4f 20 20 20 20 20 20 20 25 33 73 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015860
+expected = "42 4f 4e 55 53 20 54 49 4d 45 20 20 20 20 25 32 73 3a 25 32 73 3a 25 32 73 0a 42 4f 4e 55 53 20 53 43 4f 52 45 20 20 20 20 20 20 20 20 25 33 73 00 00 00 00"
+replace = "54 45 4d 50 4f 20 42 4f 4e 55 53 20 20 20 25 32 73 3a 25 32 73 3a 25 32 73 0a 50 4f 4e 54 4f 53 20 42 4f 4e 55 53 20 20 20 20 20 20 20 25 33 73 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015894
+expected = "54 4f 54 41 4c 20 53 43 4f 52 45 20 20 20 20 20 20 20 20 25 33 73 00 00"
+replace = "50 4f 4e 54 4f 53 20 54 4f 54 41 49 53 20 20 20 20 20 20 25 33 73 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800158AC
+expected = "47 72 65 61 74 21 20 49 74 27 73 20 61 20 6e 65 77 0a 72 65 63 6f 72 64 21 0a 55 6e 62 65 6c 69 65 76 61 62 6c 65 21 21 00 00 00 00"
+replace = "4f 74 69 6d 6f 21 20 45 20 75 6d 20 6e 6f 76 6f 0a 72 65 63 6f 72 64 65 21 0a 49 6e 61 63 72 65 64 69 74 61 76 65 6c 21 21 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800158D8
+expected = "47 6f 6f 64 20 62 75 74 20 74 72 79 20 68 61 72 64 65 72 0a 66 6f 72 20 74 68 65 20 72 65 63 6f 72 64 2e 00"
+replace = "42 6f 6d 2c 20 6d 61 73 20 73 65 20 65 73 66 6f 72 63 65 0a 70 65 6c 6f 20 72 65 63 6f 72 64 65 2e 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800158FC
+expected = "59 6f 75 20 6a 75 73 74 20 6d 69 73 73 65 64 20 61 0a 6e 65 77 20 72 65 63 6f 72 64 2e 0a 54 72 79 20 61 67 61 69 6e 21 00 00 00 00"
+replace = "51 75 61 73 65 20 75 6d 20 6e 6f 76 6f 0a 72 65 63 6f 72 64 65 2e 0a 54 65 6e 74 65 20 64 65 20 6e 6f 76 6f 21 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015928
+expected = "44 6f 6e 27 74 20 62 65 20 74 6f 6f 0a 69 6d 70 72 65 73 73 65 64 2e 49 74 27 73 0a 6f 6e 6c 79 20 61 6e 20 61 76 65 72 61 67 65 0a 72 65 63 6f 72 64 2e 00"
+replace = "4e 61 6f 20 73 65 20 61 6e 69 6d 65 0a 6d 75 69 74 6f 2e 20 45 20 73 6f 20 75 6d 0a 72 65 73 75 6c 74 61 64 6f 0a 6d 65 64 69 61 6e 6f 2e 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001595C
+expected = "4e 6f 74 20 67 6f 6f 64 20 65 6e 6f 75 67 68 2e 0a 50 72 61 63 74 69 63 65 20 68 61 72 64 65 72 0a 6e 65 78 74 20 74 69 6d 65 21 00"
+replace = "4e 61 6f 20 66 6f 69 20 62 6f 6d 2e 0a 54 72 65 69 6e 65 20 6d 61 69 73 20 6e 61 0a 70 72 6f 78 69 6d 61 20 76 65 7a 21 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015988
+expected = "50 6c 65 61 73 65 20 74 72 79 20 68 61 72 64 65 72 0a 6e 65 78 74 20 74 69 6d 65 2e 00 00 00 00"
+replace = "45 73 66 6f 72 63 65 2d 73 65 20 6d 61 69 73 0a 6e 61 20 70 72 6f 78 69 6d 61 20 76 65 7a 2e 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015A0C
+expected = "74 68 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015A10
+expected = "73 74 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015A14
+expected = "6e 64 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015A18
+expected = "72 64 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015A1C
+expected = "74 68 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015A20
+expected = "54 4f 44 41 59 27 53 20 47 41 4d 45 00 00 00 00"
+replace = "4a 4f 47 4f 20 44 45 20 48 4f 4a 45 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015B24
+expected = "52 65 73 65 74 20 61 6c 6c 20 64 61 74 61 2e 00"
+replace = "5a 65 72 61 72 20 6f 73 20 64 61 64 6f 73 2e 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015B34
+expected = "20 20 53 41 56 45 20 3f 00 00 00 00"
+replace = "53 41 4c 56 41 52 20 3f 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015B40
+expected = "20 56 61 63 61 6e 74 20 62 6c 6f 63 6b 20 69 73 0a 6c 65 73 73 20 74 68 61 6e 20 72 65 71 75 69 72 65 64 21 00 00 00 00"
+replace = "20 46 61 6c 74 61 6d 20 62 6c 6f 63 6f 73 0a 6c 69 76 72 65 73 21 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015B68
+expected = "20 4e 6f 20 66 69 6c 65 21 00 00 00"
+replace = "20 53 65 6d 20 61 72 71 21 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015B74
+expected = "20 4d 65 6d 6f 72 79 20 63 61 72 64 20 69 73 0a 20 20 20 20 75 6e 66 6f 72 6d 61 74 74 65 64 21 00 00 00 00"
+replace = "20 4d 65 6d 6f 72 79 20 43 61 72 64 20 6e 61 6f 0a 20 20 20 20 66 6f 72 6d 61 74 61 64 6f 21 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015B98
+expected = "20 4e 6f 20 4d 65 6d 6f 72 79 20 63 61 72 64 21 00 00 00 00"
+replace = "20 53 65 6d 20 4d 65 6d 6f 72 79 20 43 61 72 64 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015BAC
+expected = "20 57 72 69 74 65 20 65 72 72 6f 72 21 00 00 00"
+replace = "45 72 72 6f 20 67 72 61 76 61 63 61 6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015BBC
+expected = "52 65 70 6c 61 63 65 0a 20 20 20 20 20 77 68 6f 73 65 20 20 6e 61 6d 65 3f 00 00 00"
+replace = "54 72 6f 63 61 72 20 6f 20 6e 6f 6d 65 0a 20 20 20 20 20 64 65 20 71 75 65 6d 3f 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015BD8
+expected = "20 20 4d 6f 76 65 20 20 63 75 72 73 6f 72 2e 0a 20 49 6e 73 65 72 74 20 20 73 70 61 63 65 2e 00"
+replace = "20 20 4d 6f 76 65 72 20 63 75 72 73 6f 72 2e 0a 20 49 6e 73 65 72 69 72 20 65 73 70 61 63 6f 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015BF8
+expected = "52 65 70 6c 61 63 65 20 70 72 65 76 69 6f 75 73 0a 20 20 20 20 64 61 74 61 3f 00 00"
+replace = "53 75 62 73 74 69 74 75 69 72 20 6f 73 0a 20 20 20 20 64 61 64 6f 73 3f 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015C14
+expected = "20 20 20 43 61 6e 73 65 6c 2e 00 00"
+replace = "20 43 61 6e 63 65 6c 61 72 2e 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015C20
+expected = "20 20 53 41 56 45 20 3f 0a 20 20 20 20 20 20 20 20 59 45 53 2f 4e 4f 00"
+replace = "53 41 4c 56 41 52 20 3f 0a 20 20 20 20 20 20 20 53 49 4d 2f 4e 41 4f 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015C38
+expected = "20 20 4e 6f 77 20 73 61 76 69 6e 67 2e 2e 2e 00"
+replace = "20 20 53 61 6c 76 61 6e 64 6f 2e 2e 2e 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015D5C
+expected = "73 74 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015D60
+expected = "6e 64 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015D64
+expected = "72 64 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015D68
+expected = "74 68 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015D6C
+expected = "20 4e 45 58 54 20 47 41 4d 45 20 20 20 20 56 53 00 00 00 00"
+replace = "20 50 52 4f 58 2e 4a 4f 47 4f 20 20 20 20 56 53 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015DA4
+expected = "74 68 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015DA8
+expected = "73 74 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015DAC
+expected = "6e 64 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015DB0
+expected = "72 64 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015DB4
+expected = "74 68 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015DB8
+expected = "4e 45 58 54 20 47 41 4d 45 20 20 20 20 76 73 00"
+replace = "50 52 4f 58 2e 4a 4f 47 4f 20 20 20 20 76 73 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015DE4
+expected = "4c 45 41 47 55 45 20 20 20 53 54 41 4e 44 49 4e 47 53 00 00"
+replace = "43 4c 41 53 53 49 46 49 43 41 43 41 4f 20 4c 49 47 41 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015DF8
+expected = "4c 45 41 47 55 45 20 50 4f 49 4e 54 20 54 41 42 4c 45 00 00"
+replace = "54 41 42 45 4c 41 20 44 45 20 50 4f 4e 54 4f 53 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015E0C
+expected = "54 4f 55 52 4e 41 4d 45 4e 54 20 20 54 41 42 4c 45 00 00 00"
+replace = "54 41 42 45 4c 41 20 44 4f 20 54 4f 52 4e 45 49 4f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015E30
+expected = "73 74 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015E34
+expected = "6e 64 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015E38
+expected = "72 64 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015E3C
+expected = "74 68 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015E60
+expected = "20 4e 45 58 54 20 47 41 4d 45 20 20 20 20 56 53 00 00 00 00"
+replace = "20 50 52 4f 58 2e 4a 4f 47 4f 20 20 20 20 56 53 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015EDC
+expected = "4e 45 58 54 20 47 41 4d 45 20 20 20 20 56 53 00"
+replace = "50 52 4f 58 2e 4a 4f 47 4f 20 20 20 20 56 53 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015F40
+expected = "73 74 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015F44
+expected = "6e 64 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015F48
+expected = "72 64 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015F4C
+expected = "74 68 00 00"
+replace = "6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80015F50
+expected = "20 4e 45 58 54 20 47 41 4d 45 20 20 20 20 56 53 00 00 00 00"
+replace = "20 50 52 4f 58 2e 4a 4f 47 4f 20 20 20 20 56 53 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016280
+expected = "44 4f 4e 27 54 20 47 49 56 45 20 55 50 21 00 00"
+replace = "4e 41 4f 20 44 45 53 49 53 54 41 21 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016290
+expected = "2d 20 47 41 4d 45 20 4f 56 45 52 20 2d 00 00 00"
+replace = "2d 46 49 4d 20 44 45 20 4a 4f 47 4f 2d 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800162A0
+expected = "73 74 00 00"
+replace = "61 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800162A4
+expected = "6e 64 00 00"
+replace = "61 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800162A8
+expected = "72 64 00 00"
+replace = "61 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800162AC
+expected = "74 68 00 00"
+replace = "61 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800162B0
+expected = "45 4c 49 4d 49 4e 41 54 49 4f 4e 20 20 20 20 31 52 4f 55 4e 44 00 00"
+replace = "45 4c 49 4d 49 4e 41 54 4f 52 49 41 20 20 20 31 61 46 41 53 45 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800162C7
+expected = "50 52 45 4c 49 4d 49 4e 41 52 59 20 20 20 20 31 52 4f 55 4e 44 00 00"
+replace = "50 52 45 4c 49 4d 49 4e 41 52 20 20 20 20 20 31 61 46 41 53 45 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800162DE
+expected = "54 4f 55 52 4e 41 4d 45 4e 54 20 20 20 20 20 31 52 4f 55 4e 44 00"
+replace = "54 4f 52 4e 45 49 4f 20 20 20 20 20 20 20 20 31 61 46 41 53 45 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001630C
+expected = "20 20 20 20 20 20 20 20 20 54 48 45 20 44 45 43 49 53 49 4f 4e 00 00 00"
+replace = "20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 46 49 4e 41 4c 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016324
+expected = "44 20 20 20 53 20 20 20 3f 20 6f 72 20 43 20 20 20 20 20 20 20 20 20 20 20 3f 00 00"
+replace = "53 20 20 20 20 20 44 20 20 20 20 3f 20 6f 75 20 43 20 20 20 20 20 20 20 20 3f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016340
+expected = "20 41 54 41 20 41 56 45 20 20 20 20 20 20 4f 4e 54 49 4e 55 41 54 49 4f 4e 00 00 00"
+replace = "20 41 4c 56 41 52 20 41 44 4f 53 20 20 20 20 20 20 4f 4e 54 49 4e 55 41 52 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001635C
+expected = "20 20 20 20 53 61 76 65 20 69 6e 00"
+replace = "20 20 53 61 6c 76 61 72 20 65 6d 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016368
+expected = "20 20 20 20 20 20 20 20 20 20 20 20 77 68 69 63 68 20 66 69 6c 65 20 3f 00 00 00 00"
+replace = "20 20 20 20 20 20 20 20 20 20 71 75 61 6c 20 61 72 71 75 69 76 6f 20 3f 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016384
+expected = "20 53 61 76 65 20 4f 4b 3f 00 00 00"
+replace = "20 53 61 6c 76 61 72 3f 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016390
+expected = "20 52 65 70 6c 61 63 65 20 70 72 65 76 69 6f 75 73 20 64 61 74 61 3f 00"
+replace = "20 53 75 62 73 74 69 74 75 69 72 20 6f 73 20 64 61 64 6f 73 3f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800163A8
+expected = "20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 59 45 53 20 2f 20 4e 4f 00 00 00"
+replace = "20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 53 49 4d 20 2f 20 4e 41 4f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800163C4
+expected = "20 53 61 76 65 20 4f 4b 21 20 43 6f 6e 74 69 6e 75 65 3f 00"
+replace = "20 53 61 6c 76 6f 21 20 43 6f 6e 74 69 6e 75 61 72 3f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800163D8
+expected = "20 20 20 20 53 65 65 20 20 79 6f 75 00 00 00 00"
+replace = "20 20 20 20 41 74 65 20 61 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800163E8
+expected = "20 20 20 20 20 20 20 20 20 20 20 20 20 6e 65 78 74 20 20 74 69 6d 65 21 00 00 00 00"
+replace = "20 20 20 20 20 20 20 20 20 20 20 20 20 70 72 6f 78 69 6d 61 21 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016404
+expected = "57 72 69 74 65 20 65 72 72 6f 72 21 00 00 00 00"
+replace = "45 72 72 6f 20 67 72 61 76 61 63 61 6f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016414
+expected = "56 61 63 61 6e 74 20 62 6c 6f 63 6b 20 69 73 20 6c 65 73 73 20 74 68 61 6e 0a 72 65 71 75 69 72 65 64 21 20 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00"
+replace = "46 61 6c 74 61 6d 20 62 6c 6f 63 6f 73 20 6c 69 76 72 65 73 21 0a 49 6d 70 6f 73 73 69 76 65 6c 20 53 41 4c 56 41 52 21 00 00 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016448
+expected = "4e 6f 20 66 69 6c 65 21 00 00 00 00"
+replace = "53 65 6d 20 61 72 71 21 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016454
+expected = "4d 65 6d 6f 72 79 20 63 61 72 64 20 69 73 20 75 6e 66 6f 72 6d 61 74 74 65 64 21 0a 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00"
+replace = "4d 65 6d 6f 72 79 20 43 61 72 64 20 6e 61 6f 20 66 6f 72 6d 61 74 61 64 6f 21 0a 4e 61 6f 20 66 6f 69 20 53 41 4c 56 4f 21 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016480
+expected = "4e 6f 20 4d 65 6d 6f 72 79 20 63 61 72 64 21 0a 55 6e 61 62 6c 65 20 74 6f 20 53 41 56 45 21 00"
+replace = "53 65 6d 20 4d 65 6d 6f 72 79 20 43 61 72 64 0a 4e 61 6f 20 66 6f 69 20 53 41 4c 56 4f 21 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800164A0
+expected = "4d 65 6d 6f 72 79 20 63 61 72 64 20 65 72 72 6f 72 21 00 00"
+replace = "45 72 72 6f 20 4d 65 6d 6f 72 79 20 43 61 72 64 21 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800164B4
+expected = "53 48 4f 52 54 20 4c 45 41 47 55 45 00 00 00 00"
+replace = "4c 49 47 41 20 43 55 52 54 41 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800164C4
+expected = "54 48 45 25 64 25 73 53 45 41 53 4f 4e 00 00 00"
+replace = "25 64 25 73 54 45 4d 50 4f 52 41 44 41 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800164D4
+expected = "49 4e 54 45 52 4e 41 54 49 4f 4e 41 4c 20 43 55 50 00 00 00"
+replace = "43 4f 50 41 20 49 4e 54 45 52 4e 41 43 2e 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800164E8
+expected = "57 4f 52 4c 44 20 53 45 52 49 45 53 0a 20 20 20 20 20 20 20 20 20 43 48 41 4d 50 49 4f 4e 53 48 49 50 00 00"
+replace = "57 4f 52 4c 44 20 53 45 52 49 45 53 0a 20 20 20 20 20 20 20 20 20 43 41 4d 50 45 4f 4e 41 54 4f 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001650C
+expected = "57 4f 52 4c 44 20 53 45 52 49 45 53 0a 20 20 20 20 20 20 20 20 20 53 50 45 43 49 41 4c 20 47 41 4d 45 00 00"
+replace = "57 4f 52 4c 44 20 53 45 52 49 45 53 0a 20 20 20 20 20 20 20 20 4a 4f 47 4f 20 45 53 50 45 43 49 41 4c 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016530
+expected = "57 4f 52 4c 44 20 53 45 52 49 45 53 25 64 25 73 53 45 41 53 4f 4e 0a 20 20 20 20 20 20 20 20 20 54 48 45 25 64 25 73 53 54 41 47 45 00 00 00 00"
+replace = "57 4f 52 4c 44 20 53 45 52 49 45 53 20 25 64 25 73 20 54 45 4d 50 0a 20 20 20 20 20 20 20 20 20 25 64 25 73 20 46 41 53 45 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016560
+expected = "53 48 4f 52 54 20 54 4f 55 52 4e 41 4d 45 4e 54 00 00 00 00"
+replace = "54 4f 52 4e 45 49 4f 20 43 55 52 54 4f 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016574
+expected = "43 48 41 4d 50 49 4f 4e 53 48 49 50 00 00 00 00"
+replace = "43 41 4d 50 45 4f 4e 41 54 4f 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016584
+expected = "54 48 45 31 73 74 53 45 41 53 4f 4e 00 00 00 00"
+replace = "31 61 20 54 45 4d 50 4f 52 41 44 41 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016594
+expected = "54 48 45 32 6e 64 53 45 41 53 4f 4e 00 00 00 00"
+replace = "32 61 20 54 45 4d 50 4f 52 41 44 41 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800165BC
+expected = "20 4e 6f 77 20 73 61 76 69 6e 67 2e 2e 2e 00 00"
+replace = "20 53 61 6c 76 61 6e 64 6f 2e 2e 2e 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800165CC
+expected = "4d 65 6d 6f 72 79 20 63 61 72 64 20 6c 6f 61 64 69 6e 67 2e 2e 2e 00 00"
+replace = "4c 65 6e 64 6f 20 4d 65 6d 6f 72 79 20 43 61 72 64 2e 2e 2e 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001665C
+expected = "73 74 00 00"
+replace = "61 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016660
+expected = "6e 64 00 00"
+replace = "61 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016664
+expected = "72 64 00 00"
+replace = "61 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016668
+expected = "74 68 00 00"
+replace = "61 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001666C
+expected = "45 4c 49 4d 49 4e 41 54 49 4f 4e 20 20 20 20 31 52 4f 55 4e 44 00 00"
+replace = "45 4c 49 4d 49 4e 41 54 4f 52 49 41 20 20 20 31 61 46 41 53 45 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016683
+expected = "50 52 45 4c 49 4d 49 4e 41 52 59 20 20 20 20 31 52 4f 55 4e 44 00 00"
+replace = "50 52 45 4c 49 4d 49 4e 41 52 20 20 20 20 20 31 61 46 41 53 45 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001669A
+expected = "54 4f 55 52 4e 41 4d 45 4e 54 20 20 20 20 20 31 52 4f 55 4e 44 00"
+replace = "54 4f 52 4e 45 49 4f 20 20 20 20 20 20 20 20 31 61 46 41 53 45 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800166C8
+expected = "20 20 20 20 20 20 20 20 20 54 48 45 20 44 45 43 49 53 49 4f 4e 00 00 00"
+replace = "20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 46 49 4e 41 4c 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800166E0
+expected = "20 20 20 20 4c 6f 61 64 20 77 68 69 63 68 20 66 69 6c 65 20 3f 00 00 00"
+replace = "20 20 43 61 72 72 65 67 61 72 20 71 75 61 6c 20 61 72 71 2e 3f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800166F8
+expected = "20 44 69 64 20 79 6f 75 20 77 61 6e 74 20 74 68 69 73 20 64 61 74 61 3f 00 00 00 00"
+replace = "20 51 75 65 72 20 6d 65 73 6d 6f 20 65 73 74 65 73 20 64 61 64 6f 73 3f 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016714
+expected = "20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 59 45 53 20 2f 20 4e 4f 00 00 00"
+replace = "20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 20 53 49 4d 20 2f 20 4e 41 4f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016730
+expected = "20 4c 6f 61 64 20 4f 4b 21 00 00 00"
+replace = "20 43 61 72 72 65 67 61 64 6f 21 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001673C
+expected = "56 61 63 61 6e 74 20 62 6c 6f 63 6b 20 69 73 0a 6c 65 73 73 20 74 68 61 6e 20 72 65 71 75 69 72 65 64 21 00"
+replace = "46 61 6c 74 61 6d 20 62 6c 6f 63 6f 73 0a 6c 69 76 72 65 73 21 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016760
+expected = "4e 6f 20 66 69 6c 65 21 00 00 00 00"
+replace = "53 65 6d 20 61 72 71 21 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8001676C
+expected = "4d 65 6d 6f 72 79 20 63 61 72 64 20 69 73 20 75 6e 66 6f 72 6d 61 74 74 65 64 21 00"
+replace = "4d 65 6d 6f 72 79 20 43 61 72 64 20 6e 61 6f 20 66 6f 72 6d 61 74 61 64 6f 21 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016788
+expected = "4e 6f 20 4d 65 6d 6f 72 79 20 63 61 72 64 21 00"
+replace = "53 65 6d 20 4d 65 6d 6f 72 79 20 43 61 72 64 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016798
+expected = "52 65 61 64 20 65 72 72 6f 72 21 00"
+replace = "45 72 72 6f 20 61 6f 20 6c 65 72 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800167A4
+expected = "53 48 4f 52 54 20 4c 45 41 47 55 45 00 00 00 00"
+replace = "4c 49 47 41 20 43 55 52 54 41 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800167B4
+expected = "54 48 45 25 64 25 73 53 45 41 53 4f 4e 00 00 00"
+replace = "25 64 25 73 54 45 4d 50 4f 52 41 44 41 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800167C4
+expected = "49 4e 54 45 52 4e 41 54 49 4f 4e 41 4c 20 43 55 50 00 00 00"
+replace = "43 4f 50 41 20 49 4e 54 45 52 4e 41 43 2e 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800167D8
+expected = "57 4f 52 4c 44 20 53 45 52 49 45 53 0a 20 20 20 20 20 20 20 20 20 43 48 41 4d 50 49 4f 4e 53 48 49 50 00 00"
+replace = "57 4f 52 4c 44 20 53 45 52 49 45 53 0a 20 20 20 20 20 20 20 20 20 43 41 4d 50 45 4f 4e 41 54 4f 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800167FC
+expected = "57 4f 52 4c 44 20 53 45 52 49 45 53 0a 20 20 20 20 20 20 20 20 20 53 50 45 43 49 41 4c 20 47 41 4d 45 00 00"
+replace = "57 4f 52 4c 44 20 53 45 52 49 45 53 0a 20 20 20 20 20 20 20 20 4a 4f 47 4f 20 45 53 50 45 43 49 41 4c 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016820
+expected = "57 4f 52 4c 44 20 53 45 52 49 45 53 25 64 25 73 53 45 41 53 4f 4e 0a 20 20 20 20 20 20 20 20 20 54 48 45 25 64 25 73 53 54 41 47 45 00 00 00 00"
+replace = "57 4f 52 4c 44 20 53 45 52 49 45 53 20 25 64 25 73 20 54 45 4d 50 0a 20 20 20 20 20 20 20 20 20 25 64 25 73 20 46 41 53 45 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016850
+expected = "53 48 4f 52 54 20 54 4f 55 52 4e 41 4d 45 4e 54 00 00 00 00"
+replace = "54 4f 52 4e 45 49 4f 20 43 55 52 54 4f 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016864
+expected = "43 48 41 4d 50 49 4f 4e 53 48 49 50 00 00 00 00"
+replace = "43 41 4d 50 45 4f 4e 41 54 4f 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016874
+expected = "54 48 45 31 73 74 53 45 41 53 4f 4e 00 00 00 00"
+replace = "31 61 20 54 45 4d 50 4f 52 41 44 41 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016884
+expected = "54 48 45 32 6e 64 53 45 41 53 4f 4e 00 00 00 00"
+replace = "32 61 20 54 45 4d 50 4f 52 41 44 41 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800168C4
+expected = "20 20 53 48 4f 52 54 20 4c 45 41 47 55 45 20 20 20 20 20 20 20 20 46 49 4c 45 00 00"
+replace = "20 20 4c 49 47 41 20 43 55 52 54 41 20 20 20 20 20 20 20 20 20 20 41 52 51 2e 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800168E0
+expected = "20 20 49 4e 54 45 52 4e 41 54 49 4f 4e 41 4c 20 43 55 50 20 20 20 46 49 4c 45 00 00"
+replace = "20 20 43 4f 50 41 20 49 4e 54 45 52 4e 41 43 2e 20 20 20 20 20 20 41 52 51 2e 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800168FC
+expected = "20 20 57 4f 52 4c 44 20 53 45 52 49 45 53 20 20 20 20 20 20 20 20 46 49 4c 45 00 00"
+replace = "20 20 57 4f 52 4c 44 20 53 45 52 49 45 53 20 20 20 20 20 20 20 20 41 52 51 2e 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016918
+expected = "20 20 53 48 4f 52 54 20 54 4f 55 52 4e 41 4d 45 4e 54 20 20 20 20 46 49 4c 45 00 00"
+replace = "20 20 54 4f 52 4e 45 49 4f 20 43 55 52 54 4f 20 20 20 20 20 20 20 41 52 51 2e 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016934
+expected = "4d 65 6d 6f 72 79 20 63 61 72 64 20 6c 6f 61 64 69 6e 67 2e 2e 2e 00 00"
+replace = "4c 65 6e 64 6f 20 4d 65 6d 6f 72 79 20 43 61 72 64 2e 2e 2e 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800169E8
+expected = "46 4f 52 4d 41 54 49 4f 4e 00 00 00"
+replace = "46 4f 52 4d 41 43 41 4f 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x800169F4
+expected = "57 49 4e 0a 4c 4f 53 54 0a 44 52 41 57 0a 54 4f 54 41 4c 20 50 4f 49 4e 54 53 0a 0a 54 4f 54 41 4c 20 46 4f 55 4c 0a 54 4f 54 41 4c 20 59 45 4c 4c 4f 57 20 43 41 52 44 0a 54 4f 54 41 4c 20 52 45 44 20 43 41 52 44 0a 54 4f 54 41 4c 20 46 52 45 45 20 4b 49 43 4b 0a 54 4f 54 41 4c 20 43 4f 52 4e 45 52 20 4b 49 43 4b 0a 54 4f 54 41 4c 20 50 45 4e 41 4c 54 59 20 4b 49 43 4b 00 00 00 00"
+replace = "56 49 54 4f 52 49 41 53 0a 44 45 52 52 4f 54 41 53 0a 45 4d 50 41 54 45 53 0a 54 4f 54 41 4c 20 44 45 20 50 4f 4e 54 4f 53 0a 0a 46 41 4c 54 41 53 0a 43 41 52 54 4f 45 53 20 41 4d 41 52 45 4c 4f 53 0a 43 41 52 54 4f 45 53 20 56 45 52 4d 45 4c 48 4f 53 0a 54 49 52 4f 53 20 4c 49 56 52 45 53 0a 45 53 43 41 4e 54 45 49 4f 53 0a 50 45 4e 41 4c 54 49 53 00 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016A74
+expected = "4c 45 41 44 49 4e 47 20 53 43 4f 52 45 52 00 00"
+replace = "41 52 54 49 4c 48 45 49 52 4f 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016A84
+expected = "31 47 41 4d 45 20 20 48 49 47 48 45 53 54 00 00"
+replace = "52 45 43 4f 52 44 45 20 31 20 4a 4f 47 4f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016A94
+expected = "31 47 41 4d 45 20 4c 45 41 44 49 4e 47 00 00 00"
+replace = "4c 49 44 45 52 20 31 20 4a 4f 47 4f 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016AA4
+expected = "31 47 41 4d 45 20 48 49 47 48 45 53 54 0a 20 20 47 49 56 45 4e 20 50 4f 49 4e 54 53 00 00 00 00"
+replace = "52 45 43 4f 52 44 45 20 31 20 4a 4f 47 4f 0a 20 47 4f 4c 53 20 53 4f 46 52 49 44 4f 53 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016ADC
+expected = "31 47 41 4d 45 20 20 4c 45 41 44 49 4e 47 00 00"
+replace = "4c 49 44 45 52 20 31 20 4a 4f 47 4f 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016AEC
+expected = "46 4f 55 4c 20 47 45 54 54 45 52 00"
+replace = "46 41 4c 54 41 53 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016AF8
+expected = "59 45 4c 4c 4f 57 20 43 41 52 44 00"
+replace = "43 2e 20 41 4d 41 52 45 4c 4f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016B04
+expected = "52 45 44 20 43 41 52 44 00 00 00 00"
+replace = "43 2e 56 45 52 4d 45 4c 48 4f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016D28
+expected = "4e 45 54 20 4f 46 20 50 4f 49 4e 54 53 0a 20 20 20 53 43 4f 52 45 44 20 2f 20 47 49 56 45 4e 00"
+replace = "53 41 4c 44 4f 20 44 45 20 47 4f 4c 53 0a 20 20 20 50 52 4f 20 2f 20 43 4f 4e 54 52 41 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80016DF4
+expected = "43 4f 4e 47 52 41 54 55 4c 41 54 49 4f 4e 53 21 00 00 00 00"
+replace = "50 41 52 41 42 45 4e 53 21 00 00 00 00 00 00 00 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80124D80
+expected = "20 4a 41 50 41 4e 20 00"
+replace = "20 4a 41 50 41 4f 20 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80124D8A
+expected = "20 55 2e 53 2e 41 20 00 00 00"
+replace = "20 20 45 55 41 20 20 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80124D94
+expected = "20 53 50 41 49 4e 20 00"
+replace = "45 53 50 41 4e 48 41 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80124D9E
+expected = "20 49 54 41 4c 59 00 00 00 00"
+replace = "49 54 41 4c 49 41 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80124DA8
+expected = "45 4e 47 4c 41 4e 44 00"
+replace = "49 4e 47 4c 41 54 2e 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80124DB2
+expected = "47 45 52 4d 41 4e 59 00 00 00"
+replace = "41 4c 45 4d 41 4e 2e 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x80124DBC
+expected = "42 52 41 5a 49 4c 20 00"
+replace = "42 52 41 53 49 4c 20 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D348
+expected = "59 65 73 00"
+replace = "53 69 6d 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D34C
+expected = "4e 6f 00 00"
+replace = "4e 61 6f 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D354
+expected = "46 57 00 00"
+replace = "41 54 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D358
+expected = "4d 46 00 00"
+replace = "4d 43 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D35C
+expected = "44 46 00 00"
+replace = "5a 47 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D360
+expected = "47 4b 00 00"
+replace = "47 4c 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D37C
+expected = "54 49 4d 45 00 00 00 00"
+replace = "54 45 4d 50 4f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D38C
+expected = "53 54 41 52 54 00 00 00"
+replace = "49 4e 49 43 49 4f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D3A4
+expected = "63 6c 6f 63 6b 2e 00 00"
+replace = "74 65 6d 70 6f 2e 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D400
+expected = "53 54 41 52 54 00 00 00"
+replace = "49 4e 49 43 49 4f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D408
+expected = "54 49 4d 45 20 55 50 00"
+replace = "41 43 41 42 4f 55 21 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D410
+expected = "43 4c 45 41 52 00 00 00"
+replace = "50 41 53 53 4f 55 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D418
+expected = "4d 49 53 53 00 00 00 00"
+replace = "45 52 52 4f 55 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D42C
+expected = "52 45 53 55 4d 45 00 00"
+replace = "56 4f 4c 54 41 52 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D43C
+expected = "51 55 49 54 20 3f 00 00"
+replace = "53 41 49 52 20 3f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D4AC
+expected = "45 55 52 4f 50 45 31 00"
+replace = "45 55 52 4f 50 41 31 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D4B4
+expected = "45 55 52 4f 50 45 32 00"
+replace = "45 55 52 4f 50 41 32 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D4BC
+expected = "45 55 52 4f 50 45 33 00"
+replace = "45 55 52 4f 50 41 33 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D4C4
+expected = "45 55 52 4f 50 45 34 00"
+replace = "45 55 52 4f 50 41 34 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017D5F4
+expected = "52 65 74 72 79 21 21 00"
+replace = "52 65 70 69 74 61 21 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017E8D8
+expected = "4f 4e 45 00"
+replace = "55 4d 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017E8DC
+expected = "46 4f 55 52 00 00 00 00"
+replace = "51 55 41 54 52 4f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017E8E4
+expected = "4e 4f 4e 45 00 00 00 00"
+replace = "4e 45 4e 48 55 4d 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017E8F4
+expected = "44 52 49 42 42 4c 45 00"
+replace = "44 52 49 42 4c 45 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017E8FC
+expected = "50 41 53 53 00 00 00 00"
+replace = "50 41 53 53 45 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017E904
+expected = "53 48 4f 4f 54 00 00 00"
+replace = "43 48 55 54 45 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017E90C
+expected = "44 45 46 45 4e 43 45 00"
+replace = "44 45 46 45 53 41 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017E914
+expected = "4c 56 2e 31 00 00 00 00"
+replace = "4e 56 2e 31 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017E91C
+expected = "4c 56 2e 32 00 00 00 00"
+replace = "4e 56 2e 32 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017E924
+expected = "4c 56 2e 33 00 00 00 00"
+replace = "4e 56 2e 33 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017E92C
+expected = "4c 56 2e 34 00 00 00 00"
+replace = "4e 56 2e 34 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017E938
+expected = "4c 56 25 64 00 00 00 00"
+replace = "4e 56 25 64 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017E9F8
+expected = "51 55 49 54 20 3f 00 00"
+replace = "53 41 49 52 20 3f 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EA00
+expected = "59 65 73 00"
+replace = "53 69 6d 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EA04
+expected = "4e 6f 00 00"
+replace = "4e 61 6f 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EAD8
+expected = "4c 45 56 45 4c 25 64 00"
+replace = "4e 49 56 45 4c 25 64 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EAE0
+expected = "20 53 74 61 72 74 21 00"
+replace = "49 6e 69 63 69 61 72 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EAEC
+expected = "46 49 4c 45 31 00 00 00"
+replace = "41 52 51 2e 31 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EAF4
+expected = "46 49 4c 45 32 00 00 00"
+replace = "41 52 51 2e 32 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EAFC
+expected = "46 49 4c 45 33 00 00 00"
+replace = "41 52 51 2e 33 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EB18
+expected = "44 52 49 42 42 4c 45 00"
+replace = "44 52 49 42 4c 45 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EB20
+expected = "50 41 53 53 00 00 00 00"
+replace = "50 41 53 53 45 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EB28
+expected = "53 48 4f 4f 54 00 00 00"
+replace = "43 48 55 54 45 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EB30
+expected = "44 45 46 45 4e 43 45 00"
+replace = "44 45 46 45 53 41 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EB3C
+expected = "4c 56 2e 25 64 00 00 00"
+replace = "4e 56 2e 25 64 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EB68
+expected = "50 2e 4b 2e 00 00 00 00"
+replace = "50 45 4e 2e 00 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EB88
+expected = "45 44 49 54 00 00 00 00"
+replace = "45 44 49 54 41 52 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EB90
+expected = "20 20 45 58 49 54 2e 00"
+replace = "20 20 53 41 49 52 2e 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EB9C
+expected = "45 55 52 4f 50 45 31 00"
+replace = "45 55 52 4f 50 41 31 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EBA4
+expected = "45 55 52 4f 50 45 32 00"
+replace = "45 55 52 4f 50 41 32 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EBAC
+expected = "45 55 52 4f 50 45 33 00"
+replace = "45 55 52 4f 50 41 33 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017EBB4
+expected = "45 55 52 4f 50 45 34 00"
+replace = "45 55 52 4f 50 41 34 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017ECB8
+expected = "4e 4f 20 44 41 54 41 00"
+replace = "56 41 5a 49 4f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017ED08
+expected = "4e 4f 20 44 41 54 41 00"
+replace = "56 41 5a 49 4f 00 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017ED48
+expected = "4c 45 56 45 4c 25 64 00"
+replace = "4e 49 56 45 4c 25 64 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017ED58
+expected = "53 43 4f 52 45 00 00 00"
+replace = "50 4c 41 43 41 52 00 00"
+
+[[patch]]
+feature = "textos"
+target = "main_exe"
+address = 0x8017ED60
+expected = "53 43 4f 52 45 52 00 00"
+replace = "47 4f 4c 53 00 00 00 00"

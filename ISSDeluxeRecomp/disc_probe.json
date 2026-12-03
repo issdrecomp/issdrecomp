@@ -1,0 +1,31 @@
+{
+  "cue_path": "E:\\Apps\\iss-1\\disc\\International Superstar Soccer Deluxe (Europe).cue",
+  "cue_name": "International Superstar Soccer Deluxe (Europe).cue",
+  "bin_name": "International Superstar Soccer Deluxe (Europe).bin",
+  "track_count": 1,
+  "data_track_size": 282240000,
+  "data_track_md5": "952cd219e13ca39dba4097d5249590d6",
+  "data_track_sha1": "ffadb47cb54bb626caeac0fdfbc1f5bfcfb56b0d",
+  "data_track_crc32": "135fc3d2",
+  "boot_exe": "SLES_005.11",
+  "serial": "SLES-00511",
+  "serial_exe": "SLES_005.11",
+  "volume_id": "SLES_00511",
+  "display_name": "ISSDeluxe",
+  "load_address": "0x80010000",
+  "entry_pc": "0x8001827C",
+  "text_size": "0x0016F800",
+  "stack_base": "0x801FFFF0",
+  "require_cue": true,
+  "required_disc_fp": "b17256376772b96ece0f17b888f38135d740df9b2ede048f3ca9713f57a2af29",
+  "boot_exe_sha256": "bac614307be92a2ad09e2525eb2d59ba01affd6408660ca9a359e07af98054c3",
+  "seed_count": 3439,
+  "warnings": [
+    "cue has only 1 TRACK \u2014 Track-01-only dumps fail multi-track netplay/catalog gates; prefer a full Redump cue."
+  ],
+  "notes": [
+    "entry_pc/load_address/text_size/stack_base taken from PS-X EXE header.",
+    "seeds are first-pass boot-EXE JAL targets (+ entry); expect to grow as overlays / runtime paths are discovered.",
+    "required_disc_fp is psxrecomp-toc-v1 (matches runtime DiscIdentity)."
+  ]
+}

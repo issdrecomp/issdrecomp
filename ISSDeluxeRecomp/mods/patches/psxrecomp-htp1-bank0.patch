@@ -1,0 +1,17 @@
+diff --git a/runtime/src/gpu.c b/runtime/src/gpu.c
+index 829ae838..bf141933 100644
+--- a/runtime/src/gpu.c
++++ b/runtime/src/gpu.c
+@@ -5981,7 +5981,11 @@ static void gp0_exec_shaded_textured_tri(void) {
+     prepare_precise_triangle(1, 4, 7,
+                              vx, vy);
+     prepare_texture_triangle(1, 4, 7);
+-    if (host_bank) {
++    {
++        /* The HTP1 suffix is honoured for bank 0 (ordinary VRAM) too: a mod's
++         * packet arena can then place 2D sprites at sub-pixel positions
++         * (mod_plugins.h: "ID zero uses ordinary VRAM"). Packets outside a
++         * texture packet arena never match. */
+         float q[3], xy[6];
+         if (mod_texture_packet_precision(gp0_cmd_source_addr, q, xy)) {
+             gr_set_precise_triangle(1,

@@ -1,0 +1,86 @@
+format_version = 11
+id = "iss.aprimoramento"
+version = "1.0.0"
+name = "Aprimoramento de jogo"
+author = "ISS Deluxe Recomp"
+description = "Imagem a 100, 120, 144 ou 240 quadros por segundo e carregamentos tão curtos quanto o computador permitir. O jogo continua rodando na velocidade original (50 Hz, PAL)."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLES-00511"
+
+# ---- Taxa de quadros -------------------------------------------------------
+
+[[feature]]
+id = "quadros"
+name = "Taxa de quadros alta"
+description = "Mostra a imagem na taxa escolhida. A partida continua a 50 Hz: os quadros intermediários são misturas de dois quadros do jogo, não movimento novo. Use o renderizador OpenGL. Desliga o VSync. Vale a partir do próximo início do jogo."
+group = "Visual"
+default_enabled = false
+vsync = "off"
+
+[[option]]
+feature = "quadros"
+id = "fps"
+label = "Quadros por segundo"
+description = "Escolha a taxa do seu monitor. 100 é múltiplo exato dos 50 Hz do jogo. Acima da taxa do monitor não há ganho."
+group = "Visual"
+type = "choice"
+default = "120"
+
+[[option.choice]]
+value = "100"
+label = "100 fps"
+
+[[option.choice]]
+value = "120"
+label = "120 fps"
+
+[[option.choice]]
+value = "144"
+label = "144 fps"
+
+[[option.choice]]
+value = "240"
+label = "240 fps"
+
+[[option]]
+feature = "quadros"
+id = "suavizacao"
+label = "Quadros intermediários"
+description = "Adaptativa mistura mudanças pequenas e troca de uma vez as grandes, com menos rastro nos jogadores. Linear mistura tudo (mais suave, mais rastro). Nítida repete o último quadro, sem mistura. Muda com o jogo aberto."
+group = "Visual"
+type = "choice"
+default = "adaptativa"
+
+[[option.choice]]
+value = "adaptativa"
+label = "Adaptativa"
+
+[[option.choice]]
+value = "linear"
+label = "Linear"
+
+[[option.choice]]
+value = "nitida"
+label = "Nítida (sem mistura)"
+
+[[plugin]]
+feature = "quadros"
+id = "iss.quadros"
+netplay = "host_only"
+
+# ---- Carregamento ----------------------------------------------------------
+
+[[feature]]
+id = "carregamento"
+name = "Carregamento otimizado"
+description = "Encurta as cargas sem acelerar o jogo: só as leituras do carregador de arquivos do ISS saem do CD sem a espera mecânica, e a descompressão das imagens não consome tempo de jogo. Animações, música, narração e vídeos continuam na velocidade original. Vale a partir do próximo início do jogo."
+group = "Desempenho"
+default_enabled = false
+
+[[plugin]]
+feature = "carregamento"
+id = "iss.carregamento"
+netplay = "host_only"

@@ -1,0 +1,23 @@
+format_version = 11
+id = "iss.times-novos"
+version = "1.0.0"
+name = "Times novos"
+author = "ISS Deluxe Recomp"
+description = "Põe no jogo as seleções editadas e os times criados na aba Times do ModKit, cada um com jogadores, atributos, uniformes, bandeira, nome e foto próprios. Um time novo ocupa a vaga de uma seleção enquanto estiver escalado; a seleção volta quando ele sai. Na tela de escolha de times, aperte SELECT sobre uma bandeira para trocar quem ocupa aquela vaga."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLES-00511"
+
+[[feature]]
+id = "times"
+name = "Times novos"
+description = "Precisa do arquivo times/pack.bin na pasta do jogo: abra o ModKit, edite ou crie times na aba Times e clique em Aplicar no jogo. Sem esse arquivo o mod não faz nada. A escalação escolhida no jogo fica em times/vagas.txt. Vale a partir do próximo início do jogo."
+group = "Jogo"
+default_enabled = false
+
+[[plugin]]
+feature = "times"
+id = "iss.times"
+netplay = "host_only"

@@ -1,0 +1,20 @@
+{
+  "versao": 1,
+  "area": "janela",
+  "elementos": [
+    {"nome": "Painel", "tipo": "retangulo", "ancora": "tl", "x": 24, "y": 20, "w": 420, "h": 52,
+     "cor": "#0B1220E0", "raio": 10, "borda": 2, "cor_borda": "#FFFFFF26"},
+    {"nome": "Time 1", "tipo": "texto", "ancora": "tl", "x": 40, "y": 35, "texto": "{time1}",
+     "fonte": "padrao_negrito", "tamanho": 22, "alinhar": "esquerda", "cor": "#FFFFFF", "contorno": "#00000000"},
+    {"nome": "Fundo do placar", "tipo": "retangulo", "ancora": "tl", "x": 112, "y": 26, "w": 104, "h": 40,
+     "cor": "#F5C518FF", "raio": 6},
+    {"nome": "Placar", "tipo": "texto", "ancora": "tl", "x": 164, "y": 35, "texto": "{gols1}-{gols2}",
+     "fonte": "padrao_negrito", "tamanho": 22, "alinhar": "centro", "cor": "#111418", "contorno": "#00000000"},
+    {"nome": "Time 2", "tipo": "texto", "ancora": "tl", "x": 232, "y": 35, "texto": "{time2}",
+     "fonte": "padrao_negrito", "tamanho": 22, "alinhar": "esquerda", "cor": "#FFFFFF", "contorno": "#00000000"},
+    {"nome": "Divisória", "tipo": "retangulo", "ancora": "tl", "x": 308, "y": 30, "w": 2, "h": 32,
+     "cor": "#FFFFFF33"},
+    {"nome": "Relógio", "tipo": "texto", "ancora": "tl", "x": 428, "y": 35, "texto": "{relogio}",
+     "fonte": "padrao_negrito", "tamanho": 22, "alinhar": "direita", "cor": "#8FE3A8", "contorno": "#00000000"}
+  ]
+}

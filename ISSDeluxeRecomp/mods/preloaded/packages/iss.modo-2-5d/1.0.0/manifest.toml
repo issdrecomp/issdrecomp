@@ -1,0 +1,78 @@
+format_version = 11
+id = "iss.modo-2-5d"
+version = "1.0.0"
+name = "Modo 2.5D"
+author = "ISS Deluxe Recomp"
+description = "Dá profundidade à partida no estilo dos RPGs HD-2D: foco na faixa central com desfoque de distância, luz direcional, sombras projetadas pelos jogadores, volume nos sprites, fachos de luz, névoa e brilho. Esconde o placar, o radar e os nomes, e a luz segue a hora da partida (dia, tarde ou noite). Só muda a imagem."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLES-00511"
+
+[[feature]]
+id = "hd2d"
+name = "Modo 2.5D"
+description = "Use o renderizador OpenGL. Vale durante a partida; menus e vídeos ficam como no original. Experimental."
+group = "Visual"
+channel = "experimental"
+default_enabled = false
+
+[[option]]
+feature = "hd2d"
+id = "luz"
+label = "Iluminação"
+description = "Automática segue a hora da partida sorteada pelo jogo (13h meio-dia, 16h tarde, 19h noite). Tarde tem sol baixo, tons quentes e sombras longas. Meio-dia tem luz clara e sombras curtas. Noite escurece o campo e acende os refletores."
+group = "Visual"
+type = "choice"
+default = "auto"
+
+[[option.choice]]
+value = "auto"
+label = "Automática (hora da partida)"
+
+[[option.choice]]
+value = "tarde"
+label = "Tarde"
+
+[[option.choice]]
+value = "meio-dia"
+label = "Meio-dia"
+
+[[option.choice]]
+value = "noite"
+label = "Noite (refletores)"
+
+[[option]]
+feature = "hd2d"
+id = "intensidade"
+label = "Intensidade (%)"
+description = "Força geral do efeito. 100 é o padrão."
+group = "Visual"
+type = "integer"
+min = 20
+max = 150
+step = 10
+default = 100
+
+[[option]]
+feature = "hd2d"
+id = "hud"
+label = "Placar e radar"
+description = "Escondidos tira da tela o placar, o relógio, o radar e os nomes dos jogadores durante a partida. Fades, chuva, neve e mensagens no meio da tela continuam."
+group = "Visual"
+type = "choice"
+default = "oculto"
+
+[[option.choice]]
+value = "oculto"
+label = "Escondidos"
+
+[[option.choice]]
+value = "visivel"
+label = "Visíveis"
+
+[[plugin]]
+feature = "hd2d"
+id = "iss.hd2d"
+netplay = "host_only"

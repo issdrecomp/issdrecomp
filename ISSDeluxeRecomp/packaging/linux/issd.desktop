@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=ISSDeluxe
+Exec=ISSDeluxe_Recompiled
+Icon=issd
+Categories=Game;
+Terminal=false

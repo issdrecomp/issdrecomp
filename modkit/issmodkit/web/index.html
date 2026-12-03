@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ISS ModKit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600;700&family=Press+Start+2P&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>try { const t = localStorage.getItem("issmod.theme"); if (t) document.documentElement.dataset.theme = t; } catch {}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#times" aria-label="ISS ModKit">
+    <svg class="ball" viewBox="0 0 8 8" aria-hidden="true"><path d="M2 0h4v1h1v1h1v4H7v1H6v1H2V7H1V6H0V2h1V1h1z" fill="currentColor"/><path d="M3 2h2v1h1v2H5v1H3V5H2V3h1z" fill="var(--bg)"/></svg>
+    <span class="logo">ISS</span><span class="logo-sub">ModKit</span>
+  </a>
+  <nav id="tabs" aria-label="Seções">
+    <button data-tab="times" class="on">Times</button>
+    <button data-tab="uniformes">Uniformes</button>
+    <button data-tab="estadios">Estádios</button>
+    <button data-tab="imagens">Imagens</button>
+    <button data-tab="textos">Textos</button>
+    <button data-tab="audio">Áudio</button>
+    <button data-tab="hud">HUD</button>
+    <button data-tab="config" class="tab-cfg">Disco e mods</button>
+  </nav>
+  <div class="top-acts">
+    <label class="modpick" title="Mod onde ficam as mudanças de imagens, textos, áudio e uniformes pintados">
+      <span>Mod</span><select id="mod"></select></label>
+    <button id="theme" class="icon-btn" title="Tema claro/escuro" aria-label="Alternar tema">◐</button>
+    <button id="apply" class="primary" title="Envia os times para o port e constrói o mod atual">▶ Aplicar no jogo</button>
+  </div>
+</header>
+
+<main>
+  <!-- TIMES -->
+  <section id="tab-times" class="tab on">
+    <div id="tm-list-view">
+      <div class="hero">
+        <div>
+          <h1>Times</h1>
+          <p class="muted">Clique numa equipe para editar o elenco, a bandeira, a foto e os uniformes.
+            As mudanças entram no jogo pelo mod <b>Times novos</b> quando você clica em <b>Aplicar no jogo</b>.</p>
+        </div>
+        <div class="hero-acts">
+          <input id="tm-filter" type="search" placeholder="Buscar equipe…" aria-label="Buscar equipe">
+          <span class="seg" id="tm-show">
+            <button data-show="todas" class="on">Todas</button>
+            <button data-show="editadas">Editadas</button>
+            <button data-show="criados">Criadas</button>
+          </span>
+        </div>
+      </div>
+      <p id="tm-status" class="status-line"></p>
+
+      <h2 class="sec">Times criados <span class="count" id="tm-n-novos"></span></h2>
+      <div id="tm-novos" class="team-grid"></div>
+
+      <h2 class="sec">Seleções <span class="count">36</span> <span class="muted small">na ordem da tela de escolha do jogo</span></h2>
+      <div id="tm-selecoes" class="team-grid"></div>
+
+      <h2 class="sec">Combinados <span class="count">6</span></h2>
+      <div id="tm-combinados" class="team-grid small-grid"></div>
+      <p class="muted small">Os combinados (página ALLSTAR do jogo) não são editáveis. Quando existe pelo menos um time criado,
+        essa página vira a página <b>CRIADOS</b> e mostra os seus times no lugar deles.</p>
+    </div>
+
+    <div id="tm-edit-view" hidden>
+      <div class="ed-head">
+        <button id="ed-back" class="ghost">← Todos os times</button>
+        <div class="ed-id">
+          <div class="flag big" id="ed-flag"></div>
+          <div>
+            <h1 id="ed-title"></h1>
+            <div id="ed-badges" class="badges"></div>
+          </div>
+        </div>
+        <div class="ed-acts">
+          <span id="ed-dirty" class="dirty" hidden>alterações não salvas</span>
+          <button id="ed-reset" class="danger"></button>
+          <button id="ed-save" class="primary">Salvar</button>
+        </div>
+      </div>
+      <div class="seg subtabs" id="ed-tabs">
+        <button data-sub="elenco" class="on">Elenco</button>
+        <button data-sub="visual">Nome, bandeira e foto</button>
+        <button data-sub="kits">Uniformes e aparências</button>
+      </div>
+
+      <div class="sub on" id="sub-elenco">
+        <div class="card flush">
+          <div class="tbl"><table class="list squad" id="ed-squad"><thead><tr>
+            <th class="num" title="Ordem no time. Os 11 primeiros são os titulares da formação padrão.">#</th>
+            <th class="num">Camisa</th><th>Nome</th><th>Posição</th>
+            <th title="Pele e cor do cabelo: cada time tem duas aparências (aba Uniformes e aparências)">Aparência</th>
+            <th title="Penteado: padrão ou um dos desenhos especiais do jogo">Cabelo</th>
+            <th class="abil-h" colspan="9">Habilidades <span class="muted small">(1 a 9)</span></th>
+            <th class="num" title="Média das nove habilidades">Média</th>
+          </tr></thead><tbody></tbody></table></div>
+        </div>
+        <p class="muted small">As nove habilidades aparecem na ordem em que o jogo as guarda (H1–H9); qual é
+          velocidade, chute etc. ainda não foi identificado. As barras GK/DF/MF/FW da tela de escolha somam as nove.
+          Nomes: até 8 letras sem acento. Penteados especiais são desenhos usados por poucos jogadores do jogo
+          original; o número não foi conferido um a um.</p>
+      </div>
+
+      <div class="sub" id="sub-visual">
+        <div class="grid2">
+          <div class="card">
+            <h2>Identidade</h2>
+            <label id="ed-nome-row">Nome do time (aparece no aviso de troca do jogo e aqui)
+              <input id="ed-nome" maxlength="31"></label>
+            <label>Letreiro grande da tela de escolha (até 8 letras, A–Z e ponto)
+              <input id="ed-letreiro" maxlength="8"></label>
+            <label>Nome curto do placar (até 8: A–Z, 0–9, ponto, hífen)
+              <input id="ed-rotulo" maxlength="8"></label>
+            <div id="ed-novo-only">
+              <label>Seleção-modelo (o desenho dos jogadores e o que não for editado vêm dela)
+                <select id="ed-base"></select></label>
+              <p class="muted small">No jogo, os times criados ficam numa página própria da tela de escolha,
+                <b>CRIADOS</b> (L1 a partir da primeira página, ou R1 depois da última), no lugar dos combinados. A página
+                tem 6 posições: com menos de 6 times eles se repetem; com mais, aperte <b>SELECT</b> sobre uma bandeira da
+                página para trocar qual time ocupa aquela posição. Dá para jogar time criado contra time criado, e as
+                seleções continuam todas no jogo.</p>
+            </div>
+            <p id="ed-sel-note" class="muted small">Deixe o letreiro e o nome curto vazios para manter os originais.</p>
+          </div>
+          <div class="card">
+            <h2>Bandeira</h2>
+            <div class="flag-strip" id="ed-flag-strip"></div>
+            <div class="row"><button id="ed-flag-put">Enviar PNG…</button><button id="ed-flag-del" class="ghost">Voltar ao padrão</button></div>
+            <p class="muted small" id="ed-flag-note"></p>
+            <h2 class="mt">Nome curto do placar</h2>
+            <img id="ed-rotulo-img" class="pix" alt="nome curto">
+            <p class="muted small">Atualiza ao salvar.</p>
+          </div>
+          <div class="card">
+            <h2>Foto do time</h2>
+            <img id="ed-foto-img" class="pix photo" alt="foto do time">
+            <div class="row"><button id="ed-photo-put">Enviar PNG…</button><button id="ed-photo-del" class="ghost">Voltar ao padrão</button></div>
+            <p class="muted small" id="ed-photo-note"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="sub" id="sub-kits">
+        <div class="grid2" id="ed-kits"></div>
+        <div class="card">
+          <h2>Aparências <span class="muted small">pele e cor do cabelo</span></h2>
+          <p class="muted small">Cada time tem duas aparências e cada jogador usa uma delas (coluna “Aparência” do elenco).
+            O jogo guarda a pele em 5 tons; escolha um dos tons que existem no jogo.</p>
+          <div id="ed-looks" class="looks"></div>
+        </div>
+        <p class="muted small">As cores valem para todos os renderizadores. Para desenhar uma estampa (listras, faixas) use a
+          aba <a href="#uniformes">Uniformes</a>, que grava no mod atual. Se a mesma seleção for mudada nos dois lugares,
+          vale o que foi feito aqui. O uniforme de goleiro não muda.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- UNIFORMES -->
+  <section id="tab-uniformes" class="tab">
+    <div class="kit-wrap">
+      <div class="kit-left">
+        <div class="card">
+          <h2>1. Começar de um uniforme</h2>
+          <div class="kit-src">
+            <label>Camisa <select id="kt-src-camisa"></select></label>
+            <label>Calção <select id="kt-src-calcao"></select></label>
+            <label>Meião <select id="kt-src-meiao"></select></label>
+          </div>
+          <div class="row">
+            <button id="kt-load" class="primary">Carregar</button>
+            <span class="muted small">ou</span>
+            <select id="kt-saved"></select>
+            <button id="kt-open">Abrir salvo</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>2. Pintar <span class="muted small">frente e costas no tamanho real do jogo</span></h2>
+          <div class="row kit-tools">
+            <span class="seg" id="kt-tools">
+              <button data-tool="lapis" class="on" title="Lápis (L)">Lápis</button>
+              <button data-tool="balde" title="Balde: pinta a área da mesma cor (B). Shift: a peça inteira">Balde</button>
+              <button data-tool="pipeta" title="Conta-gotas (I)">Conta-gotas</button>
+            </span>
+            <input type="color" id="kt-color" value="#d02020" title="Cor do pincel">
+            <span id="kt-recent" class="kit-recent"></span>
+          </div>
+          <div class="row kit-tools">
+            <label class="inline"><input type="checkbox" id="kt-mirror" checked> Espelhar</label>
+            <button id="kt-undo" title="Ctrl+Z">Desfazer</button>
+            <button id="kt-redo" title="Ctrl+Y">Refazer</button>
+            <button id="kt-copy" title="Copia a frente para as costas">Frente → costas</button>
+            <label class="inline">Zoom <select id="kt-tzoom"><option>12</option><option selected>16</option><option>20</option></select></label>
+          </div>
+          <div class="kit-canvases">
+            <figure><canvas id="kt-tpl-0"></canvas><figcaption>Frente</figcaption></figure>
+            <figure><canvas id="kt-tpl-1"></canvas><figcaption>Costas</figcaption></figure>
+          </div>
+          <p class="muted small" id="kt-tpl-info"></p>
+        </div>
+        <div class="card">
+          <h2>3. Cores no jogo</h2>
+          <p class="muted small">O jogo guarda 8 cores por uniforme: 3 tons de camisa, 3 de calção e 2 de meião (a faixa
+            do meião usa os tons da camisa). Elas saem da cor mais usada em cada peça da pintura, e você pode ajustar cada tom.</p>
+          <div id="kt-colors" class="kit-colors"></div>
+          <label class="inline"><input type="checkbox" id="kt-auto" checked> Atualizar a partir da pintura</label>
+        </div>
+        <div class="card">
+          <h2>4. Salvar no jogo</h2>
+          <div class="row">
+            <label class="inline">Seleção <select id="kt-slot-team"></select></label>
+            <select id="kt-slot-tipo"><option value="1">Uniforme 1</option><option value="2">Uniforme 2</option></select>
+          </div>
+          <div class="row kit-save-row">
+            <button id="kt-save" class="primary">Salvar no mod</button>
+            <button id="kt-revert">Restaurar o original deste slot</button>
+          </div>
+          <p class="muted small">Grava as 8 cores em <code>COIN/COIN_K.DAT</code> e <code>OPEN/SMAE_B.DAT</code> do mod atual
+            (sem mod, cria o mod “Uniformes”) e guarda a pintura. <b>Aplicar no jogo</b> leva as cores ao jogo e gera a
+            estampa como texturas HD na pasta do port, ligando o mod <i>HD Texture Packs</i>. A estampa aparece no
+            renderizador OpenGL; nos outros ficam só as cores.</p>
+        </div>
+      </div>
+      <div class="kit-right">
+        <div class="card">
+          <h2>Prévia no jogo</h2>
+          <div class="row kit-tools">
+            <span class="seg" id="kt-mode">
+              <button data-mode="jogo" class="on" title="Só as 8 cores: é o que aparece nos renderizadores sem texturas HD">Cores do jogo</button>
+              <button data-mode="estampa" title="A pintura completa: é o que aparece no OpenGL com as texturas HD">Estampa</button>
+            </span>
+            <label class="inline">Pele <select id="kt-skin"><option value="0">clara</option><option value="1">escura</option></select></label>
+            <label class="inline">Vista <select id="kt-view">
+              <option value="">todas</option><option value="frente">de frente</option><option value="tres_frente">3/4 de frente</option>
+              <option value="lado">de lado</option><option value="tres_costas">3/4 de costas</option><option value="costas">de costas</option></select></label>
+            <label class="inline">Zoom <select id="kt-gzoom"><option>1</option><option selected>2</option><option>3</option></select></label>
+          </div>
+          <div class="kit-hero">
+            <figure><canvas id="kt-hero-0" width="60" height="68"></canvas><figcaption>De frente</figcaption></figure>
+            <figure><canvas id="kt-hero-1" width="60" height="68"></canvas><figcaption>De costas</figcaption></figure>
+            <p class="muted small" id="kt-info"></p>
+          </div>
+          <div class="kit-grid-wrap"><canvas id="kt-grid"></canvas></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTÁDIOS -->
+  <section id="tab-estadios" class="tab">
+    <div class="hero">
+      <div>
+        <h1>Estádios</h1>
+        <p class="muted">Cada estádio tem 3 variantes (arquivos <code>STAGE/FLD_xxx0/1/2.DAT</code>), cada uma com uma página
+          de textura 256×256. Clique numa imagem para exportar o PNG, editar mantendo o tamanho e importar de volta.</p>
+      </div>
+    </div>
+    <div class="card redes">
+      <h2>Tipo de rede</h2>
+      <p class="muted small">Redesenha o gol de todos os estádios com o perfil escolhido (os formatos de rede das Copas).
+        O ModKit desenha o gol em 3D na perspectiva do jogo e grava a textura da trave e os quadros do gol no mod;
+        a rede continua balançando quando a bola entra. Só o desenho muda: a bola bate no gol do jogo original.
+        A profundidade dos perfis fica em 75% da figura, para todos caberem no espaço do jogo.</p>
+      <div id="rd-list" class="rd-list"></div>
+    </div>
+    <div id="st-list" class="stadiums"></div>
+    <p class="muted small">O jogo não guarda os nomes dos estádios como texto (a tela de escolha não tem nome em letras), então o
+      nome editado aqui serve para organizar os estádios no ModKit.</p>
+  </section>
+
+  <!-- IMAGENS -->
+  <section id="tab-imagens" class="tab">
+    <div class="hero">
+      <div>
+        <h1>Imagens</h1>
+        <p class="muted">Todas as imagens do jogo, agrupadas pelo arquivo <code>.DAT</code> em que ficam. Clique numa imagem para
+          exportar, importar ou voltar ao original.</p>
+      </div>
+      <div class="hero-acts">
+        <input id="im-filter" type="search" placeholder="Filtrar: arquivo ou tamanho (ex.: OPEN, 24x80)" aria-label="Filtrar imagens">
+        <label class="inline"><input type="checkbox" id="im-edited"> Só as editadas</label>
+      </div>
+    </div>
+    <p id="im-info" class="status-line"></p>
+    <div class="im-wrap">
+      <nav id="im-index" class="im-index" aria-label="Arquivos"></nav>
+      <div id="im-groups"></div>
+    </div>
+  </section>
+
+  <!-- TEXTOS -->
+  <section id="tab-textos" class="tab">
+    <div class="hero">
+      <div>
+        <h1>Textos</h1>
+        <p class="muted">Cada texto tem um tamanho máximo (o jogo guarda a posição fixa). A fonte do jogo só tem ASCII: acentos
+          viram letras sem acento. Nos cenários, <code>_</code> é espaço.</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <input id="tx-filter" type="search" placeholder="Filtrar (ex.: GOAL, Warning)">
+      <select id="tx-kind">
+        <option value="">Todos os tipos</option>
+        <option value="texto">Menus e mensagens</option>
+        <option value="cenário">Cenários</option>
+        <option value="edited">Só os editados</option>
+      </select>
+      <button id="tx-save" class="primary">Salvar textos</button>
+      <span id="tx-info" class="muted"></span>
+    </div>
+    <div class="tbl"><table class="list" id="tx-table"><thead><tr><th class="num">Endereço</th><th>Original</th><th>Novo texto</th><th class="num">Máx.</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <!-- ÁUDIO -->
+  <section id="tab-audio" class="tab">
+    <div class="hero">
+      <div>
+        <h1>Áudio</h1>
+        <p class="muted">Ouça o original, escreva (ou gere) a transcrição e envie um WAV substituto: ele é convertido para o
+          formato do PS1 e gravado no lugar do original, com no máximo a mesma duração.</p>
+      </div>
+    </div>
+    <div class="toolbar">
+      <select id="au-bank"></select>
+      <label class="inline">Taxa (Hz) <input id="au-rate" type="number" step="1" style="width:7em"></label>
+      <button id="au-rate-save">Aplicar taxa</button>
+      <input id="au-filter" type="search" placeholder="Filtrar transcrição">
+      <span id="au-info" class="muted"></span>
+    </div>
+    <div class="tbl"><table class="list" id="au-table"><thead><tr><th class="num">#</th><th class="num">Tempo</th><th class="num">Ouvir</th><th>Transcrição</th><th class="num">Substituto</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <!-- HUD PERSONALIZADO -->
+  <section id="tab-hud" class="tab">
+    <div class="toolbar">
+      <button id="hud-add-text">+ Texto</button>
+      <button id="hud-add-rect">+ Retângulo</button>
+      <button id="hud-add-img">+ Imagem</button>
+      <label class="inline">Prévia <select id="hud-aspect"><option>16:9</option><option>4:3</option><option>21:9</option></select></label>
+      <label class="inline">Área do HUD <select id="hud-area">
+        <option value="janela">Janela inteira</option><option value="4:3">Imagem 4:3 central</option><option value="16:9">Faixa 16:9 central</option></select></label>
+      <label class="inline"><input type="checkbox" id="hud-grid" checked> Grade</label>
+      <button id="hud-bg" title="Use uma captura de tela do jogo como fundo da prévia">Fundo…</button>
+      <button id="hud-example">Exemplo</button>
+      <button id="hud-import">Importar…</button>
+      <button id="hud-json">Exportar</button>
+      <button id="hud-remove">Remover do jogo</button>
+      <button id="hud-save" class="primary">Salvar no jogo</button>
+      <span id="hud-info" class="warn small"></span>
+    </div>
+    <div class="hud-wrap">
+      <div>
+        <div class="card hud-stage">
+          <canvas id="hud-canvas" width="1280" height="720" tabindex="0"></canvas>
+          <div class="row small hud-sample">
+            <span class="muted">Dados de exemplo:</span>
+            <select id="hud-t1"></select><input id="hud-g1" type="number" min="0" max="99">
+            <span>×</span>
+            <input id="hud-g2" type="number" min="0" max="99"><select id="hud-t2"></select>
+            <label class="inline">relógio (s) <input id="hud-clock" type="number" min="0" max="5940"></label>
+          </div>
+          <p class="muted small">Arraste para mover; o quadrado no canto muda o tamanho. Setas movem 1 (Shift: 10),
+            Delete apaga, Ctrl+D duplica, Alt solta da grade. O ponto rosa é a âncora: o elemento acompanha esse
+            canto quando a janela muda de proporção. Origem: <span id="hud-src"></span>.</p>
+        </div>
+        <div class="card">
+          <h2>Como funciona no jogo</h2>
+          <p class="small">Ligue <b>HUD personalizado</b> na tela de Mods do launcher (renderizador OpenGL). O HUD aparece
+            na partida enquanto o jogo mostra o placar e é desenhado <b>por cima de tudo</b>, inclusive do Modo 2.5D e
+            dos filtros CRT. <b>Salvar no jogo</b> grava em <code id="hud-dir"></code>; com o jogo aberto, ele recarrega
+            sozinho. Nas opções do mod dá para esconder o placar original (ou também o radar e os nomes).</p>
+        </div>
+      </div>
+      <div class="hud-side">
+        <div class="card"><h2>Elementos <span class="muted small">(o de cima fica na frente)</span></h2><div id="hud-list"></div></div>
+        <div class="card"><h2>Propriedades</h2><div id="hud-props"></div></div>
+        <div class="card">
+          <h2>Fontes</h2>
+          <div id="hud-fonts"></div>
+          <p class="muted small">Gere uma fonte a partir de qualquer fonte instalada no seu computador. Ela vira uma imagem
+            em <code>hud\fontes</code>, com acentos do português.</p>
+          <div class="hud-grid">
+            <label>Família<input id="hud-font-family" list="hud-font-list" placeholder="Bahnschrift"></label>
+            <datalist id="hud-font-list"><option>Bahnschrift</option><option>Arial Black</option><option>Impact</option>
+              <option>Segoe UI</option><option>Verdana</option><option>Trebuchet MS</option><option>Tahoma</option>
+              <option>Consolas</option><option>Georgia</option><option>Franklin Gothic Medium</option></datalist>
+            <label>Peso<select id="hud-font-weight"><option value="400">Normal</option><option value="700" selected>Negrito</option><option value="900">Preto</option></select></label>
+            <label>Contorno (px)<input id="hud-font-outline" type="number" min="0" max="16" value="4"></label>
+            <label>Nome<input id="hud-font-id" placeholder="automático"></label>
+          </div>
+          <label class="inline"><input type="checkbox" id="hud-font-italic"> Itálico</label>
+          <button id="hud-font-make">Gerar e enviar fonte</button>
+        </div>
+        <div class="card">
+          <h2>Imagens</h2>
+          <div class="row"><label class="inline">Pasta <input id="hud-img-folder" value="imagens" size="10"></label>
+            <button id="hud-img-up">Enviar PNG…</button></div>
+          <p class="muted small">Para bandeiras, use a pasta <code>bandeiras</code> e nomeie cada arquivo com a sigla
+            (ALE.png, BRA.png…); na imagem, use <code>bandeiras/{time1}.png</code>.</p>
+          <div id="hud-imgs"></div>
+        </div>
+        <details class="card"><summary><b>Seleções</b> <span class="muted small">siglas e nomes usados no HUD</span></summary>
+          <div id="hud-teams"></div></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- DISCO E MODS (configuração) -->
+  <section id="tab-config" class="tab">
+    <div class="hero">
+      <div>
+        <h1>Disco e mods</h1>
+        <p class="muted">Aponte o ModKit para o seu disco do ISS Deluxe e para a pasta do port. Os arquivos do CD são copiados
+          para edição; o disco original nunca é alterado.</p>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2><span class="step">1</span> Disco e port</h2>
+        <label>Arquivo .cue do seu ISS Deluxe (PAL, SLES-00511)
+          <input id="cfg-cue" placeholder="E:\...\International Superstar Soccer Deluxe (Europe).cue"></label>
+        <label>Pasta do executável do port (onde fica ISSDeluxe_Recompiled.exe)
+          <input id="cfg-game" placeholder="E:\Apps\iss-1\ISSDeluxeRecomp\build-release"></label>
+        <div class="row">
+          <button id="cfg-save">Salvar</button>
+          <button id="extract" class="primary">Extrair disco</button>
+          <span id="disc-status" class="muted"></span>
+        </div>
+        <p class="muted small">A extração copia os arquivos do CD para <code id="data-dir"></code>.
+          Essa pasta contém dados do jogo e não deve ser compartilhada.</p>
+      </div>
+      <div class="card">
+        <h2><span class="step">2</span> Criar um mod</h2>
+        <label>Nome <input id="new-name" placeholder="Tradução PT-BR"></label>
+        <label>Autor <input id="new-author"></label>
+        <label>Descrição <input id="new-desc"></label>
+        <button id="new-mod" class="primary">Criar mod</button>
+        <p class="muted small">Um mod é uma pasta com arquivos no <b>mesmo formato e caminho</b> do CD. Todo arquivo da pasta
+          com o mesmo nome de um original <b>substitui</b> esse original no jogo. As abas Uniformes, Estádios, Imagens,
+          Textos e Áudio gravam no mod escolhido no topo. Os times ficam à parte, no pacote do mod <b>Times novos</b>.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Mods</h2>
+      <div id="mods-list"></div>
+    </div>
+    <details class="card" id="files-card">
+      <summary><b>Arquivos do disco</b> <span class="muted small">avançado: baixe um original, edite com outra ferramenta e envie de volta para o mod</span></summary>
+      <div class="toolbar mt">
+        <input id="fl-filter" type="search" placeholder="Filtrar arquivos">
+      </div>
+      <div class="tbl"><table class="list" id="fl-table"><thead><tr><th>Arquivo</th><th class="num">LBA</th><th class="num">Tamanho</th><th class="num">No mod</th><th class="num">Ações</th></tr></thead><tbody></tbody></table></div>
+    </details>
+  </section>
+</main>
+
+<!-- painel lateral de imagem (abas Imagens e Estádios) -->
+<aside id="insp" class="insp" hidden aria-label="Imagem">
+  <div class="insp-head"><b id="insp-title"></b><button id="insp-close" class="icon-btn" aria-label="Fechar">✕</button></div>
+  <div class="insp-pic"><img id="insp-img" alt=""></div>
+  <p id="insp-info" class="muted small"></p>
+  <div class="insp-acts">
+    <button data-act="png">Exportar PNG</button>
+    <button data-act="imp" class="primary">Importar PNG…</button>
+    <button data-act="impnew" title="Recalcula a paleta a partir da imagem">Importar com paleta nova…</button>
+    <button data-act="rev" class="ghost">Voltar ao original</button>
+  </div>
+  <p class="muted small">Importe um PNG do mesmo tamanho. Em imagens de 4/8 bits a paleta original é mantida (cada pixel vai para
+    a cor mais próxima), a menos que você escolha a paleta nova.</p>
+</aside>
+
+<dialog id="dlg"><form method="dialog"><div id="dlg-body"></div><div class="row end"><button class="primary">Fechar</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<input type="file" id="picker" hidden>
+<script src="app.js"></script>
+<script src="times.js"></script>
+<script src="hud.js"></script>
+<script src="kits.js"></script>
+</body>
+</html>

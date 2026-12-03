@@ -1,0 +1,70 @@
+diff --git a/src/common/backends/imgui/launcher_imgui.cpp b/src/common/backends/imgui/launcher_imgui.cpp
+index 994564c..809f57b 100644
+--- a/src/common/backends/imgui/launcher_imgui.cpp
++++ b/src/common/backends/imgui/launcher_imgui.cpp
+@@ -366,6 +366,10 @@ bool download_icon_button(const char* id, float side, bool enabled,
+ // g_th moved to external linkage above the anonymous namespace (see note).
+ 
+ LauncherTexture g_boxart, g_pad, g_pad_analog, g_pad_digital, g_brand, g_memcard;
++// Optional title logo (assets/img/title_logo.png): drawn in place of the game
++// name text in the marquee header when the title ships one.
++LauncherTexture g_title_logo;
++static const float kTitleLogoW = 220.0f, kTitleLogoH = 48.0f;
+ struct ArtworkGallery {
+     std::string serial;
+     launcher_artwork::Catalog catalog;
+@@ -14607,6 +14611,13 @@ void draw_ui(LauncherModel* m, const LauncherTheme& th, int logical_w, int logic
+         // 1.55x + platform at 1.0x), from the fitted height.
+         float line_h  = ImGui::GetTextLineHeight();
+         float block_h = line_h * 1.55f + ImGui::GetStyle().ItemSpacing.y + line_h;
++        if (g_title_logo.id && g_title_logo.w > 0 && g_title_logo.h > 0) {
++            // Title logo replaces both the name and the platform line: center
++            // the brand mark against the logo alone.
++            float ls = (px(kTitleLogoW) / g_title_logo.w < px(kTitleLogoH) / g_title_logo.h)
++                         ? px(kTitleLogoW) / g_title_logo.w : px(kTitleLogoH) / g_title_logo.h;
++            block_h = g_title_logo.h * ls;
++        }
+         if (recomp_launcher_get_game_version()[0])
+             block_h += ImGui::GetStyle().ItemSpacing.y + line_h;
+         float fit_h = px(brand_h);
+@@ -14620,12 +14631,19 @@ void draw_ui(LauncherModel* m, const LauncherTheme& th, int logical_w, int logic
+         ImGui::SetCursorPosY(hdr_top);
+     }
+     ImGui::BeginGroup();
+-        ImGui::SetWindowFontScale(1.55f);
+-        ImGui::TextUnformatted(m->game_name ? m->game_name : "(null)");
+-        ImGui::SetWindowFontScale(1.0f);
+-        // Platform lockup: the wordmark image when a host supplied one
++        const bool title_logo = g_title_logo.id && g_title_logo.w > 0;
++        if (title_logo) {
++            image_fit(g_title_logo, kTitleLogoW, kTitleLogoH);
++        } else {
++            ImGui::SetWindowFontScale(1.55f);
++            ImGui::TextUnformatted(m->game_name ? m->game_name : "(null)");
++            ImGui::SetWindowFontScale(1.0f);
++        }
++        // Platform lockup (omitted when the title logo stands in for the name): the wordmark image when a host supplied one
+         // (SystemProfile.wordmark_image), else the plain platform text.
+-        if (g_wordmark.id && g_wordmark.w > 0) {
++        if (title_logo) {
++            // no platform line
++        } else if (g_wordmark.id && g_wordmark.w > 0) {
+             ImGui::Dummy(ImVec2(0, px(2)));
+             image_fit(g_wordmark, 240, 20);
+         } else if (m->platform && m->platform[0]) {
+@@ -15260,6 +15278,7 @@ extern "C" LngAction launcher_backend_run(LauncherPlatform* p,
+         // Only load when there's an actual filename.
+         // A game's own mark (recomp_target_launcher_ui BRAND) wins over all of it.
+         g_brand = launcher_texture_load(asset("assets/img/brand_game.tga").c_str());
++        g_title_logo = launcher_texture_load(asset("assets/img/title_logo.png").c_str());
+         const char* brand_file = bprof && bprof->brand
+                                    ? bprof->brand : "brand_mark.tga";
+         if (!g_brand.id && brand_file && brand_file[0])
+@@ -15580,6 +15599,7 @@ extern "C" LngAction launcher_backend_run(LauncherPlatform* p,
+     launcher_texture_free(&g_pad_analog);
+     launcher_texture_free(&g_pad_digital);
+     launcher_texture_free(&g_brand);
++    launcher_texture_free(&g_title_logo);
+     launcher_texture_free(&g_verdict_ok);
+     launcher_texture_free(&g_verdict_warn);
+     launcher_texture_free(&g_verdict_bad);

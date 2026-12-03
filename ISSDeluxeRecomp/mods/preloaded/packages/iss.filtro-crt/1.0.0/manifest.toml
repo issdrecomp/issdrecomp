@@ -1,0 +1,114 @@
+format_version = 11
+id = "iss.filtro-crt"
+version = "1.0.0"
+name = "Filtros CRT"
+author = "ISS Deluxe Recomp"
+description = "Sete imitações de telas de tubo, do televisor de sala ao monitor profissional, com scanlines, máscara de fósforo, curvatura e sinal de vídeo composto. Inclui pré-visualização para comparar os presets com o jogo aberto. Só muda a imagem."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLES-00511"
+
+[[feature]]
+id = "crt"
+name = "Filtros CRT"
+description = "Use o renderizador OpenGL. Para escolher, ligue a pré-visualização \"Todos os presets\": cada faixa numerada da tela mostra um preset da lista. As opções mudam com o jogo aberto."
+group = "Visual"
+default_enabled = false
+
+[[option]]
+feature = "crt"
+id = "preset"
+label = "Preset"
+description = "O número é o mesmo mostrado nas faixas da pré-visualização."
+group = "Visual"
+type = "choice"
+default = "1"
+
+[[option.choice]]
+value = "1"
+label = "1 - TV de tubo (vídeo composto)"
+
+[[option.choice]]
+value = "2"
+label = "2 - Trinitron (RGB)"
+
+[[option.choice]]
+value = "3"
+label = "3 - Monitor profissional (PVM)"
+
+[[option.choice]]
+value = "4"
+label = "4 - Fliperama"
+
+[[option.choice]]
+value = "5"
+label = "5 - VHS / antena"
+
+[[option.choice]]
+value = "6"
+label = "6 - Scanlines leves"
+
+[[option.choice]]
+value = "7"
+label = "7 - Monitor de PC"
+
+[[option]]
+feature = "crt"
+id = "previa"
+label = "Pré-visualização"
+description = "Tela dividida mostra o jogo sem filtro à esquerda e o preset escolhido à direita. Todos os presets divide a tela em sete faixas numeradas, uma por preset. Desligue para jogar."
+group = "Visual"
+type = "choice"
+default = "desligada"
+
+[[option.choice]]
+value = "desligada"
+label = "Desligada"
+
+[[option.choice]]
+value = "dividida"
+label = "Tela dividida (original | filtro)"
+
+[[option.choice]]
+value = "todos"
+label = "Todos os presets (faixas numeradas)"
+
+[[option]]
+feature = "crt"
+id = "intensidade"
+label = "Intensidade (%)"
+description = "Força das scanlines e da máscara de fósforo. 100 é o valor do preset."
+group = "Visual"
+type = "integer"
+min = 0
+max = 150
+step = 5
+default = 100
+
+[[option]]
+feature = "crt"
+id = "curvatura"
+label = "Curvatura da tela"
+description = "Do preset usa a curvatura de cada tela. Desligada deixa a imagem plana."
+group = "Visual"
+type = "choice"
+default = "preset"
+
+[[option.choice]]
+value = "preset"
+label = "Do preset"
+
+[[option.choice]]
+value = "desligada"
+label = "Desligada"
+
+[[option.choice]]
+value = "ligada"
+label = "Ligada"
+
+[[plugin]]
+feature = "crt"
+id = "iss.crt"
+netplay = "host_only"

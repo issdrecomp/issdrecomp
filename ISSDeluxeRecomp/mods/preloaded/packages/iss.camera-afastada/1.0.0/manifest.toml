@@ -1,0 +1,39 @@
+format_version = 11
+id = "iss.camera-afastada"
+version = "1.0.0"
+name = "Câmera afastada"
+author = "ISS Deluxe Recomp"
+description = "Afasta a câmera da partida para mostrar mais campo. O jogo e as regras não mudam: só a visão. Menus e demais telas ficam como no original."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLES-00511"
+
+[[feature]]
+id = "camera"
+name = "Câmera afastada"
+description = "Mostra uma área maior do campo durante a partida. Escolha a distância abaixo; dá para trocar com o jogo aberto."
+group = "Visual"
+default_enabled = false
+
+[[option]]
+feature = "camera"
+id = "distancia"
+label = "Distância"
+description = "Afastada mostra 1,33x mais campo em cada direção. Panorâmica mostra 2x, quase meio campo de uma vez."
+group = "Visual"
+type = "choice"
+default = "afastada"
+
+[[option.choice]]
+value = "afastada"
+label = "Afastada (1,33x)"
+
+[[option.choice]]
+value = "longe"
+label = "Panorâmica (2x)"
+
+[[plugin]]
+feature = "camera"
+id = "iss.camera"

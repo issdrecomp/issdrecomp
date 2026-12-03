@@ -12,11 +12,16 @@ bios/*
 *.img
 *.chd
 
-# Framework clonado (gerenciado por scripts/bootstrap.sh)
-vendor/
+# O projeto do jogo (ISSDeluxeRecomp/) é versionado aqui; as regras dele ficam em
+# ISSDeluxeRecomp/.gitignore (generated/, build-*/, saves/, .cache/...).
+# Backups locais
+*.old/
+build-release.old/
 
-# Projeto do jogo gerado pelo scaffold — é um repositório git próprio
-ISSDeluxeRecomp/
-
+.vscode/
 .DS_Store
 *.log
+
+# Dados do ModKit: arquivos extraídos do disco, mods em edição e pacotes gerados
+modkit_data/
+__pycache__/

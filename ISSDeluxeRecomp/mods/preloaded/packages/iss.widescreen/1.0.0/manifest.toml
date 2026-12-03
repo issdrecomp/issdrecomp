@@ -1,0 +1,44 @@
+format_version = 11
+id = "iss.widescreen"
+version = "1.0.0"
+name = "Widescreen"
+author = "ISS Deluxe Recomp"
+description = "Tela larga sem esticar a imagem: a partida mostra mais campo nas laterais e os jogadores mantêm a proporção original. Menus e vídeos continuam em 4:3."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLES-00511"
+
+[[feature]]
+id = "widescreen"
+name = "Widescreen"
+description = "Preenche a tela larga com mais campo durante a partida. Use o renderizador OpenGL. Vale a partir da próxima vez que o jogo for iniciado."
+group = "Visual"
+default_enabled = false
+
+[[option]]
+feature = "widescreen"
+id = "proporcao"
+label = "Proporção"
+description = "16:9 serve para a maioria das TVs e monitores. 21:9 é para monitores ultralargos. Acompanhar a janela usa a largura que a janela tiver."
+group = "Visual"
+type = "choice"
+default = "16:9"
+
+[[option.choice]]
+value = "16:9"
+label = "16:9"
+
+[[option.choice]]
+value = "21:9"
+label = "21:9 (ultralargo)"
+
+[[option.choice]]
+value = "janela"
+label = "Acompanhar a janela"
+
+[[plugin]]
+feature = "widescreen"
+id = "iss.widescreen"
+netplay = "host_only"

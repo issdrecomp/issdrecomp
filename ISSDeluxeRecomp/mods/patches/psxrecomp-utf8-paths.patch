@@ -1,0 +1,13 @@
+diff --git a/runtime/check_generated_sources.cmake b/runtime/check_generated_sources.cmake
+index 9a922e36..f3b13b02 100644
+--- a/runtime/check_generated_sources.cmake
++++ b/runtime/check_generated_sources.cmake
+@@ -24,7 +24,7 @@ if(DEFINED SOURCES_FILE AND SOURCES_FILE)
+             "check_generated_sources.cmake: SOURCES_FILE does not exist:\n"
+             "  ${SOURCES_FILE}")
+     endif()
+-    file(STRINGS "${SOURCES_FILE}" _sources)
++    file(STRINGS "${SOURCES_FILE}" _sources ENCODING UTF-8)
+ elseif(DEFINED SOURCES)
+     set(_sources ${SOURCES})
+ else()

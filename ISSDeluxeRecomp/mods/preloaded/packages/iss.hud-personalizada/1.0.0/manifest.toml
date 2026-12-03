@@ -1,0 +1,73 @@
+format_version = 11
+id = "iss.hud-personalizada"
+version = "1.0.0"
+name = "HUD personalizado"
+author = "ISS Deluxe Recomp"
+description = "Troca o placar da partida por um HUD montado por você na aba HUD do ModKit: painéis, textos com placar, relógio e seleções, e imagens (como bandeiras por seleção). O HUD é desenhado por cima de tudo, inclusive dos efeitos do Modo 2.5D e dos filtros CRT. Só muda a imagem."
+resolver = "declarative"
+save_compatibility = "shared"
+
+[[target]]
+game_id = "SLES-00511"
+
+[[feature]]
+id = "hud"
+name = "HUD personalizado"
+description = "Use o renderizador OpenGL. Aparece durante a partida, enquanto o jogo mostra o placar. O layout salvo pelo ModKit fica em hud\\layout.json, na pasta do jogo, e é recarregado com o jogo aberto."
+group = "Visual"
+default_enabled = false
+
+[[option]]
+feature = "hud"
+id = "layout"
+label = "Layout"
+description = "Do editor usa o HUD salvo pelo ModKit (sem ele, vale o exemplo). Exemplo usa o placar compacto que vem com o mod."
+group = "Visual"
+type = "choice"
+default = "editor"
+
+[[option.choice]]
+value = "editor"
+label = "Do editor (ModKit)"
+
+[[option.choice]]
+value = "padrao"
+label = "Exemplo embutido"
+
+[[option]]
+feature = "hud"
+id = "original"
+label = "HUD original"
+description = "O que esconder do HUD do jogo enquanto o seu aparece. Mensagens no meio da tela, chuva, neve e escurecimentos continuam."
+group = "Visual"
+type = "choice"
+default = "placar"
+
+[[option.choice]]
+value = "placar"
+label = "Esconder placar e relógio"
+
+[[option.choice]]
+value = "tudo"
+label = "Esconder placar, relógio, radar e nomes"
+
+[[option.choice]]
+value = "nada"
+label = "Manter tudo"
+
+[[option]]
+feature = "hud"
+id = "opacidade"
+label = "Opacidade (%)"
+description = "Transparência geral do HUD personalizado."
+group = "Visual"
+type = "integer"
+min = 10
+max = 100
+step = 5
+default = 100
+
+[[plugin]]
+feature = "hud"
+id = "iss.hud"
+netplay = "host_only"
