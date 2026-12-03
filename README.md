@@ -144,7 +144,7 @@ git e nunca é enviado.
 ### Windows (PowerShell)
 
 ```powershell
-git clone <url-deste-repositório> iss-deluxe
+git clone --recursive https://github.com/contatoluizindesign-dev/iss.git iss-deluxe
 cd iss-deluxe
 Set-ExecutionPolicy -Scope Process Bypass
 .\setup.ps1 -Disc "C:\Jogos\International Superstar Soccer Deluxe (Europe).cue"
@@ -156,7 +156,7 @@ escolher o arquivo.
 ### Linux / macOS
 
 ```bash
-git clone <url-deste-repositório> iss-deluxe
+git clone --recursive https://github.com/contatoluizindesign-dev/iss.git iss-deluxe
 cd iss-deluxe
 ./setup.sh "/caminho/International Superstar Soccer Deluxe (Europe).cue"
 ```
