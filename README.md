@@ -372,3 +372,5 @@ dumps de RAM/VRAM. O `.gitignore` já bloqueia todos eles.
   Uso comercial não é permitido.
 - [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui): veja `ISSDeluxeRecomp/recomp-ui/LICENSE`.
 - OpenBIOS e bibliotecas de terceiros: veja `ISSDeluxeRecomp/psxrecomp/THIRD_PARTY_ATTRIBUTION.md`.
+#   i s s d r e c o m p  
+ 
