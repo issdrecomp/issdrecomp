@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="ISSDeluxeRecomp/launcher_assets/img/title_logo.png" alt="ISS Deluxe Recomp" width="560">
+</p>
+
 # ISS Deluxe Recomp
 
 Port nativo para PC de **International Superstar Soccer Deluxe** (PlayStation 1, versão
