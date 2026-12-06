@@ -4,69 +4,453 @@
 
 # ISS Deluxe Recomp
 
-Port nativo para PC de **International Superstar Soccer Deluxe** (PlayStation 1, versão
-europeia PAL, **SLES-00511**). Não é emulação: o código do jogo é recompilado
-estaticamente de MIPS para C e compilado como um executável nativo, usando o framework
-[psxrecomp](https://github.com/mstan/psxrecomp). A interface (launcher, controles,
-tela de mods) vem do [recomp-ui](https://github.com/RetroPortingToolKit/recomp-ui).
+**International Superstar Soccer Deluxe**, o clássico de futebol do PlayStation 1, rodando
+como um programa de PC de verdade (sem emulador) no Windows, no Linux e no Mac.
 
-O projeto inclui:
+Vem com **tradução para português**, **tela larga**, filtros de TV antiga, até **240 fps**
+e um editor de times, uniformes e estádios.
 
-- **o port do jogo**, que roda em Windows, Linux e macOS;
-- **oito mods nativos**: tradução PT-BR, widescreen, câmera afastada, filtros CRT,
-  Modo 2.5D, 100–240 fps, HUD personalizado e times novos;
-- **o ISS ModKit**, um editor de mods no navegador para times, uniformes, estádios,
-  imagens, textos, áudio e HUD.
-
-> ⚠️ **Nenhum dado do jogo é distribuído neste repositório.** Isso inclui o disco, a
-> BIOS e o código do jogo traduzido para C. Você precisa ter o jogo original. O script
-> de setup gera tudo **na sua máquina**, a partir do **seu** disco.
+> ⚠️ **O jogo não vem junto.** Você precisa ter o **seu próprio** ISS Deluxe em arquivo
+> (versão europeia). O instalador monta o jogo no seu computador a partir desse arquivo.
 
 ---
 
-## Sumário
+## Antes de começar
 
-1. [Requisitos](#1-requisitos)
-2. [Guia do disco: preparar a sua imagem](#2-guia-do-disco-preparar-a-sua-imagem)
-3. [Instalação](#3-instalação)
-4. [Primeira execução](#4-primeira-execução)
-5. [Controles](#5-controles)
-6. [Mods incluídos](#6-mods-incluídos)
-7. [ISS ModKit](#7-iss-modkit)
-8. [Como o port funciona](#8-como-o-port-funciona)
-9. [Estrutura do repositório](#9-estrutura-do-repositório)
-10. [Desenvolvimento](#10-desenvolvimento)
-11. [Problemas comuns](#11-problemas-comuns)
-12. [Legal e licenças](#12-legal-e-licenças)
+Confira se você tem tudo:
+
+- ✅ **O arquivo do jogo**: um `.zip`, ou um par `.bin` + `.cue`, da **versão europeia**
+  (código **SLES-00511**). [Como saber se o meu serve?](#o-meu-arquivo-do-jogo-serve)
+- ✅ **4 GB livres** no computador
+- ✅ **Internet** durante a instalação
+- ✅ **De 20 a 45 minutos** (23 min num PC de 8 núcleos). Quase todo o tempo é só esperar.
+
+Agora escolha o seu sistema e siga os passos **na ordem**:
+
+| [🪟 **Windows**](#-windows) | [🐧 **Linux**](#-linux) | [🍎 **Mac**](#-mac) |
+|:---:|:---:|:---:|
 
 ---
 
-## 1. Requisitos
+## 🪟 Windows
 
-| Item | Detalhe |
+*Windows 10 ou 11.*
+
+### Passo 1: abra o PowerShell
+
+Aperte a tecla **Windows** do teclado, digite **PowerShell** e aperte **Enter**. Abre uma
+janela azul ou preta onde você digita comandos.
+
+> Para **colar** um comando nessa janela, clique com o **botão direito** do mouse. Depois
+> aperte **Enter** para rodar.
+
+### Passo 2: instale o Git
+
+O Git é o programa que baixa o projeto. Cole este comando e aperte Enter:
+
+```powershell
+winget install --id Git.Git -e
+```
+
+Se aparecer uma pergunta, digite `S` (ou `Y`) e aperte Enter. Quando terminar, **feche o
+PowerShell e abra de novo** (passo 1).
+
+### Passo 3: baixe o projeto
+
+Cole os dois comandos, um de cada vez:
+
+```powershell
+git clone --recursive https://github.com/issdrecomp/issdrecomp.git iss-deluxe
+cd iss-deluxe
+```
+
+Isso cria a pasta **`iss-deluxe`** dentro da sua pasta de usuário (`C:\Users\SeuNome`).
+
+### Passo 4: instale o jogo
+
+```powershell
+powershell -ExecutionPolicy Bypass -File setup.ps1
+```
+
+1. Se faltar o **Python**, o instalador pergunta **"Quer que eu instale agora?"**. Aperte
+   **Enter** para aceitar.
+2. Abre uma janela para **escolher o arquivo do jogo**. Escolha o `.zip`, o `.cue` ou o
+   `.bin`.
+3. Espere. Aparece muito texto, inclusive avisos (`warning`), **e isso é normal**. Não
+   feche a janela.
+
+Terminou quando aparecer **"Instalação concluída!"** em verde. Se aparecer uma mensagem em
+vermelho, veja [Deu erro, e agora?](#-deu-erro-e-agora).
+
+### Passo 5: jogue! ⚽
+
+Clique duas vezes no atalho **ISS Deluxe Recomp** na **Área de Trabalho**. Na primeira vez,
+veja [Primeira partida](#-primeira-partida).
+
+---
+
+## 🐧 Linux
+
+*Testado no CachyOS (Arch). Deve funcionar em Ubuntu, Debian, Mint, Fedora e derivados.*
+
+### Passo 1: abra o terminal
+
+Aperte **Ctrl + Alt + T**, ou procure **Terminal** no menu de aplicativos (no KDE e no
+CachyOS ele se chama **Konsole**).
+
+> Para **colar** no terminal, use **Ctrl + Shift + V**. Quando pedir a **senha**, digite a
+> senha do seu usuário e aperte Enter. É normal **não aparecer nada** enquanto você digita.
+
+### Passo 2: instale o Git
+
+Cole a linha do seu sistema:
+
+| Sistema | Comando |
 |---|---|
-| Sistema | Windows 10/11 (principal), Linux ou macOS |
-| [Git](https://git-scm.com/) | Para clonar o repositório e os submódulos |
-| [Python 3.11+](https://www.python.org/) | Roda o gerador do psxrecomp e o ModKit (só biblioteca padrão) |
-| Toolchain cmake-clang | **Baixado automaticamente** pelo setup (cache compartilhado em `%LOCALAPPDATA%\retcomm\toolchains`) |
-| Disco | Imagem `.cue` + `.bin` do seu ISS Deluxe **PAL (SLES-00511)**. Veja a seção 2 |
-| Espaço em disco | ~4 GB: imagem (270 MB), C gerado (~2 GB), build (~650 MB) e dados do ModKit (~100 MB) |
-| Vídeo | OpenGL 3.3+ (os mods visuais precisam do renderizador OpenGL) |
+| Arch, CachyOS, Manjaro, EndeavourOS | `sudo pacman -S --needed git` |
+| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install git` |
+| Fedora | `sudo dnf install git` |
 
-BIOS **não** é necessária. O psxrecomp usa o [OpenBIOS](https://github.com/grumpycoders/pcsx-redux),
-que é open source e já vem incluído.
+Os outros programas necessários são oferecidos pelo próprio instalador no passo 4.
+
+### Passo 3: baixe o projeto
+
+```bash
+git clone --recursive https://github.com/issdrecomp/issdrecomp.git iss-deluxe
+cd iss-deluxe
+```
+
+Isso cria a pasta **`iss-deluxe`** dentro da sua pasta pessoal.
+
+### Passo 4: instale o jogo
+
+Digite `bash setup.sh ` (com um **espaço** no final), **arraste o arquivo do jogo** para a
+janela do terminal (o caminho aparece sozinho) e aperte **Enter**. No **Konsole** (KDE,
+CachyOS), ao soltar o arquivo aparece um menu: escolha **Colar localização**. Fica parecido
+com isto:
+
+```bash
+bash setup.sh '/home/voce/Downloads/International Superstar Soccer Deluxe (Europe).zip'
+```
+
+1. Se faltar algum programa, o instalador mostra a lista e pergunta **"Quer que eu instale
+   agora?"**. Aperte **Enter** para aceitar e digite a sua senha.
+2. Espere. Aparece muito texto, inclusive avisos (`warning`), **e isso é normal**.
+
+Terminou quando aparecer **"✅ Instalação concluída!"**. Se aparecer **✘** em vermelho, veja
+[Deu erro, e agora?](#-deu-erro-e-agora).
+
+### Passo 5: jogue! ⚽
+
+Abra o menu de aplicativos e procure **ISS Deluxe Recomp**. Ou, no terminal, dentro da
+pasta `iss-deluxe`: `./jogar.sh`. Na primeira vez, veja [Primeira partida](#-primeira-partida).
 
 ---
 
-## 2. Guia do disco: preparar a sua imagem
+## 🍎 Mac
 
-O setup só aceita **uma versão exata** do jogo, porque o código recompilado e todos os mods
-são feitos para esse executável (`SLES_005.11`). Um disco diferente é recusado na
-conferência de hashes.
+*Ainda não testado no Mac. Se você testar, conte para nós abrindo uma issue.*
 
-### 2.1 Qual versão você precisa
+### Passo 1: abra o Terminal
 
-| Campo | Valor esperado |
+Aperte **Cmd + Espaço**, digite **Terminal** e aperte **Enter**.
+
+### Passo 2: instale as ferramentas da Apple e o Homebrew
+
+Cole o comando abaixo. Abre uma janela da Apple: clique em **Instalar** e espere terminar.
+Isso instala o compilador e o Git.
+
+```bash
+xcode-select --install
+```
+
+Depois instale o [Homebrew](https://brew.sh/lang/pt-br/) (uma "loja de programas" para o
+terminal). Cole o comando que aparece no site dele e siga as instruções na tela.
+
+### Passo 3: baixe o projeto
+
+```bash
+git clone --recursive https://github.com/issdrecomp/issdrecomp.git iss-deluxe
+cd iss-deluxe
+```
+
+### Passo 4: instale o jogo
+
+Digite `bash setup.sh ` (com um **espaço** no final), **arraste o arquivo do jogo** para a
+janela do Terminal e aperte **Enter**. Se faltar algum programa, o instalador pergunta
+**"Quer que eu instale agora?"**: aperte **Enter** para aceitar. Espere aparecer
+**"✅ Instalação concluída!"**.
+
+### Passo 5: jogue! ⚽
+
+No Terminal, dentro da pasta `iss-deluxe`: `./jogar.sh`.
+
+---
+
+## 🎮 Primeira partida
+
+1. Abre o **launcher** (a tela inicial do jogo).
+2. Na página **Mods**, ligue **Tradução PT-BR** para jogar em português. Os outros mods
+   estão [explicados abaixo](#mods-incluídos). Todos vêm desligados.
+3. Na página **Controls**, configure os controles, se quiser.
+4. Clique em **Play**.
+
+Controles de videogame (Xbox, PlayStation, genéricos) funcionam sozinhos. No teclado:
+
+| PlayStation | Teclado | | PlayStation | Teclado |
+|---|---|---|---|---|
+| Direcional | Setas | | L1 / L2 | Q / Z |
+| ✕ | S | | R1 / R2 | E / C |
+| ○ | D | | L3 / R3 | T / Y |
+| □ | A | | START | Enter |
+| △ | W | | SELECT | Shift direito |
+
+---
+
+## ⏱️ O que o instalador faz, passo a passo
+
+O instalador mostra 7 etapas. Rodar de novo (para atualizar, por exemplo) é bem mais
+rápido, porque só o que mudou é refeito.
+
+| Etapa | Tempo | O que acontece |
+|---|---|---|
+| **[1/7]** Conferindo os programas | segundos | Uma linha ✔ para cada programa. Se faltar algo, oferece instalar |
+| **[2/7]** Preparando o disco | até 1 min | Extrai o `.zip` (ou copia o `.bin`/`.cue`) para a pasta `disc` |
+| **[3/7]** Baixando o framework e conferindo o disco | 1 a 5 min | Baixa as partes do projeto e confere se o jogo é a versão certa |
+| **[4/7]** Traduzindo o jogo para código C | 1 a 5 min | Converte o jogo do PlayStation em código de PC |
+| **[5/7]** Compilando | 15 a 40 min | **A etapa mais longa.** Centenas de linhas e avisos: é normal. `[812/1362]` mostra o progresso |
+| **[6/7]** Extraindo os arquivos para o ModKit | ~1 min | Prepara o editor de times e uniformes |
+| **[7/7]** Criando os atalhos | segundos | Atalho no menu (Linux) ou na Área de Trabalho (Windows) |
+
+No fim aparece um resumo como este (os caminhos mudam conforme o seu computador):
+
+```
+✅ Instalação concluída!
+
+  Para jogar, escolha uma opção:
+    • procure "ISS Deluxe Recomp" no menu de aplicativos;
+    • ou rode no terminal:  "/home/voce/iss-deluxe/jogar.sh"
+
+  Executável:     /home/voce/iss-deluxe/ISSDeluxeRecomp/build-release/ISSDeluxe_Recompiled
+  Memory cards:   /home/voce/iss-deluxe/ISSDeluxeRecomp/saves/
+  ModKit:         bash "/home/voce/iss-deluxe/modkit/modkit.sh"
+  Registro:       /home/voce/iss-deluxe/setup.log
+```
+
+Tudo o que aparece na tela fica gravado no arquivo **`setup.log`**, na pasta do projeto.
+
+---
+
+## 🆘 Deu erro, e agora?
+
+Leia as **últimas linhas** que o instalador mostrou: quase sempre elas dizem o que fazer.
+Abaixo estão os casos mais comuns, com a mensagem que aparece. Use **Ctrl+F** nesta página
+para procurar um pedaço da mensagem que você recebeu.
+
+<details>
+<summary><b>"Faltam programas: cmake" (ou ninja, Python, compilador)</b></summary>
+
+O instalador já oferece instalar: responda **S** (ou só aperte Enter) e digite a sua senha.
+Se você respondeu "n" ou a instalação falhou, ele mostra o comando para fazer à mão, por
+exemplo:
+
+```
+✘ Faltam programas: cmake.
+
+  Copie e cole este comando no terminal e aperte Enter (ele vai pedir a sua senha):
+
+      sudo pacman -S --needed cmake
+```
+
+Cole o comando, aperte Enter e rode `bash setup.sh` de novo. No Windows, depois de instalar
+o Python, **feche e abra o PowerShell** antes de rodar o setup outra vez.
+</details>
+
+<details>
+<summary><b>"Permissão negada" ao rodar ./setup.sh</b></summary>
+
+Use `bash` na frente, que funciona sempre:
+
+```bash
+bash setup.sh
+```
+</details>
+
+<details>
+<summary><b>"Este disco não é a versão aceita"</b></summary>
+
+```
+✘ Este disco não é a versão aceita (International Superstar Soccer Deluxe, PAL europeia, SLES-00511).
+```
+
+O arquivo não é a versão europeia exata. Pode ser a versão americana ou japonesa (não
+funcionam), um `.iso` (formato que perde dados) ou uma cópia com erro de leitura. Veja
+[O meu arquivo do jogo serve?](#o-meu-arquivo-do-jogo-serve).
+</details>
+
+<details>
+<summary><b>"Não achei o disco do jogo"</b></summary>
+
+O instalador não sabe onde está o arquivo. Rode de novo **arrastando o arquivo** para o
+terminal depois de `bash setup.sh `, ou copie o arquivo para a pasta `disc` dentro de
+`iss-deluxe` e rode `bash setup.sh`.
+</details>
+
+<details>
+<summary><b>"O .cue cita '...', mas esse arquivo não está na mesma pasta"</b></summary>
+
+O `.cue` e o `.bin` precisam estar **na mesma pasta**. Junte os dois e rode de novo. Se você
+só renomeou o `.bin`, o instalador corrige sozinho.
+</details>
+
+<details>
+<summary><b>"O arquivo está compactado em .7z" (ou .rar)</b></summary>
+
+Extraia primeiro: botão direito no arquivo → **Extrair aqui**. Depois use o `.cue` ou o
+`.bin` que saiu de dentro. Arquivos `.zip` não precisam ser extraídos.
+</details>
+
+<details>
+<summary><b>Aviso sobre Vulkan: "SDK headers/glslc not found"</b></summary>
+
+```
+-- Vulkan backend: PSX_ENABLE_VULKAN=ON but SDK headers/glslc not found - gpu_vk_renderer.c builds as a software stub
+```
+
+**Pode ignorar.** O jogo usa OpenGL. O Vulkan é opcional. Outros avisos que também podem ser
+ignorados: `warning: ...`, `ccache not found` e `SDL3 não encontrado. O setup vai baixar
+uma cópia`.
+</details>
+
+<details>
+<summary><b>"Pouco espaço livre"</b></summary>
+
+```
+✘ Pouco espaço livre: 2 GB nesta partição. A instalação precisa de uns 4 GB.
+```
+
+Esvazie a lixeira, apague downloads antigos e rode de novo. Se a instalação parar no meio
+com `No space left on device` (ou `Não há espaço disponível`), libere espaço e rode de novo:
+ela continua de onde parou.
+</details>
+
+<details>
+<summary><b>Pasta com acento ("Área de Trabalho", "Músicas"...)</b></summary>
+
+O **arquivo do jogo** pode estar em pasta com acento ou espaço: funciona (testado no Linux;
+no Windows o instalador já ajusta o terminal para acentos). Para a **pasta do projeto**,
+prefira o lugar padrão, que é onde o passo 3 cria a pasta `iss-deluxe`.
+</details>
+
+<details>
+<summary><b>"Esta pasta não veio do 'git clone'"</b></summary>
+
+Você baixou o projeto pelo botão **Code → Download ZIP** do GitHub. Esse ZIP vem
+incompleto. Apague a pasta e baixe com o comando do passo 3.
+</details>
+
+<details>
+<summary><b>Windows: "a execução de scripts foi desabilitada neste sistema"</b></summary>
+
+Você rodou `.\setup.ps1` direto. Use o comando do passo 4, que libera o script só desta vez:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File setup.ps1
+```
+</details>
+
+<details>
+<summary><b>Os mods visuais não aparecem</b></summary>
+
+No launcher, troque o renderizador para **OpenGL**.
+</details>
+
+<details>
+<summary><b>Outro erro</b></summary>
+
+Peça ajuda abrindo uma *issue* no GitHub e **anexe o arquivo `setup.log`** da pasta
+`iss-deluxe`. Ele tem tudo o que apareceu na tela. Problemas mais técnicos estão em
+[docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md#problemas-de-build-menos-comuns).
+</details>
+
+---
+
+## 💾 Saves, atualizar e desinstalar
+
+**Onde ficam os saves:** na pasta `iss-deluxe/ISSDeluxeRecomp/saves/` (arquivos `card1.mcd`
+e `card2.mcd`). A pasta aparece na primeira vez que o jogo salva. Copie essa pasta para
+outro lugar se quiser guardar os seus campeonatos.
+
+**Como atualizar:** abra o terminal (ou PowerShell) na pasta `iss-deluxe` e rode:
+
+```bash
+git pull
+bash setup.sh                                          # Linux e Mac
+```
+
+```powershell
+git pull
+powershell -ExecutionPolicy Bypass -File setup.ps1     # Windows
+```
+
+O instalador reaproveita o jogo que já está na pasta `disc` e só refaz o que mudou (cerca
+de 1 a 2 minutos). Os saves e os mods são mantidos.
+
+**Como desinstalar:**
+
+1. Se quiser guardar os saves, copie a pasta `ISSDeluxeRecomp/saves/` para outro lugar.
+2. Apague a pasta `iss-deluxe`.
+3. Apague o atalho:
+   - **Windows:** o atalho **ISS Deluxe Recomp** da Área de Trabalho;
+   - **Linux:** rode `rm ~/.local/share/applications/iss-deluxe-recomp.desktop`.
+4. Opcional, no Windows: apague a pasta `%LOCALAPPDATA%\retcomm\toolchains` (cole esse
+   endereço na barra do Explorador de Arquivos). São as ferramentas de compilação baixadas
+   pelo instalador.
+
+---
+
+## O meu arquivo do jogo serve?
+
+Um CD de PlayStation vira arquivo de computador como um par:
+
+- **`.bin`**: o conteúdo do CD inteiro (uns 270 MB);
+- **`.cue`**: um arquivo de texto pequeno que funciona como índice do `.bin`.
+
+Muitas vezes os dois vêm dentro de um **`.zip`**. Só serve a **versão europeia (PAL),
+código SLES-00511**, porque o jogo é convertido instrução por instrução e todos os mods
+foram feitos para essa versão. O nome do arquivo costuma ser **"International Superstar
+Soccer Deluxe (Europe)"**, e o `.bin` tem exatamente **282.240.000 bytes**. O instalador
+confere sozinho em menos de 1 segundo.
+
+| O que você tem | O que fazer |
+|---|---|
+| `.zip` com `.bin` e `.cue` | Use o `.zip` direto, sem extrair |
+| `.bin` + `.cue` | Use o `.cue` (deixe os dois na mesma pasta) |
+| Só o `.bin` | Use o `.bin`: o instalador cria o `.cue` |
+| `.7z` ou `.rar` | Extraia primeiro (botão direito → Extrair aqui) |
+| `.chd` | Converta: `chdman extractcd -i ISS.chd -o ISS.cue -ob ISS.bin` (o `chdman` vem com o MAME; no Arch: `sudo pacman -S mame-tools`) |
+| `.ecm` | Converta com o `unecm` para obter o `.bin` |
+| `.iso` ou `.pbp` | Não serve. Faça a imagem de novo a partir do CD |
+| Versão americana ou japonesa | Não serve. É preciso a europeia |
+| O CD original | Faça a imagem (abaixo) |
+
+<details>
+<summary><b>Como fazer a imagem a partir do seu CD</b></summary>
+
+Você precisa de um leitor de CD/DVD e de um programa que grave em modo **raw (2352 bytes
+por setor)**, no formato `.bin` + `.cue`:
+
+- **Windows:** [ImgBurn](https://www.imgburn.com/), opção *Create image file from disc*, ou
+  [DiscImageCreator](https://github.com/saramibreak/DiscImageCreator):
+  `DiscImageCreator.exe cd <letra do leitor> ISS.bin 8`
+- **Linux:** `cdrdao read-cd --read-raw --datafile ISS.bin --device /dev/sr0 ISS.toc`
+  e depois `toc2cue ISS.toc ISS.cue`
+</details>
+
+<details>
+<summary><b>Dados técnicos do arquivo aceito (para conferir à mão)</b></summary>
+
+| Campo | Valor |
 |---|---|
 | Título | International Superstar Soccer Deluxe (Europe) |
 | Serial | SLES-00511 (PAL) |
@@ -76,290 +460,58 @@ conferência de hashes.
 | SHA-1 | `ffadb47cb54bb626caeac0fdfbc1f5bfcfb56b0d` |
 | CRC32 | `135fc3d2` |
 
-Esses valores são os do dump do [Redump](http://redump.org/), o padrão de preservação.
-A versão americana (NTSC-U) e a japonesa **não** são compatíveis.
+Para calcular o MD5: `md5sum arquivo.bin` (Linux), `md5 arquivo.bin` (Mac) ou
+`Get-FileHash -Algorithm MD5 arquivo.bin` (PowerShell).
 
-### 2.2 Criar a imagem a partir do seu CD
-
-Use um leitor de CD/DVD e um programa que grave a imagem **em modo raw (2352 bytes por
-setor)**, no formato `.bin` + `.cue`:
-
-- **Windows:** [ImgBurn](https://www.imgburn.com/), em *Create image file from disc*, ou
-  [DiscImageCreator](https://github.com/saramibreak/DiscImageCreator) (método do Redump):
-  `DiscImageCreator.exe cd <letra> ISS.bin 8`
-- **Linux:** `cdrdao read-cd --read-raw --datafile ISS.bin --device /dev/sr0 ISS.toc`
-  seguido de `toc2cue ISS.toc ISS.cue`
-
-Formatos que **não** servem diretamente:
-
-| Você tem | O que fazer |
-|---|---|
-| `.iso` (2048 bytes/setor) | Não serve: perde dados do modo 2. Faça o dump de novo em raw |
-| `.chd` | Converta: `chdman extractcd -i ISS.chd -o ISS.cue -ob ISS.bin` |
-| `.ecm` | Converta com `unecm` para obter o `.bin` |
-| Só o `.bin`, sem `.cue` | Crie um `.cue` com o conteúdo abaixo |
-
-`.cue` de referência (o nome no `FILE` precisa ser **igual** ao nome do `.bin`):
+`.cue` de referência:
 
 ```
 FILE "International Superstar Soccer Deluxe (Europe).bin" BINARY
   TRACK 01 MODE2/2352
     INDEX 01 00:00:00
 ```
-
-### 2.3 Conferir antes de instalar (opcional)
-
-```powershell
-# Windows
-Get-FileHash -Algorithm MD5 "International Superstar Soccer Deluxe (Europe).bin"
-```
-
-```bash
-# Linux / macOS
-md5sum "International Superstar Soccer Deluxe (Europe).bin"   # macOS: md5
-```
-
-O resultado deve ser `952cd219e13ca39dba4097d5249590d6`. O setup também confere isso
-sozinho.
-
-### 2.4 Onde colocar os arquivos
-
-Você pode deixar os arquivos onde quiser e informar o caminho ao setup, ou copiar os dois
-para a pasta `disc/` do repositório:
-
-```
-iss-deluxe/
-└── disc/
-    ├── International Superstar Soccer Deluxe (Europe).cue
-    └── International Superstar Soccer Deluxe (Europe).bin
-```
-
-O setup copia a imagem para `disc/` de qualquer jeito. Tudo nessa pasta é ignorado pelo
-git e nunca é enviado.
+</details>
 
 ---
 
-## 3. Instalação
+## Mods incluídos
 
-### Windows (PowerShell)
+Ligue e desligue na página **Mods** do launcher. Todos funcionam juntos. Os visuais precisam
+do renderizador OpenGL.
 
-```powershell
-git clone --recursive https://github.com/issdrecomp/issdrecomp.git iss-deluxe
-cd iss-deluxe
-Set-ExecutionPolicy -Scope Process Bypass
-.\setup.ps1 -Disc "C:\Jogos\International Superstar Soccer Deluxe (Europe).cue"
-```
-
-Sem `-Disc`, o script usa o primeiro `.cue` em `disc\` ou abre uma janela para você
-escolher o arquivo.
-
-### Linux / macOS
-
-```bash
-git clone --recursive https://github.com/issdrecomp/issdrecomp.git iss-deluxe
-cd iss-deluxe
-./setup.sh "/caminho/International Superstar Soccer Deluxe (Europe).cue"
-```
-
-### O que o setup faz
-
-| Etapa | Descrição |
+| Mod | O que faz |
 |---|---|
-| 1. Disco | Copia o `.cue` e os `.bin` que ele cita para `disc/` |
-| 2. Framework | `git submodule update --init --recursive` (psxrecomp, recomp-ui) e aplica os patches de `ISSDeluxeRecomp/mods/patches/` |
-| 3. Geração | Confere os hashes, extrai o `SLES_005.11` e traduz o jogo para C em `ISSDeluxeRecomp/generated/` |
-| 4. Compilação | Compila `ISSDeluxeRecomp/build-release/ISSDeluxe_Recompiled.exe` |
-| 5. ModKit | Grava `modkit_data/config.json` e extrai os arquivos do disco para `modkit_data/original/` |
+| **Tradução PT-BR** | Menus, mensagens, treinos e cenários em português (a narração continua em inglês, e a fonte do jogo não tem acentos) |
+| **Widescreen** | Tela larga (16:9, 21:9 ou do tamanho da janela) sem esticar: mais campo nas laterais |
+| **Câmera afastada** | Mostra mais campo durante a partida (1,33x ou 2x) |
+| **Filtros CRT** | Sete imitações de TV de tubo: scanlines, curvatura, sinal composto |
+| **Modo 2.5D** | Profundidade no estilo HD-2D: foco, luz, sombras, névoa e brilho |
+| **Aprimoramento de jogo** | Imagem a 100, 120, 144 ou 240 fps e carregamentos mais curtos |
+| **HUD personalizado** | Placar montado por você no ModKit |
+| **Times novos** | Seleções criadas no ModKit. Na escolha de times, aperte SELECT sobre uma bandeira |
 
-A primeira execução leva de **10 a 30 minutos**, conforme o computador. Opções:
+Câmera, CRT, 2.5D e HUD mudam com o jogo aberto. Tradução, widescreen e fps valem a partir
+do próximo início. Detalhes técnicos em [ISSDeluxeRecomp/mods/README.md](ISSDeluxeRecomp/mods/README.md).
 
-| PowerShell | Bash | Efeito |
-|---|---|---|
-| `-SemCompilar` | `--sem-compilar` | Só gera o C, sem compilar |
-| `-SemModKit` | `--sem-modkit` | Não extrai os arquivos para o ModKit |
+## ISS ModKit
 
-Para reinstalar depois de atualizar o repositório (`git pull`), rode o setup de novo.
+Editor de times, jogadores, uniformes, estádios, imagens, textos, áudio e placar, que abre
+no navegador. Tudo fica no seu computador.
 
----
+- **Windows:** clique duas vezes em `modkit\ModKit.bat`, na pasta `iss-deluxe`.
+- **Linux e Mac:** no terminal, na pasta `iss-deluxe`: `bash modkit/modkit.sh`.
 
-## 4. Primeira execução
-
-1. Abra `ISSDeluxeRecomp\build-release\ISSDeluxe_Recompiled.exe`.
-2. O **launcher** aparece. Se ele pedir o disco, aponte para o `.cue` em `disc\`.
-3. Configure os controles na página **Controls**, se quiser.
-4. Ligue os mods desejados na página **Mods**. Todos vêm desligados.
-5. Clique em **Play**.
-
-Os memory cards (`card1.mcd`, `card2.mcd`) ficam na pasta `saves\` definida em
-`memcard_dir` no `game.toml`. Em uma instalação de desenvolvimento, é `ISSDeluxeRecomp\saves\`.
-Faça backup dela antes de apagar o projeto.
+Quando terminar um mod, clique em **Aplicar no jogo**. O disco original nunca é alterado.
+Detalhes em [modkit/README.md](modkit/README.md).
 
 ---
 
-## 5. Controles
+## Para desenvolvedores
 
-Gamepads (XInput/SDL) funcionam automaticamente. Padrão do teclado para o jogador 1, que
-pode ser trocado no launcher (**Controls**) ou em `build-release/keybinds.ini`:
+Como o port funciona, a estrutura das pastas e os comandos de compilação estão em
+[docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md).
 
-| PlayStation | Teclado | | PlayStation | Teclado |
-|---|---|---|---|---|
-| Direcional | Setas | | L1 / L2 | Q / Z |
-| ✕ (Cross) | S | | R1 / R2 | E / C |
-| ○ (Circle) | D | | L3 / R3 | T / Y |
-| □ (Square) | A | | START | Enter |
-| △ (Triangle) | W | | SELECT | Shift direito |
-
----
-
-## 6. Mods incluídos
-
-Ficam em `ISSDeluxeRecomp/mods/` e são ligados na tela **Mods** do launcher. Todos
-funcionam juntos. Os mods visuais precisam do renderizador OpenGL.
-
-| Mod | O que faz | Opções |
-|---|---|---|
-| **Tradução PT-BR** | Menus, mensagens, treinos e cenários em português (336 textos). A fonte do jogo não tem acentos e a narração continua em inglês | — |
-| **Widescreen** | Tela larga sem esticar: mais campo nas laterais. Menus e vídeos continuam em 4:3 | 16:9, 21:9 ou acompanhar a janela |
-| **Câmera afastada** | Mostra mais campo durante a partida, sem mudar as regras | Afastada (1,33x) ou panorâmica (2x) |
-| **Filtros CRT** | Sete imitações de tela de tubo: scanlines, máscara de fósforo, curvatura e sinal composto | Preset, pré-visualização, intensidade, curvatura |
-| **Modo 2.5D** | Profundidade no estilo HD-2D: foco seletivo, luz, sombras projetadas, fachos de luz, névoa e brilho | Luz automática, tarde, meio-dia ou noite; HUD visível ou não; intensidade |
-| **Aprimoramento de jogo** | Imagem a 100/120/144/240 fps e carregamentos mais curtos. O jogo continua a 50 Hz | Taxa, interpolação (adaptativa, linear, nítida), carregamento otimizado |
-| **HUD personalizado** | Troca o placar por um HUD montado na aba HUD do ModKit, desenhado por cima de todos os efeitos | Layout, o que esconder do HUD original, opacidade |
-| **Times novos** | Seleções e times criados no ModKit: elenco, atributos, uniformes, bandeira, nome e foto | Na escolha de times, aperte SELECT sobre uma bandeira |
-
-Câmera, CRT, 2.5D e HUD aceitam trocar de opção com o jogo aberto. Tradução,
-widescreen e taxa de quadros valem a partir do próximo início.
-
-O funcionamento interno de cada mod (endereços, shaders, plugins) está documentado em
-[ISSDeluxeRecomp/mods/README.md](ISSDeluxeRecomp/mods/README.md).
-
----
-
-## 7. ISS ModKit
-
-Editor de mods que roda no navegador. Tudo fica local, num servidor em `127.0.0.1:8765`.
-Não precisa instalar nada além do Python.
-
-```powershell
-modkit\ModKit.bat                              # Windows: abre o editor no navegador
-./modkit/modkit.sh                             # Linux / macOS
-cd modkit; py -m issmodkit extrair             # extrai o disco de novo
-cd modkit; py -m issmodkit construir Meu_Mod   # gera o .psxmod e instala no port
-```
-
-| Aba | O que edita |
-|---|---|
-| **Times** | Seleções e times criados: nomes, jogadores, atributos, aparência, bandeira, foto |
-| **Uniformes** | Camisas, calções e meias de cada seleção |
-| **Estádios** | Texturas do campo e do estádio, trave e rede, tipos de rede históricos (Copas de 1930 a 1994) |
-| **Imagens** | Telas e texturas do disco (TIM/PIC), com importação de PNG |
-| **Textos** | Textos do executável, no mesmo espaço do original |
-| **Áudio** | Narração e efeitos (ADPCM/XA), com transcrições |
-| **HUD** | Editor visual do placar usado pelo mod *HUD personalizado* |
-| **Disco e mods** | Caminho do disco, lista de mods, baixar/enviar arquivos originais |
-
-Um mod é uma pasta em `modkit_data/mods/<Nome>/` com arquivos no mesmo formato e caminho
-do CD. O botão **Aplicar no jogo** converte essa pasta em um pacote `.psxmod`, que o
-psxrecomp aplica sobre o disco original **sem alterá-lo**, e instala o pacote no port.
-Detalhes, formatos descobertos e pendências estão em [modkit/README.md](modkit/README.md).
-
----
-
-## 8. Como o port funciona
-
-```
-disco (.cue/.bin) ──verificação de hashes──▶ SLES_005.11 (executável do PS1)
-        │
-        ▼
-psxrecomp-game (recompilador) ──▶ generated/*.c           MIPS R3000A → C, instrução por instrução
-        │
-        ▼
-runtime psxrecomp (GPU/SPU/CD/GTE/MDEC/SIO + OpenBIOS)
-  + recomp-ui (launcher, controles, mods)
-  + mods nativos (ISSDeluxeRecomp/mods/src)      ──CMake/clang──▶ ISSDeluxe_Recompiled.exe
-```
-
-- O C gerado **nunca** é editado à mão. As correções vão para a análise, a configuração
-  (`game.toml`, `seeds/`) ou o runtime.
-- Mods de dados (tradução, ModKit) são patches declarativos sobre o disco/executável.
-  Mods de imagem e de jogabilidade são plugins em C ligados ao executável.
-- O submódulo `psxrecomp` recebe um patch pequeno
-  (`mods/patches/psxrecomp-htp1-bank0.patch`), aplicado pelo setup, para o
-  posicionamento sub-pixel de sprites usado pelos mods.
-
----
-
-## 9. Estrutura do repositório
-
-```
-iss-deluxe/
-├── setup.ps1 | setup.sh       gera e compila tudo a partir do seu disco
-├── README.md                  este arquivo
-├── modkit/                    ISS ModKit (Python + interface web)
-│   ├── ModKit.bat | modkit.sh
-│   └── issmodkit/             leitura do ISO, formatos (TIM, PIC, ADPCM...), editores, construtor
-├── ISSDeluxeRecomp/           projeto do jogo
-│   ├── game.toml              identidade do disco, endereços, configuração do runtime
-│   ├── CMakeLists.txt         build do executável + mods nativos
-│   ├── seeds/                 funções conhecidas para o recompilador
-│   ├── mods/                  mods nativos, shaders, HUD, tradução, pacotes pré-instalados
-│   ├── psxrecomp/             submódulo: framework (recompilador + runtime)
-│   ├── recomp-ui/             submódulo: launcher e interface
-│   ├── generated/             C do jogo (criado pelo setup, NUNCA versionado)
-│   └── build-release/         executável compilado (criado pelo setup)
-├── disc/                      sua imagem do jogo (ignorada pelo git)
-├── bios/                      BIOS opcional do seu console (ignorada pelo git)
-├── modkit_data/               arquivos extraídos e mods em edição (ignorado pelo git)
-└── docs/                      estudo das ferramentas, roteiro e registro de decisões
-```
-
----
-
-## 10. Desenvolvimento
-
-Depois do setup, os comandos do dia a dia (dentro de `ISSDeluxeRecomp/`):
-
-```powershell
-# Recompilar depois de mexer em mods/src, CMakeLists.txt ou no runtime
-py psxrecomp\psxrecomp_cli.py rebuild --config game.toml --project-root . `
-   --build-dir build-release --target psx-runtime --exe-basename ISSDeluxe_Recompiled --no-pgo
-
-# Gerar o C de novo depois de mudar seeds/ ou game.toml
-py psxrecomp\psxrecomp_cli.py generate --config game.toml --project-root . `
-   --disc "..\disc\International Superstar Soccer Deluxe (Europe).cue"
-
-# Regenerar o manifesto da tradução depois de editar mods/translations/ptbr.json
-py mods\tools\build_ptbr_mod.py
-```
-
-Documentação do framework: `ISSDeluxeRecomp/psxrecomp/docs/` (comece por
-`GETTING_STARTED.md` e `GAME_PROJECT_SETUP.md`). O histórico de decisões do projeto está
-em [docs/CONCLUSOES.md](docs/CONCLUSOES.md), e o roteiro em
-[docs/ROTEIRO_ISS.md](docs/ROTEIRO_ISS.md).
-
-**Nunca faça commit** de `disc/`, `bios/`, `modkit_data/`, `generated/`, memory cards ou
-dumps de RAM/VRAM. O `.gitignore` já bloqueia todos eles.
-
----
-
-## 11. Problemas comuns
-
-| Sintoma | Causa provável e solução |
-|---|---|
-| `disc verification failure` (código 3) | A imagem não é o dump PAL esperado. Confira o MD5 (seção 2.3). Versão NTSC, `.iso` ou dump com erro de leitura não servem |
-| `O .cue cita '...', mas o arquivo não existe` | O nome no `FILE` do `.cue` não bate com o nome do `.bin`. Corrija o `.cue` |
-| `Python 3.11+ não encontrado` | Instale o Python marcando *Add to PATH* ou use o launcher `py` |
-| `O patch ... não se aplica` | O submódulo `psxrecomp` está em outro commit. Rode `git submodule update --init --recursive` dentro de `ISSDeluxeRecomp/` |
-| Erro ao baixar o toolchain | Sem internet ou GitHub bloqueado. Baixe `cmake-clang-v1-windows-x64.zip` e use `psxrecomp_cli.py ensure-toolchain --from-zip <zip>` |
-| `Recompiled game code is MISSING` ou `O sistema não pode encontrar o caminho` numa pasta com acento | Rode pelo `setup.ps1`, que aplica `psxrecomp-utf8-paths.patch` e usa `chcp 65001`. Para compilar à mão, rode `chcp 65001` antes no mesmo console |
-| Aviso `CERTIFICATE_VERIFY_FAILED` ao baixar `tcc-0.9.27-win64-bin.zip` | O jogo compila assim mesmo, mas os overlays rodam interpretados. Baixe o zip manualmente e coloque em `ISSDeluxeRecomp/.cache/overlay-toolchain/`, depois rode o setup de novo |
-| Caminhos longos no Windows | `git config --global core.longpaths true` (o setup já ativa no repositório) |
-| Mods visuais não aparecem | Troque o renderizador para OpenGL no launcher |
-| ModKit diz "Configure o caminho do .cue" | Rode o setup de novo ou ajuste o caminho na aba **Disco e mods** |
-
----
-
-## 12. Legal e licenças
+## Legal e licenças
 
 - Este projeto **não contém** nenhum dado, código ou imagem do jogo original. Para usar,
   você precisa ter uma cópia legítima de *International Superstar Soccer Deluxe* e fazer
