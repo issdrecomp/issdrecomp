@@ -25,3 +25,10 @@ build-release.old/
 # Dados do ModKit: arquivos extraídos do disco, mods em edição e pacotes gerados
 modkit_data/
 __pycache__/
+
+# Criados pelo setup (têm o caminho desta máquina)
+jogar.sh
+Jogar.bat
+installer.log
+# Pacote para download (installer/make_package.py)
+dist/

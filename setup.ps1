@@ -6,7 +6,7 @@
 .DESCRIPTION
   O repositório não traz nenhum dado do jogo. Este script:
     1. confere os programas (Git, Python 3.11+) e o espaço livre (~4 GB)
-    2. localiza o seu disco (.zip, .cue ou .bin), extrai/copia para disc\
+    2. localiza o seu disco (.zip, .cue, .bin ou a pasta com o .cue + .bin), extrai/copia para disc\
     3. baixa os submódulos (psxrecomp, recomp-ui), aplica os patches e confere o disco
     4. gera ISSDeluxeRecomp\generated\ (psxrecomp_cli generate)
     5. compila ISSDeluxeRecomp\build-release\ISSDeluxe_Recompiled.exe (psxrecomp_cli rebuild)
@@ -21,18 +21,27 @@
   (usa o disco da pasta disc\ ou abre uma janela para escolher o arquivo)
 .EXAMPLE
   powershell -ExecutionPolicy Bypass -File setup.ps1 -Disc "$HOME\Downloads\ISS Deluxe.zip"
+.EXAMPLE
+  Install.bat  (instalador com janela em inglês, português e espanhol: escolhe o arquivo
+  ou a pasta do jogo e mostra o progresso)
 #>
 param(
     [string]$Disc,
     [switch]$SemCompilar,   # só gera o C (não roda o rebuild)
     [switch]$SemModKit,     # não extrai os arquivos para o ModKit
-    [switch]$SemAtalho      # não cria o atalho na Área de Trabalho
+    [switch]$SemAtalho,     # não cria o atalho na Área de Trabalho
+    [switch]$Sim            # instala os programas que faltam sem perguntar (instalador com janela)
 )
 $ErrorActionPreference = 'Stop'
 # O build roda passos em arquivos .bat, e o cmd.exe os lê na página de código do
 # console. UTF-8 é o que faz funcionar caminhos com acento (ex.: "Área de Trabalho").
 chcp 65001 | Out-Null
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
+$env:PYTHONUNBUFFERED = '1'   # mensagens do Python aparecem na hora, na ordem certa
+# Saída redirecionada (instalador com janela): no Windows PowerShell 5.1 o stderr dos
+# programas (avisos do compilador, progresso do git) pode virar erro fatal. Nesse caso
+# ele é juntado à saída normal, linha por linha.
+$Redirecionado = [Console]::IsOutputRedirected -or [Console]::IsErrorRedirected
 $Root    = $PSScriptRoot
 $Game    = Join-Path $Root 'ISSDeluxeRecomp'
 $DiscDir = Join-Path $Root 'disc'
@@ -60,9 +69,15 @@ function Test-Native([string]$Exe, [string[]]$ArgList) {
     $old = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
     try { & $Exe @ArgList 2>&1 | Out-Null; return $LASTEXITCODE } finally { $ErrorActionPreference = $old }
 }
+function Invoke-Native([string]$Exe, [string[]]$ArgList) {
+    if ($Redirecionado) {
+        $old = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
+        try { & $Exe @ArgList 2>&1 | ForEach-Object { "$_" } } finally { $ErrorActionPreference = $old }
+    } else { & $Exe @ArgList }
+}
 function Invoke-Checked {
     param([string]$Exe, [string[]]$ArgList)
-    & $Exe @ArgList
+    Invoke-Native $Exe $ArgList
     if ($LASTEXITCODE -ne 0) { throw "Falhou ($LASTEXITCODE): $Exe $($ArgList -join ' ')" }
 }
 
@@ -72,7 +87,10 @@ Write-Step '[1/7] Conferindo os programas necessários (alguns segundos)'
 $WingetIds = @{ 'Git' = 'Git.Git'; 'Python 3.11 ou mais novo' = 'Python.Python.3.12' }
 function Test-Tools {
     $script:faltam = @()
-    if (Get-Command git -ErrorAction SilentlyContinue) { Write-Ok 'Git' } else { $script:faltam += 'Git' }
+    # O Git só é preciso na cópia feita com 'git clone'. O pacote .zip já vem completo.
+    if (Test-Path (Join-Path $Root '.git')) {
+        if (Get-Command git -ErrorAction SilentlyContinue) { Write-Ok 'Git' } else { $script:faltam += 'Git' }
+    }
     $script:Py = $null; $script:PyArgs = @()
     foreach ($cand in 'py -3', 'python') {
         $parts = $cand -split ' '
@@ -90,12 +108,13 @@ Test-Tools
 # Falta algo: oferece instalar na hora com o winget (já vem no Windows 10/11).
 if ($faltam.Count -gt 0 -and (Get-Command winget -ErrorAction SilentlyContinue)) {
     Write-Host "`n  Faltam programas: $($faltam -join ', ')." -ForegroundColor Yellow
-    $resp = Read-Host '  Quer que eu instale agora? O Windows pode pedir permissão (S/n)'
+    if ($Sim) { $resp = 's'; Write-Host '  Instalando (o Windows pode pedir permissão) ...' }
+    else { $resp = Read-Host '  Quer que eu instale agora? O Windows pode pedir permissão (S/n)' }
     if ($resp -eq '' -or $resp -match '^(s|sim|y|yes)$') {
         foreach ($f in $faltam) {
             Write-Host "  instalando $f ..."
             $old = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-            winget install --id $WingetIds[$f] -e --accept-package-agreements --accept-source-agreements
+            Invoke-Native winget @('install', '--id', $WingetIds[$f], '-e', '--accept-package-agreements', '--accept-source-agreements')
             $ErrorActionPreference = $old
         }
         # Recarrega o PATH para enxergar o que acabou de ser instalado, sem reabrir o terminal.
@@ -152,8 +171,28 @@ if (-not $Disc) {
     }
     $Disc = $dlg.FileName
 }
-if (-not (Test-Path -LiteralPath $Disc -PathType Leaf)) {
+if (-not (Test-Path -LiteralPath $Disc)) {
     Stop-Setup @("Arquivo não encontrado: $Disc", 'Confira o nome e a pasta. Nomes com espaços precisam ficar entre aspas.')
+}
+# Veio uma pasta: escolhe o arquivo do jogo dentro dela (e das subpastas, 1 nível):
+# o .cue (de preferência o de nome oficial), senão um .zip, senão o .bin.
+if (Test-Path -LiteralPath $Disc -PathType Container) {
+    $pasta = (Resolve-Path -LiteralPath $Disc).Path
+    $dirs = @(Get-Item -LiteralPath $pasta) + @(Get-ChildItem -LiteralPath $pasta -Directory -ErrorAction SilentlyContinue)
+    $achados = @($dirs | ForEach-Object { Get-ChildItem -LiteralPath $_.FullName -File -ErrorAction SilentlyContinue })
+    $escolhido = $null
+    foreach ($e in '.cue', '.zip', '.bin') {
+        $c = @($achados | Where-Object { $_.Extension -eq $e } |
+               Sort-Object @{ e = { $_.BaseName -ne 'International Superstar Soccer Deluxe (Europe)' } },
+                           @{ e = { $_.Length -ne 282240000 } }, FullName)
+        if ($c.Count -gt 0) { $escolhido = $c[0].FullName; break }
+    }
+    if (-not $escolhido) {
+        Stop-Setup @('Não achei o jogo na pasta escolhida (nenhum .cue, .bin ou .zip):', "    $pasta",
+                     'Escolha a pasta onde estão o .cue e o .bin, ou o .zip do jogo.')
+    }
+    Write-Host "  na pasta escolhida, vou usar: $($escolhido.Substring($pasta.TrimEnd('\').Length + 1))"
+    $Disc = $escolhido
 }
 $Disc = (Resolve-Path -LiteralPath $Disc).Path
 $ext  = [IO.Path]::GetExtension($Disc).ToLowerInvariant()
@@ -257,16 +296,23 @@ if (Test-Path (Join-Path $Root '.git')) {
         }
     }
     $old = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-    git -C $Root submodule update --init --recursive
+    Invoke-Native git @('-C', $Root, 'submodule', 'update', '--init', '--recursive')
     $subCode = $LASTEXITCODE; $ErrorActionPreference = $old
     if ($subCode -ne 0) {
         Stop-Setup @('Não foi possível baixar os submódulos (psxrecomp e recomp-ui).',
                      'Confira a internet e rode o setup de novo.')
     }
 } elseif (-not (Test-Path $Cli)) {
-    Stop-Setup @("Esta pasta não veio do 'git clone'. O botão 'Download ZIP' do GitHub não traz",
-                 'o framework (psxrecomp e recomp-ui). Baixe o projeto assim e rode de novo:',
-                 '    git clone --recursive https://github.com/issdrecomp/issdrecomp.git iss-deluxe')
+    Stop-Setup @('Esta pasta está incompleta: falta o framework (psxrecomp e recomp-ui).',
+                 "O botão 'Code > Download ZIP' do GitHub não traz o framework. Baixe o pacote",
+                 'completo (iss-deluxe-recomp.zip) em:',
+                 '    https://github.com/issdrecomp/issdrecomp/releases/latest',
+                 'ou use: git clone --recursive https://github.com/issdrecomp/issdrecomp.git iss-deluxe')
+} else {
+    # Pacote .zip baixado da internet: tira a marca "veio da internet" dos scripts, para o
+    # Windows não perguntar de novo a cada .bat (Jogar.bat, ModKit.bat).
+    Get-ChildItem -LiteralPath $Root -Recurse -File -Include *.bat, *.ps1, *.cmd -ErrorAction SilentlyContinue |
+        Unblock-File -ErrorAction SilentlyContinue
 }
 if (-not (Test-Path $Cli)) { Stop-Setup @("Framework ausente: $Cli", "Rode: git submodule update --init --recursive") }
 Write-Ok 'psxrecomp e recomp-ui prontos'
@@ -276,6 +322,15 @@ foreach ($p in Get-ChildItem (Join-Path $Game 'mods\patches') -Filter '*.patch' 
     $sub = @('psxrecomp', 'recomp-ui') | Where-Object { $p.Name.StartsWith("$_-") } | Select-Object -First 1
     if (-not $sub) { continue }
     $fw = Join-Path $Game $sub
+    if (-not (Test-Path (Join-Path $fw '.git'))) {
+        # Pacote .zip (sem Git): os patches vêm aplicados e listados em .patches-applied.
+        $lista = Join-Path $fw '.patches-applied'
+        if ((Test-Path -LiteralPath $lista) -and ((Get-Content -LiteralPath $lista) -contains $p.Name)) {
+            Write-Ok "patch já aplicado (pacote): $($p.Name)"; continue
+        }
+        Stop-Setup @("O pacote não traz o patch $($p.Name) aplicado ao $sub.",
+                     'Baixe o pacote de novo em https://github.com/issdrecomp/issdrecomp/releases/latest')
+    }
     if ((Test-Native git @('-C', $fw, 'apply', '--reverse', '--check', $p.FullName)) -eq 0) {
         Write-Ok "patch já aplicado: $($p.Name)"; continue
     }
@@ -294,7 +349,7 @@ Push-Location $Game
 try {
     # Confere o disco antes das etapas demoradas (leva menos de 1 segundo).
     $old = $ErrorActionPreference; $ErrorActionPreference = 'Continue'
-    & $Py @PyArgs $Cli verify-disc --config game.toml --project-root . --disc $Disc
+    Invoke-Native $Py ($PyArgs + @($Cli, 'verify-disc', '--config', 'game.toml', '--project-root', '.', '--disc', $Disc))
     $verifyCode = $LASTEXITCODE; $ErrorActionPreference = $old
     if ($verifyCode -ne 0) {
         $Criados | ForEach-Object { Remove-Item -LiteralPath $_ -Force -ErrorAction SilentlyContinue }

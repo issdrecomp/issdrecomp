@@ -1,0 +1,46 @@
+# Builds the download package (iss-deluxe-recomp.zip): project + submodules + patches applied,
+# so people can install without Git. It has NO game data (make_package.py refuses it).
+#
+# - Push a tag v* (e.g. v0.2.0): creates the GitHub Release with the .zip attached.
+#   The link https://github.com/issdrecomp/issdrecomp/releases/latest/download/iss-deluxe-recomp.zip
+#   always points to the newest one.
+# - Run it by hand (Actions > Package > Run workflow): the .zip is kept as an artifact, for testing.
+name: Package
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Build the package
+        run: python3 installer/make_package.py dist/iss-deluxe-recomp.zip
+
+      - name: Publish the release
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" dist/iss-deluxe-recomp.zip --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" dist/iss-deluxe-recomp.zip \
+              --title "ISS Deluxe Recomp $GITHUB_REF_NAME" --notes-file installer/release-notes.md
+          fi
+
+      - name: Keep as artifact (manual run)
+        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: iss-deluxe-recomp
+          path: dist/iss-deluxe-recomp.zip

@@ -32,6 +32,8 @@ runtime psxrecomp (GPU/SPU/CD/GTE/MDEC/SIO + OpenBIOS)
 ```
 iss-deluxe/
 ├── setup.ps1 | setup.sh       gera e compila tudo a partir do seu disco
+├── Install.bat | install.sh   instalador com janelas (EN/PT/ES): escolhe o jogo e roda o setup com barra de progresso
+├── installer/                 janela do instalador no Windows (WinForms, aberta pelo Install.bat)
 ├── README.md                  guia de instalação
 ├── modkit/                    ISS ModKit (Python + interface web)
 │   ├── ModKit.bat | modkit.sh
@@ -88,6 +90,21 @@ cd modkit; py -m issmodkit construir Meu_Mod   # gera o .psxmod e instala no por
 No Windows, rode `chcp 65001` antes se o caminho tiver acentos. Mais detalhes sobre o
 projeto do jogo em [ISSDeluxeRecomp/README.md](../ISSDeluxeRecomp/README.md), e sobre os
 mods em [ISSDeluxeRecomp/mods/README.md](../ISSDeluxeRecomp/mods/README.md).
+
+## Pacote para download (instalar sem Git)
+
+Quem não usa Git baixa o `iss-deluxe-recomp.zip` da página de Releases. Ele é o projeto com
+os submódulos e os patches já aplicados (cada submódulo leva um `.patches-applied` com a
+lista, que o setup confere quando a pasta não tem `.git`). Não tem dado nenhum do jogo:
+`installer/make_package.py` recusa disco, BIOS, C gerado, build, saves e dados do ModKit.
+
+- **Publicar:** crie e envie uma tag, por exemplo `git tag v0.2.0 && git push origin v0.2.0`.
+  O workflow `.github/workflows/package.yml` monta o zip e cria a Release com ele. O link
+  `releases/latest/download/iss-deluxe-recomp.zip` (usado no README) sempre aponta para a
+  mais nova. O texto da Release vem de `installer/release-notes.md`.
+- **Testar sem publicar:** Actions → Package → *Run workflow* (o zip fica como artefato), ou
+  localmente: `python3 installer/make_package.py dist/iss-deluxe-recomp.zip`. Localmente
+  entram também os arquivos novos da raiz ainda não versionados (o script lista quais).
 
 ## Problemas de build menos comuns
 

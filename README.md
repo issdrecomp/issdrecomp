@@ -19,10 +19,10 @@ e um editor de times, uniformes e estádios.
 
 Confira se você tem tudo:
 
-- ✅ **O arquivo do jogo**: um `.zip`, ou um par `.bin` + `.cue`, da **versão europeia**
+- ✅ **O arquivo do jogo**: um `.zip`, ou uma pasta com o par `.bin` + `.cue`, da **versão europeia**
   (código **SLES-00511**). [Como saber se o meu serve?](#o-meu-arquivo-do-jogo-serve)
 - ✅ **4 GB livres** no computador
-- ✅ **Internet** durante a instalação
+- ✅ **Internet** durante a instalação (o Git **não** é necessário)
 - ✅ **De 20 a 45 minutos** (23 min num PC de 8 núcleos). Quase todo o tempo é só esperar.
 
 Agora escolha o seu sistema e siga os passos **na ordem**:
@@ -36,56 +36,90 @@ Agora escolha o seu sistema e siga os passos **na ordem**:
 
 *Windows 10 ou 11.*
 
-### Passo 1: abra o PowerShell
+### Passo 1: baixe o pacote
 
-Aperte a tecla **Windows** do teclado, digite **PowerShell** e aperte **Enter**. Abre uma
-janela azul ou preta onde você digita comandos.
+Clique para baixar: **[iss-deluxe-recomp.zip](https://github.com/issdrecomp/issdrecomp/releases/latest/download/iss-deluxe-recomp.zip)**
+(uns 40 MB). Ele vai para a pasta **Downloads**.
 
-> Para **colar** um comando nessa janela, clique com o **botão direito** do mouse. Depois
-> aperte **Enter** para rodar.
+### Passo 2: extraia
 
-### Passo 2: instale o Git
+1. Abra a pasta **Downloads**, clique com o **botão direito** em `iss-deluxe-recomp.zip` e
+   escolha **Extrair Tudo...**.
+2. No campo do destino, apague o que estiver escrito e digite **`C:\Jogos`**. Clique em
+   **Extrair**.
 
-O Git é o programa que baixa o projeto. Cole este comando e aperte Enter:
+Isso cria a pasta **`C:\Jogos\iss-deluxe`**. Um caminho curto como esse evita problemas na
+compilação (o Windows tem limite para o tamanho dos caminhos), e fora da Área de Trabalho
+e de Documentos o OneDrive não tenta sincronizar os 4 GB do jogo montado.
+
+### Passo 3: abra o instalador
+
+Abra a pasta **`C:\Jogos\iss-deluxe`** e clique duas vezes em **`Install.bat`**.
+
+> Se aparecer **"O Windows protegeu o computador"**, clique em **Mais informações** e depois
+> em **Executar assim mesmo**. O aviso aparece com qualquer programa baixado da internet que
+> não é de uma empresa.
+
+Abre a janela do instalador, no idioma do Windows. Para trocar entre **português**,
+**inglês** e **espanhol**, use a lista no canto de cima, à direita.
+
+### Passo 4: escolha o jogo e instale
+
+1. Em **"1. Onde está o jogo original?"**, marque o que você tem:
+   - **Um arquivo**: o `.zip`, o `.cue` ou o `.bin`;
+   - **Uma pasta**: a pasta onde estão o `.cue` e o `.bin`.
+2. Clique em **Procurar...** e escolha o arquivo ou a pasta. Também dá para **arrastar** o
+   arquivo ou a pasta para a janela. Se o jogo estiver em Downloads, na Área de Trabalho ou
+   em Documentos com o nome original, ele já aparece escolhido.
+3. Confira a mensagem logo abaixo:
+   - em **verde**, **"✔ Parece certo"**: pode seguir;
+   - em **laranja**, **"Atenção"**: o `.bin` não tem o tamanho da versão europeia e a
+     instalação deve recusá-lo ([o meu arquivo serve?](#o-meu-arquivo-do-jogo-serve));
+   - em **vermelho**: a mensagem diz o que falta (por exemplo, o `.bin` longe do `.cue`).
+4. Clique em **Instalar**. O instalador copia o jogo para a pasta `disc` (o seu arquivo
+   original não muda) e monta tudo sozinho. Se faltar o **Python**, ele é instalado: se o
+   Windows pedir permissão, clique em **Sim**.
+5. Espere a barra chegar ao fim (de 20 a 45 minutos). A etapa mais longa é
+   **"[5/7] Compilando o jogo"**, que mostra *parte 812 de 1101* e assim por diante.
+   **Mostrar detalhes** mostra tudo o que está acontecendo. Para parar, clique em
+   **Cancelar**: depois, abrindo o instalador de novo, ele continua de onde parou.
+
+Terminou quando aparecer **"✅ Instalação concluída!"** em verde: clique em **Jogar**. Se a
+instalação parar, a janela mostra as últimas mensagens; veja
+[Deu erro, e agora?](#-deu-erro-e-agora).
+
+### Passo 5: jogue! ⚽
+
+Clique duas vezes no atalho **ISS Deluxe Recomp** na **Área de Trabalho** (ou em
+`Jogar.bat`, na pasta `iss-deluxe`). Na primeira vez, veja
+[Primeira partida](#-primeira-partida).
+
+<details>
+<summary>Prefere usar o Git ou o terminal?</summary>
+
+Com o Git, atualizar fica mais fácil (`git pull`). No PowerShell:
 
 ```powershell
 winget install --id Git.Git -e
 ```
 
-Se aparecer uma pergunta, digite `S` (ou `Y`) e aperte Enter. Quando terminar, **feche o
-PowerShell e abra de novo** (passo 1).
-
-### Passo 3: baixe o projeto
-
-Cole os dois comandos, um de cada vez:
+Feche e abra o PowerShell de novo, e então:
 
 ```powershell
 git clone --recursive https://github.com/issdrecomp/issdrecomp.git iss-deluxe
 cd iss-deluxe
+.\Install.bat
 ```
 
-Isso cria a pasta **`iss-deluxe`** dentro da sua pasta de usuário (`C:\Users\SeuNome`).
-
-### Passo 4: instale o jogo
+Para instalar sem a janela, use o setup direto:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File setup.ps1
+powershell -ExecutionPolicy Bypass -File setup.ps1 -Disc "C:\caminho\do\jogo.zip"
 ```
 
-1. Se faltar o **Python**, o instalador pergunta **"Quer que eu instale agora?"**. Aperte
-   **Enter** para aceitar.
-2. Abre uma janela para **escolher o arquivo do jogo**. Escolha o `.zip`, o `.cue` ou o
-   `.bin`.
-3. Espere. Aparece muito texto, inclusive avisos (`warning`), **e isso é normal**. Não
-   feche a janela.
-
-Terminou quando aparecer **"Instalação concluída!"** em verde. Se aparecer uma mensagem em
-vermelho, veja [Deu erro, e agora?](#-deu-erro-e-agora).
-
-### Passo 5: jogue! ⚽
-
-Clique duas vezes no atalho **ISS Deluxe Recomp** na **Área de Trabalho**. Na primeira vez,
-veja [Primeira partida](#-primeira-partida).
+`-Disc` aceita o `.zip`, o `.cue`, o `.bin` ou a pasta com o `.cue` e o `.bin`. Sem `-Disc`,
+abre uma janela para escolher o arquivo.
+</details>
 
 ---
 
@@ -93,57 +127,82 @@ veja [Primeira partida](#-primeira-partida).
 
 *Testado no CachyOS (Arch). Deve funcionar em Ubuntu, Debian, Mint, Fedora e derivados.*
 
-### Passo 1: abra o terminal
+### Passo 1: baixe o pacote
 
-Aperte **Ctrl + Alt + T**, ou procure **Terminal** no menu de aplicativos (no KDE e no
-CachyOS ele se chama **Konsole**).
+Clique para baixar: **[iss-deluxe-recomp.zip](https://github.com/issdrecomp/issdrecomp/releases/latest/download/iss-deluxe-recomp.zip)**
+(uns 40 MB). Ele vai para a pasta **Downloads**.
 
-> Para **colar** no terminal, use **Ctrl + Shift + V**. Quando pedir a **senha**, digite a
-> senha do seu usuário e aperte Enter. É normal **não aparecer nada** enquanto você digita.
+### Passo 2: extraia
 
-### Passo 2: instale o Git
+No gerenciador de arquivos, clique com o **botão direito** em `iss-deluxe-recomp.zip` e
+escolha **Extrair aqui** (no Dolphin, do KDE e do CachyOS: **Extrair → Extrair arquivo
+aqui**). Aparece a pasta **`iss-deluxe`**. Arraste essa pasta para a sua **pasta pessoal**
+(`/home/seunome`).
 
-Cole a linha do seu sistema:
+### Passo 3: abra o instalador
 
-| Sistema | Comando |
-|---|---|
-| Arch, CachyOS, Manjaro, EndeavourOS | `sudo pacman -S --needed git` |
-| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install git` |
-| Fedora | `sudo dnf install git` |
-
-Os outros programas necessários são oferecidos pelo próprio instalador no passo 4.
-
-### Passo 3: baixe o projeto
+Abra o terminal: aperte **Ctrl + Alt + T**, ou procure **Terminal** no menu de aplicativos
+(no KDE e no CachyOS ele se chama **Konsole**). Cole este comando e aperte **Enter**:
 
 ```bash
-git clone --recursive https://github.com/issdrecomp/issdrecomp.git iss-deluxe
-cd iss-deluxe
+bash ~/iss-deluxe/install.sh
 ```
 
-Isso cria a pasta **`iss-deluxe`** dentro da sua pasta pessoal.
+> Para **colar** no terminal, use **Ctrl + Shift + V**.
 
-### Passo 4: instale o jogo
+As janelas abrem no idioma do sistema. Para escolher o idioma, rode com `--lang`:
+`bash ~/iss-deluxe/install.sh --lang pt` (português), `--lang en` (inglês) ou `--lang es`
+(espanhol).
 
-Digite `bash setup.sh ` (com um **espaço** no final), **arraste o arquivo do jogo** para a
-janela do terminal (o caminho aparece sozinho) e aperte **Enter**. No **Konsole** (KDE,
-CachyOS), ao soltar o arquivo aparece um menu: escolha **Colar localização**. Fica parecido
-com isto:
+### Passo 4: escolha o jogo e instale
 
-```bash
-bash setup.sh '/home/voce/Downloads/International Superstar Soccer Deluxe (Europe).zip'
-```
+1. Na janela **"Onde está o jogo original?"**, marque **Um arquivo** (o `.zip`, o `.cue` ou
+   o `.bin`) ou **Uma pasta** (a pasta com o `.cue` e o `.bin`) e clique em **OK**.
+2. Escolha o arquivo ou a pasta. A janela já abre na pasta Downloads.
+3. Confira o resumo e clique em **Instalar**. O instalador copia o jogo para a pasta `disc`
+   (o seu arquivo original não muda) e monta tudo sozinho.
+4. Se faltar algum programa (compilador, cmake, Python...), aparece uma janela pedindo a
+   **sua senha**: digite e confirme. O instalador instala o que falta.
+5. Espere a barra chegar ao fim (de 20 a 45 minutos). Para parar, clique em **Cancelar**:
+   depois, abrindo o instalador de novo, ele continua de onde parou.
 
-1. Se faltar algum programa, o instalador mostra a lista e pergunta **"Quer que eu instale
-   agora?"**. Aperte **Enter** para aceitar e digite a sua senha.
-2. Espere. Aparece muito texto, inclusive avisos (`warning`), **e isso é normal**.
-
-Terminou quando aparecer **"✅ Instalação concluída!"**. Se aparecer **✘** em vermelho, veja
+Terminou quando aparecer **"✅ Instalação concluída!"**: clique em **Jogar agora**. Se a
+instalação parar, aparece uma janela com as últimas mensagens; veja
 [Deu erro, e agora?](#-deu-erro-e-agora).
+
+> As janelas usam o **zenity**, que já vem no GNOME, no CachyOS e na maioria dos sistemas.
+> Sem ele, no KDE a escolha é feita com o **kdialog** e o progresso aparece num terminal.
+> Sem nenhum dos dois, as perguntas aparecem no próprio terminal: arraste o arquivo ou a
+> pasta do jogo para a janela e aperte Enter.
 
 ### Passo 5: jogue! ⚽
 
-Abra o menu de aplicativos e procure **ISS Deluxe Recomp**. Ou, no terminal, dentro da
-pasta `iss-deluxe`: `./jogar.sh`. Na primeira vez, veja [Primeira partida](#-primeira-partida).
+Abra o menu de aplicativos e procure **ISS Deluxe Recomp**. Ou, no terminal:
+`~/iss-deluxe/jogar.sh`. Na primeira vez, veja [Primeira partida](#-primeira-partida).
+
+<details>
+<summary>Prefere usar o Git ou o terminal?</summary>
+
+Com o Git, atualizar fica mais fácil (`git pull`). Instale o Git com a linha do seu
+sistema (`sudo pacman -S --needed git`, `sudo apt install git` ou `sudo dnf install git`)
+e depois:
+
+```bash
+git clone --recursive https://github.com/issdrecomp/issdrecomp.git ~/iss-deluxe
+bash ~/iss-deluxe/install.sh
+```
+
+Para instalar sem janelas, use o setup direto: digite `bash ~/iss-deluxe/setup.sh ` (com
+um **espaço** no final), **arraste o arquivo ou a pasta do jogo** para o terminal e aperte
+**Enter**. No **Konsole**, ao soltar aparece um menu: escolha **Colar localização**.
+
+```bash
+bash ~/iss-deluxe/setup.sh '/home/voce/Downloads/International Superstar Soccer Deluxe (Europe).zip'
+```
+
+Se faltar algum programa, o setup pergunta **"Quer que eu instale agora?"**: aperte
+**Enter** e digite a sua senha. Aparece muito texto e avisos (`warning`): é normal.
+</details>
 
 ---
 
@@ -151,14 +210,11 @@ pasta `iss-deluxe`: `./jogar.sh`. Na primeira vez, veja [Primeira partida](#-pri
 
 *Ainda não testado no Mac. Se você testar, conte para nós abrindo uma issue.*
 
-### Passo 1: abra o Terminal
+### Passo 1: instale as ferramentas da Apple e o Homebrew
 
-Aperte **Cmd + Espaço**, digite **Terminal** e aperte **Enter**.
-
-### Passo 2: instale as ferramentas da Apple e o Homebrew
-
-Cole o comando abaixo. Abre uma janela da Apple: clique em **Instalar** e espere terminar.
-Isso instala o compilador e o Git.
+Abra o **Terminal** (aperte **Cmd + Espaço**, digite **Terminal** e aperte **Enter**) e
+cole o comando abaixo. Abre uma janela da Apple: clique em **Instalar** e espere terminar.
+Isso instala o compilador.
 
 ```bash
 xcode-select --install
@@ -167,23 +223,36 @@ xcode-select --install
 Depois instale o [Homebrew](https://brew.sh/lang/pt-br/) (uma "loja de programas" para o
 terminal). Cole o comando que aparece no site dele e siga as instruções na tela.
 
-### Passo 3: baixe o projeto
+### Passo 2: baixe e extraia o pacote
+
+Clique para baixar: **[iss-deluxe-recomp.zip](https://github.com/issdrecomp/issdrecomp/releases/latest/download/iss-deluxe-recomp.zip)**.
+Na pasta **Downloads**, clique duas vezes no `.zip` para extrair (o Safari às vezes já
+extrai sozinho). Arraste a pasta **`iss-deluxe`** para a sua **pasta pessoal** (a da
+casinha, com o seu nome).
+
+### Passo 3: abra o instalador
+
+No Terminal, cole e aperte **Enter**:
 
 ```bash
-git clone --recursive https://github.com/issdrecomp/issdrecomp.git iss-deluxe
-cd iss-deluxe
+bash ~/iss-deluxe/install.sh
 ```
 
-### Passo 4: instale o jogo
+As janelas abrem no idioma do Mac. Para escolher: `--lang pt`, `--lang en` ou `--lang es`
+no fim do comando.
 
-Digite `bash setup.sh ` (com um **espaço** no final), **arraste o arquivo do jogo** para a
-janela do Terminal e aperte **Enter**. Se faltar algum programa, o instalador pergunta
-**"Quer que eu instale agora?"**: aperte **Enter** para aceitar. Espere aparecer
-**"✅ Instalação concluída!"**.
+### Passo 4: escolha o jogo e instale
+
+1. Clique em **Um arquivo** (o `.zip`, o `.cue` ou o `.bin`) ou em **Uma pasta** (a pasta
+   com o `.cue` e o `.bin`) e escolha o arquivo ou a pasta.
+2. Confira o resumo e clique em **Instalar**. A instalação continua numa janela do
+   **Terminal**.
+3. Se faltar algum programa, aparece **"Quer que eu instale agora?"**: aperte **Enter**.
+4. Espere aparecer **"✅ Instalação concluída!"** (de 20 a 45 minutos).
 
 ### Passo 5: jogue! ⚽
 
-No Terminal, dentro da pasta `iss-deluxe`: `./jogar.sh`.
+No Terminal: `~/iss-deluxe/jogar.sh`.
 
 ---
 
@@ -209,20 +278,21 @@ Controles de videogame (Xbox, PlayStation, genéricos) funcionam sozinhos. No te
 
 ## ⏱️ O que o instalador faz, passo a passo
 
-O instalador mostra 7 etapas. Rodar de novo (para atualizar, por exemplo) é bem mais
-rápido, porque só o que mudou é refeito.
+A barra do instalador passa por 7 etapas. Rodar de novo (para atualizar, por exemplo) é
+bem mais rápido, porque só o que mudou é refeito.
 
 | Etapa | Tempo | O que acontece |
 |---|---|---|
 | **[1/7]** Conferindo os programas | segundos | Uma linha ✔ para cada programa. Se faltar algo, oferece instalar |
-| **[2/7]** Preparando o disco | até 1 min | Extrai o `.zip` (ou copia o `.bin`/`.cue`) para a pasta `disc` |
+| **[2/7]** Preparando o disco | até 1 min | Copia o jogo para a pasta `disc`: extrai o `.zip` ou copia o `.cue` e o `.bin` (se você escolheu uma pasta, acha os dois nela) |
 | **[3/7]** Baixando o framework e conferindo o disco | 1 a 5 min | Baixa as partes do projeto e confere se o jogo é a versão certa |
 | **[4/7]** Traduzindo o jogo para código C | 1 a 5 min | Converte o jogo do PlayStation em código de PC |
-| **[5/7]** Compilando | 15 a 40 min | **A etapa mais longa.** Centenas de linhas e avisos: é normal. `[812/1362]` mostra o progresso |
+| **[5/7]** Compilando | 15 a 40 min | **A etapa mais longa.** A barra mostra *parte 812 de 1101*. Nos detalhes aparecem centenas de linhas e avisos: é normal |
 | **[6/7]** Extraindo os arquivos para o ModKit | ~1 min | Prepara o editor de times e uniformes |
 | **[7/7]** Criando os atalhos | segundos | Atalho no menu (Linux) ou na Área de Trabalho (Windows) |
 
-No fim aparece um resumo como este (os caminhos mudam conforme o seu computador):
+Pelo terminal (`setup.sh`), no fim aparece um resumo como este (os caminhos mudam conforme
+o seu computador):
 
 ```
 ✅ Instalação concluída!
@@ -237,22 +307,26 @@ No fim aparece um resumo como este (os caminhos mudam conforme o seu computador)
   Registro:       /home/voce/iss-deluxe/setup.log
 ```
 
-Tudo o que aparece na tela fica gravado no arquivo **`setup.log`**, na pasta do projeto.
+Tudo fica gravado no arquivo **`setup.log`**, na pasta do projeto. No Windows, a janela do
+instalador também grava a saída completa (com as mensagens dos compiladores) em
+**`installer.log`**.
 
 ---
 
 ## 🆘 Deu erro, e agora?
 
-Leia as **últimas linhas** que o instalador mostrou: quase sempre elas dizem o que fazer.
+Quando a instalação para, o instalador mostra as **últimas mensagens** (no Windows, em
+**Mostrar detalhes**): quase sempre elas dizem o que fazer. Corrija e abra o instalador de
+novo: ele continua de onde parou.
 Abaixo estão os casos mais comuns, com a mensagem que aparece. Use **Ctrl+F** nesta página
 para procurar um pedaço da mensagem que você recebeu.
 
 <details>
 <summary><b>"Faltam programas: cmake" (ou ninja, Python, compilador)</b></summary>
 
-O instalador já oferece instalar: responda **S** (ou só aperte Enter) e digite a sua senha.
-Se você respondeu "n" ou a instalação falhou, ele mostra o comando para fazer à mão, por
-exemplo:
+O instalador instala sozinho: no Linux aparece uma janela pedindo a sua senha; no Windows,
+o Windows pede permissão (clique em **Sim**). Se você recusou ou a instalação falhou, a
+mensagem mostra o comando para fazer à mão, por exemplo:
 
 ```
 ✘ Faltam programas: cmake.
@@ -262,17 +336,16 @@ exemplo:
       sudo pacman -S --needed cmake
 ```
 
-Cole o comando, aperte Enter e rode `bash setup.sh` de novo. No Windows, depois de instalar
-o Python, **feche e abra o PowerShell** antes de rodar o setup outra vez.
+Cole o comando no terminal, aperte Enter e abra o instalador de novo.
 </details>
 
 <details>
-<summary><b>"Permissão negada" ao rodar ./setup.sh</b></summary>
+<summary><b>"Permissão negada" ao rodar ./install.sh ou ./setup.sh</b></summary>
 
 Use `bash` na frente, que funciona sempre:
 
 ```bash
-bash setup.sh
+bash ~/iss-deluxe/install.sh
 ```
 </details>
 
@@ -291,23 +364,31 @@ funcionam), um `.iso` (formato que perde dados) ou uma cópia com erro de leitur
 <details>
 <summary><b>"Não achei o disco do jogo"</b></summary>
 
-O instalador não sabe onde está o arquivo. Rode de novo **arrastando o arquivo** para o
-terminal depois de `bash setup.sh `, ou copie o arquivo para a pasta `disc` dentro de
-`iss-deluxe` e rode `bash setup.sh`.
+O instalador não sabe onde está o arquivo. Abra o instalador de novo (`Install.bat` ou
+`bash install.sh`) e escolha o arquivo ou a pasta do jogo. Outra opção: copie o arquivo
+para a pasta `disc` dentro de `iss-deluxe` e rode o instalador.
 </details>
 
 <details>
-<summary><b>"O .cue cita '...', mas esse arquivo não está na mesma pasta"</b></summary>
+<summary><b>"Não achei o jogo nesta pasta"</b></summary>
 
-O `.cue` e o `.bin` precisam estar **na mesma pasta**. Junte os dois e rode de novo. Se você
-só renomeou o `.bin`, o instalador corrige sozinho.
+A pasta escolhida não tem `.cue`, `.bin` nem `.zip` (o instalador olha a pasta e as
+subpastas logo abaixo dela). Escolha a pasta onde os arquivos do jogo estão de fato, ou
+marque **Um arquivo** e escolha o `.zip` ou o `.cue`.
+</details>
+
+<details>
+<summary><b>"O .bin não está na mesma pasta do .cue" (ou "O .cue cita '...'")</b></summary>
+
+O `.cue` e o `.bin` precisam estar **na mesma pasta**. Junte os dois e escolha de novo. Se
+você só renomeou o `.bin`, o instalador corrige sozinho.
 </details>
 
 <details>
 <summary><b>"O arquivo está compactado em .7z" (ou .rar)</b></summary>
 
-Extraia primeiro: botão direito no arquivo → **Extrair aqui**. Depois use o `.cue` ou o
-`.bin` que saiu de dentro. Arquivos `.zip` não precisam ser extraídos.
+Extraia primeiro: botão direito no arquivo → **Extrair aqui**. Depois escolha a pasta que
+saiu (ou o `.cue` de dentro dela). Arquivos `.zip` não precisam ser extraídos.
 </details>
 
 <details>
@@ -339,24 +420,61 @@ ela continua de onde parou.
 
 O **arquivo do jogo** pode estar em pasta com acento ou espaço: funciona (testado no Linux;
 no Windows o instalador já ajusta o terminal para acentos). Para a **pasta do projeto**,
-prefira o lugar padrão, que é onde o passo 3 cria a pasta `iss-deluxe`.
+prefira `C:\Jogos` no Windows e a sua pasta pessoal no Linux e no Mac (passo 2).
 </details>
 
 <details>
-<summary><b>"Esta pasta não veio do 'git clone'"</b></summary>
+<summary><b>"Esta pasta está incompleta: falta o framework"</b></summary>
 
 Você baixou o projeto pelo botão **Code → Download ZIP** do GitHub. Esse ZIP vem
-incompleto. Apague a pasta e baixe com o comando do passo 3.
+incompleto. Apague a pasta e baixe o pacote do passo 1
+([iss-deluxe-recomp.zip](https://github.com/issdrecomp/issdrecomp/releases/latest/download/iss-deluxe-recomp.zip)).
+</details>
+
+<details>
+<summary><b>Windows: erro de caminho longo ("path too long", "nome de arquivo muito longo")</b></summary>
+
+A pasta do projeto está num caminho comprido demais. Mova a pasta `iss-deluxe` para
+`C:\Jogos` (passo 2) e abra o instalador de novo.
 </details>
 
 <details>
 <summary><b>Windows: "a execução de scripts foi desabilitada neste sistema"</b></summary>
 
-Você rodou `.\setup.ps1` direto. Use o comando do passo 4, que libera o script só desta vez:
+Você rodou `.\setup.ps1` direto. Use o `Install.bat` (passo 3), que libera o script só
+desta vez. Pelo terminal, use:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File setup.ps1
 ```
+</details>
+
+<details>
+<summary><b>Windows: clico no Install.bat e nada acontece</b></summary>
+
+Abra o PowerShell, entre na pasta (`cd C:\Jogos\iss-deluxe`) e rode este comando para ver
+a mensagem de erro:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File installer\installer-windows.ps1
+```
+
+Se a janela continuar sem abrir, instale pelo terminal (veja **Prefere o terminal?** no
+passo 5, em **Prefere usar o Git ou o terminal?**).
+</details>
+
+<details>
+<summary><b>Linux: as janelas do instalador não abrem</b></summary>
+
+Falta o **zenity**. Instale com a linha do seu sistema e abra o instalador de novo:
+
+| Sistema | Comando |
+|---|---|
+| Arch, CachyOS, Manjaro, EndeavourOS | `sudo pacman -S --needed zenity` |
+| Ubuntu, Debian, Mint, Pop!_OS | `sudo apt install zenity` |
+| Fedora | `sudo dnf install zenity` |
+
+Ou use as perguntas no terminal: `bash ~/iss-deluxe/install.sh --terminal`.
 </details>
 
 <details>
@@ -369,7 +487,8 @@ No launcher, troque o renderizador para **OpenGL**.
 <summary><b>Outro erro</b></summary>
 
 Peça ajuda abrindo uma *issue* no GitHub e **anexe o arquivo `setup.log`** da pasta
-`iss-deluxe`. Ele tem tudo o que apareceu na tela. Problemas mais técnicos estão em
+`iss-deluxe` (no Windows, anexe também o `installer.log`). Eles têm tudo o que aconteceu
+na instalação. Problemas mais técnicos estão em
 [docs/DESENVOLVIMENTO.md](docs/DESENVOLVIMENTO.md#problemas-de-build-menos-comuns).
 </details>
 
@@ -381,20 +500,15 @@ Peça ajuda abrindo uma *issue* no GitHub e **anexe o arquivo `setup.log`** da p
 e `card2.mcd`). A pasta aparece na primeira vez que o jogo salva. Copie essa pasta para
 outro lugar se quiser guardar os seus campeonatos.
 
-**Como atualizar:** abra o terminal (ou PowerShell) na pasta `iss-deluxe` e rode:
+**Como atualizar:** baixe o pacote novo
+([iss-deluxe-recomp.zip](https://github.com/issdrecomp/issdrecomp/releases/latest/download/iss-deluxe-recomp.zip))
+e extraia **no mesmo lugar de antes** (`C:\Jogos` no Windows; a pasta pessoal no Linux e no
+Mac), **substituindo** os arquivos quando o sistema perguntar. Depois abra o instalador: ele
+já sugere o jogo que está na pasta `disc` (no Linux e no Mac, clique em **Usar este**) e
+clique em **Instalar**. Ele só refaz o que mudou (de 1 a 5 minutos, ou mais se o código do
+jogo mudou). Os saves, o disco e os mods são mantidos, porque o pacote não traz essas pastas.
 
-```bash
-git pull
-bash setup.sh                                          # Linux e Mac
-```
-
-```powershell
-git pull
-powershell -ExecutionPolicy Bypass -File setup.ps1     # Windows
-```
-
-O instalador reaproveita o jogo que já está na pasta `disc` e só refaz o que mudou (cerca
-de 1 a 2 minutos). Os saves e os mods são mantidos.
+Se você instalou com o Git: `git pull` na pasta `iss-deluxe` e abra o instalador.
 
 **Como desinstalar:**
 
@@ -425,7 +539,7 @@ confere sozinho em menos de 1 segundo.
 | O que você tem | O que fazer |
 |---|---|
 | `.zip` com `.bin` e `.cue` | Use o `.zip` direto, sem extrair |
-| `.bin` + `.cue` | Use o `.cue` (deixe os dois na mesma pasta) |
+| `.bin` + `.cue` | No instalador, marque **Uma pasta** e escolha a pasta onde estão os dois |
 | Só o `.bin` | Use o `.bin`: o instalador cria o `.cue` |
 | `.7z` ou `.rar` | Extraia primeiro (botão direito → Extrair aqui) |
 | `.chd` | Converta: `chdman extractcd -i ISS.chd -o ISS.cue -ob ISS.bin` (o `chdman` vem com o MAME; no Arch: `sudo pacman -S mame-tools`) |

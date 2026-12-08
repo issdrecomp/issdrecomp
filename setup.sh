@@ -3,9 +3,11 @@
 #
 # Uso (dentro da pasta do repositório):
 #   bash setup.sh                       usa o disco que estiver na pasta disc/
-#   bash setup.sh ~/Downloads/ISS.zip   aceita .zip, .cue ou .bin
+#   bash setup.sh ~/Downloads/ISS.zip   aceita .zip, .cue, .bin ou a pasta com o .cue + .bin
 #
 # Opções: --sem-compilar  --sem-modkit  --sem-atalho
+#         --sim   instala os programas que faltam sem perguntar (sem terminal, pede a
+#                 senha numa janela pelo pkexec; usado pelo instalador gráfico install.sh)
 #
 # Etapas: confere os programas e o espaço livre, prepara e confere o disco, baixa o
 # framework (submódulos + patches), gera o código C do jogo, compila, extrai os
@@ -18,13 +20,14 @@ GAME="$ROOT/ISSDeluxeRecomp"
 DISC_DIR="$ROOT/disc"
 EXE="$GAME/build-release/ISSDeluxe_Recompiled"
 LOG="$ROOT/setup.log"
-DISC=""; BUILD=1; MODKIT=1; SHORTCUT=1
+DISC=""; BUILD=1; MODKIT=1; SHORTCUT=1; SIM=0
 for a in "$@"; do
   case "$a" in
     --sem-compilar) BUILD=0 ;;
     --sem-modkit)   MODKIT=0 ;;
     --sem-atalho)   SHORTCUT=0 ;;
-    -h|--help)      sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --sim)          SIM=1 ;;
+    -h|--help)      sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*)             echo "Opção desconhecida: $a (use --help)" >&2; exit 1 ;;
     *)              DISC="$a" ;;
   esac
@@ -33,6 +36,7 @@ done
 if [ -t 1 ]; then B=$'\e[1m'; R=$'\e[31m'; G=$'\e[32m'; Y=$'\e[33m'; C=$'\e[36m'; N=$'\e[0m'
 else B=""; R=""; G=""; Y=""; C=""; N=""; fi
 exec > >(tee "$LOG") 2>&1
+export PYTHONUNBUFFERED=1   # mensagens do Python aparecem na hora, na ordem certa
 
 ETAPA="início"
 step() { ETAPA="$1"; printf '\n%s==> %s%s\n' "$C$B" "$1" "$N"; }
@@ -95,7 +99,8 @@ need() {  # need <rótulo> <pacote> <comando> [comando...]
 }
 check_tools() {
 MISSING=(); PKGS=""
-need "git"              git    git
+# O Git só é preciso na cópia feita com 'git clone'. O pacote .zip já vem completo.
+if [ -e "$ROOT/.git" ]; then need "git" git git; fi
 need "cmake"            cmake  cmake
 need "ninja"            ninja  ninja ninja-build
 need "compilador C"     cc     cc gcc clang
@@ -118,14 +123,25 @@ fi
 check_tools
 
 # Falta algo: oferece instalar na hora (o comando pede a senha do usuário).
-if [ ${#MISSING[@]} -gt 0 ] && [ -n "$PM" ] && [ -n "$PKGS" ] && [ -z "$XCODE_MSG" ] && [ -t 0 ]; then
+# Sem terminal (instalador gráfico, --sim), a senha é pedida numa janela pelo pkexec.
+run_install() {
+  local cmd; cmd="$(install_cmd -y "$PKGS")"
+  if [ -t 0 ] || [ "$PM" = brew ]; then bash -c "$cmd"
+  elif command -v pkexec >/dev/null 2>&1; then pkexec sh -c "${cmd//sudo /}"
+  else return 1; fi
+}
+if [ ${#MISSING[@]} -gt 0 ] && [ -n "$PM" ] && [ -n "$PKGS" ] && [ -z "$XCODE_MSG" ] && { [ -t 0 ] || [ "$SIM" = 1 ]; }; then
   printf '\n  %sFaltam programas: %s.%s\n' "$Y$B" "$(IFS=,; echo "${MISSING[*]}" | sed 's/,/, /g')" "$N"
   printf '  Para instalar, vou rodar:  %s\n' "$(install_cmd -y "$PKGS")"
-  printf '  Quer que eu instale agora? Ele vai pedir a sua senha. [S/n] '
-  read -r resp || resp=n
+  if [ "$SIM" = 1 ]; then
+    resp=s; echo "  Instalando (a senha é pedida numa janela) ..."
+  else
+    printf '  Quer que eu instale agora? Ele vai pedir a sua senha. [S/n] '
+    read -r resp || resp=n
+  fi
   case "$resp" in
     ""|s|S|sim|Sim|y|Y)
-      if bash -c "$(install_cmd -y "$PKGS")"; then
+      if run_install; then
         hash -r; echo; check_tools
       else
         warn "A instalação dos programas não terminou."
@@ -180,11 +196,12 @@ if [ -z "$DISC" ]; then
       "    bash setup.sh ~/Downloads/\"International Superstar Soccer Deluxe (Europe).zip\"" \
       "Dica: digite 'bash setup.sh ' (com o espaço) e arraste o arquivo para a janela do terminal."
 fi
-[ -f "$DISC" ] || die "Arquivo não encontrado: $DISC" "Confira o nome e a pasta. Nomes com espaços precisam ficar entre aspas."
-DISC="$(cd "$(dirname "$DISC")" && pwd)/$(basename "$DISC")"
+[ -e "$DISC" ] || die "Arquivo não encontrado: $DISC" "Confira o nome e a pasta. Nomes com espaços precisam ficar entre aspas."
+if [ -d "$DISC" ]; then DISC="$(cd "$DISC" && pwd)"
+else DISC="$(cd "$(dirname "$DISC")" && pwd)/$(basename "$DISC")"; fi
 
-# Prepara o disco em disc/: extrai .zip, cria o .cue que falta, copia o .bin
-# e corrige um .cue que cita um .bin com outro nome. Imprime o caminho final do .cue.
+# Prepara o disco em disc/: escolhe o arquivo certo se veio uma pasta, extrai .zip,
+# cria o .cue que falta, copia o .bin e corrige um .cue que cita um .bin com outro nome. Imprime o caminho final do .cue.
 # Os arquivos criados ficam listados em CRIADOS, para apagar se o disco for recusado.
 CRIADOS="$DISC_DIR/.criados-pelo-setup"; : > "$CRIADOS"
 DISC="$("$PY" - "$DISC" "$DISC_DIR" "$CRIADOS" <<'EOF'
@@ -208,6 +225,34 @@ def write_cue(cue_path, bin_name):
     with open(cue_path, "w", encoding="utf-8", newline="\n") as f:
         f.write(f'FILE "{bin_name}" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n')
 
+def pick_in_folder(folder):
+    """Escolhe o arquivo do jogo dentro de uma pasta (e das subpastas, 1 nível):
+    o .cue (de preferência o de nome oficial), senão um .zip com .bin, senão o .bin."""
+    found = {".cue": [], ".zip": [], ".bin": []}
+    for d in [folder] + sorted(os.path.join(folder, x) for x in os.listdir(folder)
+                               if os.path.isdir(os.path.join(folder, x))):
+        for f in sorted(os.listdir(d)):
+            e = os.path.splitext(f)[1].lower()
+            if e in found and os.path.isfile(os.path.join(d, f)):
+                found[e].append(os.path.join(d, f))
+    oficial = "international superstar soccer deluxe (europe)"
+    for e in (".cue", ".zip", ".bin"):
+        items = found[e]
+        if e == ".zip":
+            items = [z for z in items if zipfile.is_zipfile(z)
+                     and any(n.lower().endswith(".bin") for n in zipfile.ZipFile(z).namelist())]
+        if e == ".bin":  # o .bin da versão aceita tem 282.240.000 bytes
+            items = sorted(items, key=lambda b: os.path.getsize(b) != 282240000)
+        items = sorted(items, key=lambda x: os.path.splitext(os.path.basename(x))[0].lower() != oficial)
+        if items:
+            say(f"na pasta escolhida, vou usar: {os.path.relpath(items[0], folder)}")
+            return items[0]
+    fail("Não achei o jogo na pasta escolhida (nenhum .cue, .bin ou .zip com .bin):",
+         "    " + folder,
+         "Escolha a pasta onde estão o .cue e o .bin, ou o .zip do jogo.")
+
+if os.path.isdir(src):
+    src = pick_in_folder(src)
 ext = os.path.splitext(src)[1].lower()
 if ext in (".7z", ".rar"):
     fail(f"O arquivo {os.path.basename(src)} está compactado em {ext}.",
@@ -301,9 +346,11 @@ if [ -e "$ROOT/.git" ]; then
     || die "Não foi possível baixar os submódulos (psxrecomp e recomp-ui)." \
            "Confira a internet e rode de novo: bash setup.sh"
 elif [ ! -f "$CLI" ]; then
-  die "Esta pasta não veio do 'git clone'. O botão 'Download ZIP' do GitHub não traz" \
-      "o framework (psxrecomp e recomp-ui). Baixe o projeto assim e rode de novo:" \
-      "    git clone --recursive https://github.com/issdrecomp/issdrecomp.git iss-deluxe"
+  die "Esta pasta está incompleta: falta o framework (psxrecomp e recomp-ui)." \
+      "O botão 'Code > Download ZIP' do GitHub não traz o framework. Baixe o pacote" \
+      "completo (iss-deluxe-recomp.zip) em:" \
+      "    https://github.com/issdrecomp/issdrecomp/releases/latest" \
+      "ou use: git clone --recursive https://github.com/issdrecomp/issdrecomp.git iss-deluxe"
 fi
 [ -f "$CLI" ] || die "Framework ausente: $CLI" "Rode: git submodule update --init --recursive"
 ok "psxrecomp e recomp-ui prontos"
@@ -312,6 +359,14 @@ ok "psxrecomp e recomp-ui prontos"
 for sub in psxrecomp recomp-ui; do
   for p in "$GAME"/mods/patches/"$sub"-*.patch; do
     [ -f "$p" ] || continue
+    if [ ! -e "$GAME/$sub/.git" ]; then
+      # Pacote .zip (sem Git): os patches vêm aplicados e listados em .patches-applied.
+      if grep -qxF "$(basename "$p")" "$GAME/$sub/.patches-applied" 2>/dev/null; then
+        ok "patch já aplicado (pacote): $(basename "$p")"; continue
+      fi
+      die "O pacote não traz o patch $(basename "$p") aplicado ao $sub." \
+          "Baixe o pacote de novo em https://github.com/issdrecomp/issdrecomp/releases/latest"
+    fi
     if git -C "$GAME/$sub" apply --reverse --check "$p" 2>/dev/null; then
       ok "patch já aplicado: $(basename "$p")"
     elif git -C "$GAME/$sub" apply "$p"; then
