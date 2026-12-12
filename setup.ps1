@@ -1,4 +1,4 @@
-﻿﻿<#
+﻿<#
 .SYNOPSIS
   Instala o ISS Deluxe Recomp a partir do SEU disco: gera o código C do jogo,
   compila o executável, extrai os arquivos para o ModKit e cria atalhos.

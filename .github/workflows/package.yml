@@ -1,10 +1,15 @@
 # Builds the download package (iss-deluxe-recomp.zip): project + submodules + patches applied,
 # so people can install without Git. It has NO game data (make_package.py refuses it).
 #
-# - Push a tag v* (e.g. v0.2.0): creates the GitHub Release with the .zip attached.
-#   The link https://github.com/issdrecomp/issdrecomp/releases/latest/download/iss-deluxe-recomp.zip
-#   always points to the newest one.
-# - Run it by hand (Actions > Package > Run workflow): the .zip is kept as an artifact, for testing.
+# 1. package       (Ubuntu)  builds the .zip and keeps it as an artifact.
+# 2. windows-test  (Windows) extracts the .zip and checks it with Windows PowerShell 5.1, the
+#                  same one players use: the .ps1 scripts must parse, and setup.ps1 must run
+#                  up to the disc check (a fake disc, which must be refused).
+# 3. release       only for a tag v* (e.g. v0.2.0) and only if both passed: creates the GitHub
+#                  Release with the .zip. releases/latest/download/iss-deluxe-recomp.zip
+#                  always points to the newest one.
+#
+# Run it by hand (Actions > Package > Run workflow) to test a branch without publishing.
 name: Package
 
 on:
@@ -19,15 +24,80 @@ jobs:
   package:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           submodules: recursive
 
       - name: Build the package
         run: python3 installer/make_package.py dist/iss-deluxe-recomp.zip
 
+      - uses: actions/upload-artifact@v5
+        with:
+          name: iss-deluxe-recomp
+          path: dist/iss-deluxe-recomp.zip
+
+  windows-test:
+    needs: package
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: powershell   # Windows PowerShell 5.1
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          name: iss-deluxe-recomp
+          path: dist
+
+      - name: Extract like the README says (C:\Jogos)
+        run: Expand-Archive dist\iss-deluxe-recomp.zip -DestinationPath C:\Jogos
+
+      - name: Scripts parse in Windows PowerShell 5.1
+        run: |
+          $falhou = $false
+          foreach ($f in 'setup.ps1', 'installer\installer-windows.ps1') {
+              $path = Join-Path 'C:\Jogos\iss-deluxe' $f
+              $tokens = $null; $erros = $null
+              [void][System.Management.Automation.Language.Parser]::ParseFile($path, [ref]$tokens, [ref]$erros)
+              if ($erros) {
+                  $falhou = $true
+                  $erros | ForEach-Object { Write-Host "::error file=$f,line=$($_.Extent.StartLineNumber)::$($_.Message)" }
+              } else { Write-Host "OK: $f" }
+          }
+          if ($falhou) { exit 1 }
+
+      - name: setup.ps1 runs up to the disc check (fake disc must be refused)
+        run: |
+          # Disco falso numa pasta com espaço no nome, escolhida como pasta (como na janela).
+          $disco = 'C:\disco falso'
+          New-Item -ItemType Directory $disco | Out-Null
+          [IO.File]::WriteAllBytes("$disco\teste.bin", (New-Object byte[] 4704))
+          Set-Content "$disco\teste.cue" "FILE `"teste.bin`" BINARY`r`n  TRACK 01 MODE2/2352`r`n    INDEX 01 00:00:00" -Encoding ASCII
+          # Do mesmo jeito que a janela do instalador roda o setup: oculto, saída num arquivo.
+          $cmd = 'chcp 65001 >nul & powershell.exe -NoProfile -ExecutionPolicy Bypass -File "C:\Jogos\iss-deluxe\setup.ps1" -Sim -SemModKit -SemAtalho -Disc "C:\disco falso" > "C:\saida.txt" 2>&1'
+          Set-Content C:\teste.cmd $cmd -Encoding ASCII
+          cmd /d /c C:\teste.cmd
+          $codigo = $LASTEXITCODE
+          $saida = Get-Content C:\saida.txt -Raw -Encoding UTF8
+          Write-Host $saida
+          if ($saida -match 'ParserError|UnexpectedToken') { Write-Host '::error::setup.ps1 has a parse error'; exit 1 }
+          if ($saida -notmatch '==> \[3/7\]') { Write-Host '::error::setup.ps1 did not reach step 3'; exit 1 }
+          if ($codigo -eq 0 -or $saida -notmatch 'SLES-00511') { Write-Host '::error::the fake disc was not refused'; exit 1 }
+          Write-Host "OK: setup.ps1 ran steps 1-3 and refused the fake disc (exit code $codigo)"
+          exit 0
+
+  release:
+    needs: [package, windows-test]
+    if: startsWith(github.ref, 'refs/tags/')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v5
+        with:
+          name: iss-deluxe-recomp
+          path: dist
+
       - name: Publish the release
-        if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -37,10 +107,3 @@ jobs:
             gh release create "$GITHUB_REF_NAME" dist/iss-deluxe-recomp.zip \
               --title "ISS Deluxe Recomp $GITHUB_REF_NAME" --notes-file installer/release-notes.md
           fi
-
-      - name: Keep as artifact (manual run)
-        if: ${{ !startsWith(github.ref, 'refs/tags/') }}
-        uses: actions/upload-artifact@v4
-        with:
-          name: iss-deluxe-recomp
-          path: dist/iss-deluxe-recomp.zip

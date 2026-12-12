@@ -89,7 +89,29 @@ def list_files():
     bad = [f for f in files if blocked(f)]
     if bad:
         die("estes arquivos não podem ir no pacote (dados do jogo ou gerados):\n  " + "\n  ".join(bad))
-    return [f for f in files if os.path.isfile(os.path.join(ROOT, f))]
+    files = [f for f in files if os.path.isfile(os.path.join(ROOT, f))]
+    check_encoding([f for f in files if not f.startswith(f"{GAME}/{SUBMODULES[0]}/")
+                    and not f.startswith(f"{GAME}/{SUBMODULES[1]}/")])
+    return files
+
+
+BOM = b"\xef\xbb\xbf"
+
+
+def check_encoding(files):
+    """Os .ps1 rodam no Windows PowerShell 5.1: com acentos, precisam de UMA marca BOM.
+    Duas marcas (BOM duplicada) fazem o PowerShell não reconhecer o <# do início e
+    tratar o comentário como código ("Token inesperado"). Nenhum arquivo pode ter BOM dupla."""
+    erros = []
+    for f in files:
+        with open(os.path.join(ROOT, f), "rb") as fh:
+            data = fh.read()
+        if data.startswith(BOM + BOM):
+            erros.append(f"{f}: começa com a marca BOM duas vezes (deixe uma só)")
+        elif f.lower().endswith(".ps1") and not data.startswith(BOM) and any(b > 127 for b in data):
+            erros.append(f"{f}: tem acentos e não tem a marca BOM (o PowerShell 5.1 lê errado)")
+    if erros:
+        die("codificação errada:\n  " + "\n  ".join(erros))
 
 
 def main():
