@@ -33,6 +33,9 @@
 
 #ifdef _WIN32
 #include <windows.h>
+#elif defined(__APPLE__)
+#include <unistd.h>
+#include <mach-o/dyld.h>
 #else
 #include <unistd.h>
 #endif
@@ -250,6 +253,11 @@ static int exe_dir(char *out, size_t cap) {
 #ifdef _WIN32
     DWORD n = GetModuleFileNameA(NULL, out, (DWORD)cap);
     if (!n || n >= cap) return 0;
+#elif defined(__APPLE__)
+    uint32_t size = (uint32_t)cap;
+    if (_NSGetExecutablePath(out, &size) != 0) return 0;
+    char resolved[4096];
+    if (realpath(out, resolved)) snprintf(out, cap, "%s", resolved);
 #else
     ssize_t n = readlink("/proc/self/exe", out, cap - 1);
     if (n <= 0) return 0;
