@@ -482,6 +482,11 @@ mesmo.
 - A tradução não tem acentos e não cobre textos que são imagens (logos, nomes
   das seleções no placar) nem a narração.
 - Fora do mapa do estádio a câmera afastada repete a última faixa de tiles.
+- As áreas que o jogo deixou sem desenho (a moldura de cor sólida em volta de cada estádio
+  e a terra lisa do Japão, EUA, Espanha e Itália) são preenchidas com partes repetíveis do
+  próprio estádio quando a câmera afastada ou o widescreen estão ligados. As regras ficam em
+  `mods/src/iss_estadios.h`, só com coordenadas. O estádio é reconhecido pelo mapa de blocos:
+  um mapa alterado por mod fica sem preenchimento; trocar só a textura não atrapalha.
 - No widescreen o placar e o radar ficam na área central 4:3.
 - O HUD é reconhecido pela página de textura do placar e por elementos sem
   textura. Chuva e neve conferidas com câmera afastada (2x) e com 2.5D.

@@ -859,3 +859,20 @@ demonstração, 240 s); só vale comparar dentro da mesma rodada.
   carregamento as margens guardam um resto muito escuro da imagem anterior (já acontecia no fim da
   partida).
 - **Não validado:** filtro CRT nessas cenas, copas, Windows e macOS.
+
+## Áreas sem textura nos estádios com a câmera afastada (01/01/2027)
+
+- **Causa:** o mapa de cada estádio (`STAGE/FLD_xxx`, 11 a 13 × 4 blocos) tem uma moldura do
+  ladrilho 0, de cor sólida: 64 px à esquerda, 64 a 112 em cima, até 192 à direita e até 96 embaixo.
+  À parte, a terra do Japão, EUA, Espanha e Itália é um único ladrilho liso, já no original.
+- **Formato:** entrada 0 = largura e altura (1 byte cada), mapa e blocos de 8×8 metaladrilhos;
+  entrada 1 = metaladrilhos de 4×4; entrada 2 = página PIC. Estádio em `0x80180280` (JAP, USA, SPA,
+  ITA, ENG, GER, BRA, NIG) e variante em `0x80180718` (0 = `FLD_xxx2`, neve; 1 = `xxx0`; 2 = `xxx1`).
+- **Decisão:** preencher com ladrilhos do próprio estádio, por uma tabela de coordenadas no plugin.
+  Gramado repete a cada 8×8 ladrilhos (Nigéria 16×16); placas e muros continuam pelo período deles;
+  acima do muro, a fileira de torcida é repetida com defasagem; a terra usa as faixas entre as raias
+  (nos EUA, um trecho pontilhado que já existe). Não há textura nova nem mudança no disco.
+- Na Alemanha, 26 ladrilhos de placas trazem a cor do vazio nos cantos; são recobertos com gramado.
+- **Validado (build de dev, OpenGL, 16:9):** os 8 estádios nos quatro cantos em 2x; Alemanha e EUA
+  também em 1,33x; neve na Alemanha e na Itália. Fora do jogo, nas variantes de sol e de neve, nenhum
+  ladrilho vazio sobra. **Não validado:** 21:9, 2.5D e CRT junto com o preenchimento, Windows e macOS.

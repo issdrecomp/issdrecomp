@@ -28,6 +28,7 @@
 #include "host_overlay.h"
 #include "mod_plugins.h"
 
+#include "iss_estadios.h"
 #include "iss_mods.h"
 
 /* ---- enderecos do jogo (SLES-00511) -------------------------------------- */
@@ -170,6 +171,81 @@ static int toss_col(int tx, int *row) {
 }
 
 /* ---- campo --------------------------------------------------------------- */
+typedef struct { uint32_t map, blocks, meta; int mw, mh; } Tiles;
+static uint32_t tile_at(const Tiles *m, int tx, int ty) {
+    const uint32_t b = rd16(m->map + 2u * (uint32_t)((ty >> 5) * m->mw + (tx >> 5)));
+    const uint32_t q = rd16(m->blocks + 2u * (b * 64u + (uint32_t)(((ty & 31) >> 2) * 8 + ((tx & 31) >> 2))));
+    return rd16(m->meta + q * 32u + 2u * (uint32_t)((ty & 3) * 4 + (tx & 3)));
+}
+
+/* Estadio do mapa em uso, pelo hash do mapa e dos blocos; NULL = outro cenario. */
+static const StadiumFill *stadium_of(const Tiles *m) {
+    const uint32_t n = (uint32_t)(m->mw * m->mh);
+    uint32_t h = 0x811C9DC5u;
+    if (m->mh != 4 || m->mw < 11 || m->mw > 13) return NULL;
+    for (uint32_t i = 0; i < n; i++) h = (h ^ rd16(m->map + 2u * i)) * 0x01000193u;
+    for (uint32_t i = 0; i < n * 64u; i++) h = (h ^ rd16(m->blocks + 2u * i)) * 0x01000193u;
+    for (size_t i = 0; i < sizeof kStadiums / sizeof kStadiums[0]; i++)
+        for (int k = 0; k < 3; k++) if (kStadiums[i].hash[k] == h) return &kStadiums[i];
+    return NULL;
+}
+
+static uint32_t dirt_tile(const Tiles *m, const StadiumFill *f, int tx, int ty) {
+    const int off = f->dirt_step > 1 ? kDirtOff[ty & 7] : ty / f->dirt_n * 5;
+    return tile_at(m, f->dirt_x + (tx + off) % f->dirt_w, f->dirt_y + f->dirt_step * (ty % f->dirt_n));
+}
+
+/* Ladrilho que entra no lugar de um vazio (0) ou da terra lisa; ver iss_estadios.h. */
+static uint32_t fill_tile(const Tiles *m, const StadiumFill *f, int tx, int ty, uint32_t t) {
+    if (t) return dirt_tile(m, f, tx, ty);
+    for (int i = 0; i < f->nrules; i++) {
+        const FillRule *r = &f->rules[i];
+        if (tx < r->x0 || tx >= r->x1 || ty < r->y0 || ty >= r->y1) continue;
+        switch (r->kind) {
+        case FILL_SHIFT:
+            t = tile_at(m, tx + r->a, ty + r->b);
+            return t && t == f->solid ? dirt_tile(m, f, tx, ty) : t;
+        case FILL_PATTERN:
+            return tile_at(m, r->a + (tx - r->a) - r->c * fdiv(tx - r->a, r->c),
+                           r->b + (ty - r->b) - r->d * fdiv(ty - r->b, r->d));
+        case FILL_CROWD:
+            return tile_at(m, 64 + (tx + kCrowdOff[ty % 12]) % (m->mw * 32 - 128), r->a);
+        default:
+            return dirt_tile(m, f, tx, ty);
+        }
+    }
+    return 0;
+}
+static uint32_t tile_uv(uint32_t t) {
+    return (((t >> 1) & 0x80u) + ((t & 0xFu) << 3)) | ((((t & 0xF0u) >> 1) + ((t & 0x200u) >> 2)) << 8);
+}
+
+static void emit_sprite_aligned(uint32_t flags, uint32_t color, float fx0, float fx1, float fy0, float fy1,
+                                int uL, int uR, int vT, int vB, uint32_t clut, uint32_t tpage);
+
+/* Cobre com gramado os recortes de kCutouts que estao na janela. */
+static void emit_cutouts(const Tiles *m, const StadiumFill *f, const View *v, uint32_t tint,
+                         uint32_t clut, uint32_t tpage) {
+    for (size_t i = 0; i < sizeof kCutouts / sizeof kCutouts[0]; i++) {
+        const int16_t *c = kCutouts[i];
+        const int x = c[0] * 8 + c[2], y = c[1] * 8 + c[3];
+        if (x + c[4] <= v->wl || x >= v->wr || y + c[5] <= v->wt || y >= v->wb) continue;
+        const uint32_t uv = tile_uv(fill_tile(m, f, c[0], c[1], 0));
+        const int u = (int)(uv & 0xFFu) + c[2], vv = (int)(uv >> 8) + c[3];
+        if (v->sn == v->sd) {
+            const uint32_t w[4] = { 0x64000000u | tint, xy(v->ox + x, v->oy + y),
+                                    (uint32_t)u | ((uint32_t)vv << 8) | (clut << 16),
+                                    (uint32_t)c[4] | ((uint32_t)c[5] << 16) };
+            put(w, 4);
+        } else {
+            const float k = (float)v->sn / (float)v->sd;
+            emit_sprite_aligned(0, tint, (float)v->ox + (float)x * k, (float)v->ox + (float)(x + c[4]) * k,
+                                (float)v->oy + (float)y * k, (float)v->oy + (float)(y + c[5]) * k,
+                                u, u + c[4], vv, vv + c[5], clut, tpage);
+        }
+    }
+}
+
 static void emit_bg(uint32_t bg, int sn, int sd, int margin, uint32_t e1) {
     View v;
     const uint32_t map = rd32(bg + BG_MAP), blocks = rd32(bg + BG_BLOCKS), meta = rd32(bg + BG_META);
@@ -182,7 +258,10 @@ static void emit_bg(uint32_t bg, int sn, int sd, int margin, uint32_t e1) {
     int tx0, tx1, ty0, ty1, last_cx = 0x7FFFFFFF, last_cy = 0x7FFFFFFF;
     uint32_t mptr = 0;
     const int toss = margin > 0 && toss_map(bg);
+    const Tiles tiles = { map, blocks, meta, mw, mh };
+    const StadiumFill *fill;
     if (!mw || !mh || !map || !blocks || !meta) return;
+    fill = sn != sd || margin > 0 ? stadium_of(&tiles) : NULL;
     view_for_layer(&v, bg, sn, sd, margin);
     tx0 = fdiv(v.wl, 8); tx1 = fdiv(v.wr - 1, 8);
     ty0 = fdiv(v.wt, 8); ty1 = fdiv(v.wb - 1, 8);
@@ -201,8 +280,8 @@ static void emit_bg(uint32_t bg, int sn, int sd, int margin, uint32_t e1) {
                 last_cx = wx >> 5; last_cy = wy >> 5;
             }
             t = rd16(mptr + 2u * (uint32_t)(((wy & 31) >> 3) * 4 + ((wx & 31) >> 3)));
-            u = ((t >> 1) & 0x80u) + ((t & 0xFu) << 3);
-            vv = ((t & 0xF0u) >> 1) + ((t & 0x200u) >> 2);
+            if (fill && (!t || t == fill->solid)) t = fill_tile(&tiles, fill, wx >> 3, wy >> 3, t);
+            u = tile_uv(t); vv = u >> 8; u &= 0xFFu;
             if (sn == sd) {
                 w[0] = 0x74000000u | tint; w[1] = xy(sx, sy); w[2] = u | (vv << 8) | (clut << 16);
                 put(w, 3);
@@ -217,6 +296,7 @@ static void emit_bg(uint32_t bg, int sn, int sd, int margin, uint32_t e1) {
             }
         }
     }
+    if (fill && fill->cutouts) emit_cutouts(&tiles, fill, &v, tint, clut, tpage);
     if (sn != sd) put1(e1);                 /* os quads trocam a pagina de textura */
 }
 
